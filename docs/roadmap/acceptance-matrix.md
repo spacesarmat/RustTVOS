@@ -11,7 +11,7 @@ Legend: `NOT STARTED`, `IN PROGRESS`, `PASS`, `FAIL`, `BLOCKED`, `NOT APPLICABLE
 | M0-05 | Three Samsung models profiled | completed hardware profiles | PASS (owner accepted 2026-12-25; 3 models in `docs/compatibility/samsung-tv-matrix.csv`, RESEARCH_ONLY; empty fields marked UNKNOWN are the limit of public Samsung data, not a claim of full coverage) |
 | M0-06 | Recovery status determined per model | vendor evidence + reviewed procedure | PASS (all 3 models `RECOVERY_UNKNOWN`; Samsung FAQ Q8/Q9/Q10 + per-model support pages checked 2026-12-25; install not allowed on any model) |
 | M1-01 | CI build succeeds | CI run URL/log | PASS (run 51794204093, 2026-12-25, https://github.com/spacesarmat/RustTVOS/actions/runs/51794204093) |
-| M1-02 | IPC smoke test succeeds | automated test output | NOT STARTED |
+| M1-02 | IPC smoke test succeeds | automated test output | PASS on host wire boundary (`crates/contracts/platform-contract/tests/ipc_smoke.rs`, 7 tests, 2026-12-25); real Redox Scheme IPC is NOT TESTED |
 | M2-01 | Service crash isolation | integration test | NOT STARTED |
 | M2-02 | Bounded restart/backoff | deterministic test | NOT STARTED |
 | M3-01 | ARM64 reference boot | serial log + board details | NOT STARTED |
@@ -143,3 +143,13 @@ Result: M0-02 PASS, M0-03 PASS. Environment deviation from `redox-build-environm
 - No other file in the repository used the old `core/` or `platforms/redox/` code paths; `docs/architecture/repository-layout.md` already showed the `crates/` layout.
 - Open deviation recorded for M0: the Redox build procedure in `docs/operations/redox-build-environment.md` names Podman on Linux, while the recorded build ran with Docker in the upstream CI container. No ADR records this yet.
 - M0 exit gate state: Redox QEMU boot evidence (M0-03), ARM64 board choice (M0-04), model-specific risk register (M0-05, M0-06) and no unresolved architecture contradiction are done; the Podman/Docker procedure ADR is still open.
+
+### 2026-12-25 — Contract wire-boundary IPC smoke test (M1-02)
+
+- Added `crates/contracts/platform-contract/tests/ipc_smoke.rs` with 7 integration tests: JSON round trip of `Capability<T>` with limits, without limits (`null`), all `CapabilityStatus` variants, all `PlatformError` variants, unknown extra field ignored, missing optional `limits` field decodes to `None`, and `PLATFORM_CONTRACT_VERSION == "0.1.0"`.
+- Added `PLATFORM_CONTRACT_VERSION` constant (`env!("CARGO_PKG_VERSION")`) to `platform-contract`.
+- Added dev-dependency `serde_json = "1"` (resolved 1.0.157; transitive: itoa 1.0.19, memchr 2.8.4, zmij 1.0.23). Purpose: JSON encoder for contract wire tests only. License: MIT OR Apache-2.0. No OS calls; portable. Alternatives: bincode, hand-written encoder. Documented in `Cargo.toml`.
+- Commands on host: `cargo test --locked --workspace`, `cargo clippy --locked --workspace --all-targets -- -D warnings`, `cargo fmt --all -- --check`.
+- Environment: Windows host (`x86_64-pc-windows-msvc`), `cargo 1.100.1`, `rustc 1.100.1`, workspace toolchain `1.100.1`.
+- Result: 8 tests passed (1 unit in `platform-contract`, 7 in `ipc_smoke`), 0 failed; clippy exit 0; fmt exit 0.
+- Scope limit: this test exercises the serialized contract boundary on the host. It does not open a Redox Scheme, socket or process channel. A real Redox IPC smoke test stays NOT TESTED and must be added before M1 can be called complete.

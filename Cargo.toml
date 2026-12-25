@@ -17,3 +17,7 @@ rust-version = "1.85"
 
 [workspace.dependencies]
 serde = { version = "1", features = ["derive"] }
+# Dev-only: JSON encoder for contract wire smoke tests.
+# License: MIT OR Apache-2.0. Platforms: no OS calls, portable. Maintained by dtolnay.
+# Alternatives: bincode (extra format, not human-readable), hand-written encoder (more code).
+serde_json = "1"

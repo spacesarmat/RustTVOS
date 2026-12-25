@@ -3,6 +3,9 @@
 
 use serde::{Deserialize, Serialize};
 
+/// Contract major/minor version. Bump on any breaking wire change.
+pub const PLATFORM_CONTRACT_VERSION: &str = env!("CARGO_PKG_VERSION");
+
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
 pub enum CapabilityStatus {
     Supported,
