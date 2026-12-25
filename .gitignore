@@ -1,0 +1,7 @@
+/target
+/dist
+/build
+*.log
+.env
+.DS_Store
+.freebuff/

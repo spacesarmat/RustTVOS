@@ -1,0 +1,49 @@
+# README_FIRST — Project Entry Point
+
+**Project:** Rust TV OS  
+**Document baseline:** v0.1.0  
+**Status:** Architecture proposal; implementation has not started.
+
+## Read in this order
+
+1. Repository `AGENTS.md`
+2. This file
+3. `docs/knowledge/AGENTS.md`
+4. `docs/architecture/overview.md`
+5. `docs/architecture/platform-boundaries.md`
+6. ADR-001 through ADR-012 as relevant
+7. `docs/specifications/` relevant specification
+8. `docs/roadmap/phase-plan.md`
+9. `docs/roadmap/acceptance-matrix.md`
+
+## Current objective
+
+Create a verifiable Redox-based Smart TV reference platform, then evaluate whether specific Samsung Tizen TV models can be supported through a compatibility/migration path.
+
+## Non-negotiable assumptions
+
+- Redox is not Linux and does not provide drop-in compatibility with Tizen's Linux kernel interfaces.
+- Tizen 4+ is not one uniform hardware target. Support must be certified per model / SoC / boot chain.
+- A Tizen Web application compatibility layer is a narrower and more realistic initial goal than full native Tizen application compatibility.
+- Samsung's published FAQ says firmware downgrade is unsupported. A factory reset is not a firmware downgrade.
+- No retail-device installation until the model-specific boot/recovery gate is approved.
+
+## Project state
+
+| Area | State |
+|---|---|
+| Architecture concept | Drafted |
+| ADR baseline | Drafted; requires owner review |
+| Rust workspace | Scaffold only; `cargo test` passes on host (2026-12-25) |
+| CI | Workflow drafted (`.github/workflows/ci.yml`); not yet run |
+| Redox build | Not performed |
+| QEMU boot | Not tested |
+| ARM64 board | Not selected |
+| Tizen model matrix | Not populated |
+| Tizen API conformance | Not implemented |
+| TV hardware port | Not started |
+| Rollback path | Unproven; per-model gate required |
+
+## First milestone
+
+M0: architecture and feasibility. Deliver a Redox QEMU build/boot proof, a candidate ARM64 board, and a per-model Samsung TV feasibility dossier before any TV flashing work.

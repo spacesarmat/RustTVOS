@@ -1,0 +1,9 @@
+[package]
+name = "capability-model"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+
+[dependencies]
+platform-contract = { path = "../../contracts/platform-contract" }

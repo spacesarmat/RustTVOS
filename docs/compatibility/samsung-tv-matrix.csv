@@ -1,0 +1,2 @@
+model,model_code,year,tizen_version,soc,cpu_arch,gpu,ram,storage,boot_chain,secure_boot,display,hardware_decode,drm,remote,network,factory_recovery,recovery_evidence,status,notes
+UNKNOWN,UNKNOWN,UNKNOWN,UNKNOWN,UNKNOWN,UNKNOWN,UNKNOWN,UNKNOWN,UNKNOWN,UNKNOWN,UNKNOWN,UNKNOWN,UNKNOWN,UNKNOWN,UNKNOWN,UNKNOWN,UNKNOWN,UNKNOWN,UNASSESSED,Do not infer compatibility from Tizen major version
