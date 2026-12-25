@@ -211,4 +211,4 @@ Result: M0-02 PASS, M0-03 PASS. Environment deviation from `redox-build-environm
 - Environment: Windows host (`x86_64-pc-windows-msvc`), `cargo 1.100.1`, `rustc 1.100.1`. Hardware/VM: desktop host, not QEMU, not Redox.
 - Result: 14 tests passed (3 `platform-contract` unit, 7 `ipc_smoke`, 2 `service-supervisor` unit, 2 `crash_isolation` integration), 0 failed; clippy exit 0; fmt exit 0.
 - Scope limit: this is a model test of supervisor logic with host threads. It does not prove OS-level process isolation in Redox. A Redox process runner adapter and a QEMU test are NOT TESTED and remain required for full M2-01 evidence. Restart policy and backoff are not implemented (M2-02).
-- Result: M2-01 moves to PASS on the host mock runner only, with the caveat above.
+- Result: M2-01 moves to PASS on the host mock runner only, with the caveat above. CI run for commit `4b93e6b`: https://github.com/spacesarmat/RustTVOS/actions/runs/51817236067 (success).
