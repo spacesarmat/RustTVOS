@@ -64,8 +64,11 @@ model-matched, witnessed test on a sacrificial device.
 
 ## Known gaps
 
-Low-level fields (SoC, RAM, storage, boot chain, Secure Boot, DRM, recovery)
-are not disclosed by Samsung for these consumer models. Filling them needs
-per-model research (service manuals, teardown databases, firmware analysis)
-that has not been done. Treat M0-05 as partially complete until the owner
-accepts these gaps or orders deeper research.
+Low-level fields (SoC, RAM, storage, boot chain, Secure Boot, DRM) are not
+disclosed by Samsung for these consumer models. Filling them needs per-model
+research (service manuals, teardown databases, firmware analysis) that has not
+been done.
+
+Owner decision (2026-12-25): M0-05 is accepted as PASS with this caveat.
+Fields marked `UNKNOWN` mean "not public data", not "absent on the device".
+The profiles remain `RESEARCH_ONLY` and make no compatibility claim.

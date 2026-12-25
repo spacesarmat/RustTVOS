@@ -8,7 +8,7 @@ Legend: `NOT STARTED`, `IN PROGRESS`, `PASS`, `FAIL`, `BLOCKED`, `NOT APPLICABLE
 | M0-02 | Reproducible build environment | setup doc + build log | PASS (doc `docs/operations/redox-build-environment.md`; build log `docs/operations/logs/redox-build-20261225T142200Z-3c9b9cd.log`, 70 recipes, exit 0, 2026-12-25) |
 | M0-03 | Redox boots in QEMU | boot log + test result | PASS (3 of 3 boots reached `redox login:`, 2026-12-25; logs `docs/operations/logs/redox-qemu-boot-*.log`; TCG in Docker container, not KVM) |
 | M0-04 | ARM64 reference board selected | board datasheet + support analysis | PASS (Raspberry Pi 3 Model B+, Redox board id `raspi3bp`; `docs/operations/m0-04-reference-board.md`, 2026-12-25; not booted yet) |
-| M0-05 | Three Samsung models profiled | completed hardware profiles | IN PROGRESS (3 models in `docs/compatibility/samsung-tv-matrix.csv`, status RESEARCH_ONLY, 2026-12-25; SoC, RAM, storage, boot chain, Secure Boot, DRM and recovery still UNKNOWN) |
+| M0-05 | Three Samsung models profiled | completed hardware profiles | PASS (owner accepted 2026-12-25; 3 models in `docs/compatibility/samsung-tv-matrix.csv`, RESEARCH_ONLY; empty fields marked UNKNOWN are the limit of public Samsung data, not a claim of full coverage) |
 | M0-06 | Recovery status determined per model | vendor evidence + reviewed procedure | PASS (all 3 models `RECOVERY_UNKNOWN`; Samsung FAQ Q8/Q9/Q10 + per-model support pages checked 2026-12-25; install not allowed on any model) |
 | M1-01 | CI build succeeds | CI run URL/log | PASS (run 51794204093, 2026-12-25, https://github.com/spacesarmat/RustTVOS/actions/runs/51794204093) |
 | M1-02 | IPC smoke test succeeds | automated test output | NOT STARTED |
@@ -129,3 +129,10 @@ Result: M0-02 PASS, M0-03 PASS. Environment deviation from `redox-build-environm
 - `docs/compatibility/README.md`: added recovery section with sources and the reason for `RECOVERY_UNKNOWN` over `RECOVERY_UNAVAILABLE`.
 - No device was modified. Installation stays blocked on all three models.
 - Result: M0-06 moves to PASS (status determined). This is not a recovery capability.
+
+### 2026-12-25 — M0-05 accepted as complete with caveat
+
+- Owner decision: accept the three Samsung TV profiles as they are.
+- Fields left `UNKNOWN` (SoC, CPU arch, GPU, RAM, storage, boot chain, Secure Boot, hardware decode, DRM, recovery, some remote/network data) are recorded as the limit of publicly available Samsung data for these consumer models. They are not guessed.
+- Profiles stay `RESEARCH_ONLY`. No device was touched; no compatibility claim is made.
+- Result: M0-05 moves from IN PROGRESS to PASS with this caveat. All M0 criteria (M0-01 to M0-06) are now PASS or closed with recorded caveats.
