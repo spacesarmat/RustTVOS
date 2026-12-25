@@ -136,3 +136,10 @@ Result: M0-02 PASS, M0-03 PASS. Environment deviation from `redox-build-environm
 - Fields left `UNKNOWN` (SoC, CPU arch, GPU, RAM, storage, boot chain, Secure Boot, hardware decode, DRM, recovery, some remote/network data) are recorded as the limit of publicly available Samsung data for these consumer models. They are not guessed.
 - Profiles stay `RESEARCH_ONLY`. No device was touched; no compatibility claim is made.
 - Result: M0-05 moves from IN PROGRESS to PASS with this caveat. All M0 criteria (M0-01 to M0-06) are now PASS or closed with recorded caveats.
+
+### 2026-12-25 — M0 exit gate: architecture path contradiction resolved
+
+- `AGENTS.md` architecture rules now use the workspace layout from `docs/architecture/overview.md` and `repository-layout.md`: `crates/core/*`, `crates/platform-redox/*`, `crates/platform-tizen-linux/*`. OS integration assets stay under `platforms/redox/` and `platforms/tizen-linux/`.
+- No other file in the repository used the old `core/` or `platforms/redox/` code paths; `docs/architecture/repository-layout.md` already showed the `crates/` layout.
+- Open deviation recorded for M0: the Redox build procedure in `docs/operations/redox-build-environment.md` names Podman on Linux, while the recorded build ran with Docker in the upstream CI container. No ADR records this yet.
+- M0 exit gate state: Redox QEMU boot evidence (M0-03), ARM64 board choice (M0-04), model-specific risk register (M0-05, M0-06) and no unresolved architecture contradiction are done; the Podman/Docker procedure ADR is still open.

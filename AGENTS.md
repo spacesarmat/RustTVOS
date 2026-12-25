@@ -54,9 +54,9 @@ Do not search randomly for implementation details before reading project documen
 
 ## Architecture rules
 
-- `core/` must not depend on concrete Redox or Tizen/Linux backends.
-- `platforms/redox/` contains Redox-specific integration.
-- `platforms/tizen-linux/` is a compatibility/migration adapter for a Linux/Tizen environment; it is not a claim that the Tizen OS can run on Redox.
+- `crates/core/*` must not depend on concrete Redox or Tizen/Linux backends.
+- `crates/platform-redox/*` contains Redox-specific integration. OS-level integration assets live under `platforms/redox/`.
+- `crates/platform-tizen-linux/*` is a compatibility/migration adapter for a Linux/Tizen environment; it is not a claim that the Tizen OS can run on Redox. OS-level integration assets live under `platforms/tizen-linux/`.
 - HAL traits describe capabilities, not assumed hardware.
 - Capability discovery must report unsupported features explicitly.
 - Tizen APIs are implemented only from documented and legally usable specifications.
