@@ -7,7 +7,7 @@ Legend: `NOT STARTED`, `IN PROGRESS`, `PASS`, `FAIL`, `BLOCKED`, `NOT APPLICABLE
 | M0-01 | Redox source revision pinned | commit hash + license | PASS (redox-os/redox `3c9b9cd92e35d5f8ff71b3ae5ab0c4b97cd6687b`, MIT, accessed 2026-12-25) |
 | M0-02 | Reproducible build environment | setup doc + build log | PASS (doc `docs/operations/redox-build-environment.md`; build log `docs/operations/logs/redox-build-20261225T142200Z-3c9b9cd.log`, 70 recipes, exit 0, 2026-12-25) |
 | M0-03 | Redox boots in QEMU | boot log + test result | PASS (3 of 3 boots reached `redox login:`, 2026-12-25; logs `docs/operations/logs/redox-qemu-boot-*.log`; TCG in Docker container, not KVM) |
-| M0-04 | ARM64 reference board selected | board datasheet + support analysis | NOT STARTED |
+| M0-04 | ARM64 reference board selected | board datasheet + support analysis | PASS (Raspberry Pi 3 Model B+, Redox board id `raspi3bp`; `docs/operations/m0-04-reference-board.md`, 2026-12-25; not booted yet) |
 | M0-05 | Three Samsung models profiled | completed hardware profiles | NOT STARTED |
 | M0-06 | Recovery status determined per model | vendor evidence + reviewed procedure | NOT STARTED |
 | M1-01 | CI build succeeds | CI run URL/log | PASS (run 51794204093, 2026-12-25, https://github.com/spacesarmat/RustTVOS/actions/runs/51794204093) |
@@ -95,3 +95,14 @@ QEMU boot:
 - Not tested: KVM acceleration, graphical output, login, any guest application.
 
 Result: M0-02 PASS, M0-03 PASS. Environment deviation from `redox-build-environment.md`: Docker instead of Podman on the Windows host.
+
+### 2026-12-25 — ARM64 reference board selection (M0-04)
+
+- Added `docs/operations/m0-04-reference-board.md`.
+- Selected candidate: Raspberry Pi 3 Model B+ (SoC Broadcom BCM2837B0, 4x Cortex-A53 1.4 GHz, 1 GB RAM, VideoCore IV, microSD boot, 4x USB 2.0, HDMI, Ethernet 300 Mbps, Wi-Fi 802.11ac, Bluetooth 4.2).
+- Upstream support at pinned commit `3c9b9cd`: `config/aarch64/raspi3bp/minimal.toml`, `BOARD=raspi3bp` path in `mk/qemu.mk`, Redox Book page "Raspberry Pi".
+- Datasheet source: Raspberry Pi 3 Model B+ product brief, accessed 2026-12-25.
+- Rejected: Raspberry Pi 4 (no upstream board config), RK3399/Amlogic boards (no upstream board config), QEMU virt (not physical hardware).
+- Scope: selection only. No board was ordered, flashed or booted. M3-01 stays NOT STARTED.
+- Risks recorded: Redox ARM64 support is limited; external firmware repo `Ivan/redox_firmware` is unverified for license and maintenance; no Secure Boot/TPM on this board.
+- Result: M0-04 moves to PASS.

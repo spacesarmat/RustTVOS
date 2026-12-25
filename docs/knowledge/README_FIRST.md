@@ -38,7 +38,7 @@ Create a verifiable Redox-based Smart TV reference platform, then evaluate wheth
 | CI | GitHub Actions workflow active; first run passed 2026-12-25 (M1-01) |
 | Redox build | Built 2026-12-25 from commit `3c9b9cd` in upstream CI container (M0-02 PASS) |
 | QEMU boot | 3 of 3 boots reached `redox login:` on 2026-12-25 (M0-03 PASS) |
-| ARM64 board | Not selected |
+| ARM64 board | Raspberry Pi 3 Model B+ (`raspi3bp`) selected 2026-12-25 (M0-04 PASS); not booted |
 | Tizen model matrix | Not populated |
 | Tizen API conformance | Not implemented |
 | TV hardware port | Not started |
