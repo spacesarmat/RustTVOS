@@ -4,11 +4,13 @@ members = [
     "crates/contracts/platform-contract",
     "crates/core/capability-model",
     "crates/core/service-supervisor",
+    "crates/platform-redox/process-runner",
 ]
 default-members = [
     "crates/contracts/platform-contract",
     "crates/core/capability-model",
     "crates/core/service-supervisor",
+    "crates/platform-redox/process-runner",
 ]
 
 [workspace.package]

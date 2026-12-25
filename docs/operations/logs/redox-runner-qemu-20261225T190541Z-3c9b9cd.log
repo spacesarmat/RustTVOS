@@ -1,0 +1,94 @@
+# Redox process-runner QEMU test log
+# Date (UTC): 2026-12-25T19:05:41Z to 2026-12-25T19:09:02Z
+# Tool: scripts/redox-runner-qemu-test.py
+# Environment: Linux 939f5eee8fe6 6.18.33.2-microsoft-standard-WSL2 #1 SMP PREEMPT_DYNAMIC Thu Jun 18 21:54:43 UTC 2026 x86_64
+# Image: /work/redox-m1-clean/build/x86_64/desktop/harddrive.img
+# Image sha256 before run: 6f26f6fedeeb8bd126b448eaddd77bf3dabcf65f3cf384841e1dfc3b777d4d9b
+# Guest binary: /work/redox-runner-guest
+# Guest binary sha256: e06820da7a495be69872166ea41c94315f86f6227362070fe30f9becb9a18fb9
+# Guest binary size: 395232
+# QEMU: make qemu gpu=no kvm=no
+# Guest user: user, serial console over stdio pty
+# Guest command: base64 -d > /tmp/redox-runner-guest; echo DECODE_DONE; chmod 755 /tmp/redox-runner-guest; wc -c /tmp/redox-runner-guest; /tmp/redox-runner-guest
+# Transfer: base64 payload typed to base64 -d over serial, ended with Ctrl-D
+# Expected markers: RUNNER_SELFTEST_BEGIN, NORMAL_EXIT_PASS, CRASH_ISOLATION_PASS, RESTART_PASS, STOP_PASS, RUNNER_SELFTEST_PASS
+# Result: PASS
+
+## Steps
+- login prompt seen
+- logged in as user (welcome banner and shell prompt seen)
+- binary transferred over serial (395232 bytes, base64, 180.5 s)
+- guest file size matches host: 395232 bytes
+- marker seen: RUNNER_SELFTEST_BEGIN
+- marker seen: NORMAL_EXIT_PASS
+- marker seen: CRASH_ISOLATION_PASS
+- marker seen: RESTART_PASS
+- marker seen: STOP_PASS
+- marker seen: RUNNER_SELFTEST_PASS
+- all guest self-test markers seen
+
+## Raw serial transcript after decode (ANSI escapes removed)
+
+
+
+
+395232 /tmp/redox-runner-guest
+
+
+
+RUNNER_SELFTEST_BEGIN
+
+
+
+RUNNER_PROGRAM /tmp/redox-runner-guest
+
+
+
+CHILD_CRASH_START pid=49
+
+
+
+CHILD_SLEEP pid=50
+
+
+
+CHILD_EXIT0 pid=51
+
+
+
+RUNNER_STARTED
+
+
+
+NORMAL_EXIT_PASS
+
+
+
+CRASH_ISOLATION_PASS crasher_pid=49 sleeper_running=true
+
+
+
+CHILD_STOP pid=52
+
+
+
+CHILD_CRASH_START pid=53
+
+
+
+RESTART_PASS first_pid=49 second_pid=53
+
+
+
+STOP_PASS
+
+
+
+RUNNER_SELFTEST_PASS
+
+
+
+⏎                                                                               
+ 
+user:~$ 
+user:~$ 
