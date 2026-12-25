@@ -2,6 +2,7 @@
 /dist
 /build
 *.log
+!docs/operations/logs/*.log
 .env
 .DS_Store
 .freebuff/

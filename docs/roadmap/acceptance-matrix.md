@@ -5,7 +5,7 @@ Legend: `NOT STARTED`, `IN PROGRESS`, `PASS`, `FAIL`, `BLOCKED`, `NOT APPLICABLE
 | ID | Requirement | Evidence required | Initial status |
 |---|---|---|---|
 | M0-01 | Redox source revision pinned | commit hash + license | PASS (redox-os/redox `3c9b9cd92e35d5f8ff71b3ae5ab0c4b97cd6687b`, MIT, accessed 2026-12-25) |
-| M0-02 | Reproducible build environment | setup doc + build log | NOT STARTED |
+| M0-02 | Reproducible build environment | setup doc + build log | IN PROGRESS (setup doc `docs/operations/redox-build-environment.md` added 2026-12-25; build log missing) |
 | M0-03 | Redox boots in QEMU | boot log + test result | NOT STARTED |
 | M0-04 | ARM64 reference board selected | board datasheet + support analysis | NOT STARTED |
 | M0-05 | Three Samsung models profiled | completed hardware profiles | NOT STARTED |
@@ -65,3 +65,10 @@ A criterion requiring runtime or hardware evidence cannot pass by code inspectio
 - Upstream license reported by GitHub API: `MIT`.
 - Scope: this pins only the top-level `redox-os/redox` repository. Downstream Redox repositories and dependencies are not pinned yet. No Redox source was cloned or built.
 - Result: M0-01 moves to PASS.
+
+### 2026-12-25 — Redox build environment document (M0-02, partial)
+
+- Added `docs/operations/redox-build-environment.md`: host requirements (Linux x86_64 Debian/Ubuntu, rootless Podman, QEMU), pinned Redox commit `3c9b9cd92e35d5f8ff71b3ae5ab0c4b97cd6687b`, Redox toolchain `nightly-2026-05-24` (separate from workspace `1.100.1`), exact commands, build log convention and acceptance mapping.
+- Added `docs/operations/logs/README.md` (log naming, required header, rules) and unignored `docs/operations/logs/*.log` in `.gitignore`.
+- Current machine facts recorded: Windows host with Docker 29.9.3 (WSL2 `docker-desktop`), no Podman, no `qemu-system-x86_64` in `PATH`. This host cannot run the selected procedure as is.
+- No Redox source was cloned or built; no log exists. M0-02 stays IN PROGRESS, M0-03 stays NOT STARTED.
