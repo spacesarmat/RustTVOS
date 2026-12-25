@@ -1,0 +1,141 @@
+# Redox real IPC smoke test log
+# Date (UTC): 2026-12-25T16:29:49Z to 2026-12-25T16:30:06Z
+# Tool: scripts/redox-ipc-smoke.py
+# Environment: Linux 939f5eee8fe6 6.18.33.2-microsoft-standard-WSL2 #1 SMP PREEMPT_DYNAMIC Thu Jun 18 21:54:43 UTC 2026 x86_64
+# Image: /work/redox-m1-clean/build/x86_64/desktop/harddrive.img
+# Image sha256 before run: a55658d314bac37b3161080223e04a48bfd52259dcd030bb8f32389dcfb2d7e1
+# QEMU: make qemu gpu=no kvm=no
+# Guest user: user, serial console over stdio pty
+# Check 1 (pipe): echo IPC_PIPE_OK_4121 | cat
+# Check 2 (scheme): cat /scheme/file/etc/hostname -> line redox
+# Command: ion -c 'echo IPC_PIPE_OK_4121 | cat; cat /scheme/file/etc/hostname; echo; echo IPC_SMOKE_DONE'
+# Result: PASS
+
+## Steps
+- login prompt seen
+- logged in as user (welcome banner and shell prompt seen)
+- guest command: ion -c 'echo IPC_PIPE_OK_4121 | cat; cat /scheme/file/etc/hostname; echo; echo IPC_SMOKE_DONE'
+- pipe output line seen: IPC_PIPE_OK_4121
+- scheme output line seen: redox
+- done marker seen: IPC_SMOKE_DONE
+
+## Raw serial transcript (ANSI escapes removed)
+
+user:~$ i
+user:~$ io
+user:~$ ion
+user:~$ ion 
+user:~$ ion -
+user:~$ ion -c
+user:~$ ion -c 
+user:~$ ion -c '
+user:~$ ion -c 'e
+user:~$ ion -c 'ec
+user:~$ ion -c 'ech
+user:~$ ion -c 'echo
+user:~$ ion -c 'echo 
+user:~$ ion -c 'echo I
+user:~$ ion -c 'echo IP
+user:~$ ion -c 'echo IPC
+user:~$ ion -c 'echo IPC_
+user:~$ ion -c 'echo IPC_P
+user:~$ ion -c 'echo IPC_PI
+user:~$ ion -c 'echo IPC_PIP
+user:~$ ion -c 'echo IPC_PIPE
+user:~$ ion -c 'echo IPC_PIPE_
+user:~$ ion -c 'echo IPC_PIPE_O
+user:~$ ion -c 'echo IPC_PIPE_OK
+user:~$ ion -c 'echo IPC_PIPE_OK_
+user:~$ ion -c 'echo IPC_PIPE_OK_4
+user:~$ ion -c 'echo IPC_PIPE_OK_41
+user:~$ ion -c 'echo IPC_PIPE_OK_412
+user:~$ ion -c 'echo IPC_PIPE_OK_4121
+user:~$ ion -c 'echo IPC_PIPE_OK_4121 
+user:~$ ion -c 'echo IPC_PIPE_OK_4121 |
+user:~$ ion -c 'echo IPC_PIPE_OK_4121 | 
+user:~$ ion -c 'echo IPC_PIPE_OK_4121 | c
+user:~$ ion -c 'echo IPC_PIPE_OK_4121 | ca
+user:~$ ion -c 'echo IPC_PIPE_OK_4121 | cat
+user:~$ ion -c 'echo IPC_PIPE_OK_4121 | cat;
+user:~$ ion -c 'echo IPC_PIPE_OK_4121 | cat; 
+user:~$ ion -c 'echo IPC_PIPE_OK_4121 | cat; c
+user:~$ ion -c 'echo IPC_PIPE_OK_4121 | cat; ca
+user:~$ ion -c 'echo IPC_PIPE_OK_4121 | cat; cat
+user:~$ ion -c 'echo IPC_PIPE_OK_4121 | cat; cat 
+user:~$ ion -c 'echo IPC_PIPE_OK_4121 | cat; cat /
+user:~$ ion -c 'echo IPC_PIPE_OK_4121 | cat; cat /s
+user:~$ ion -c 'echo IPC_PIPE_OK_4121 | cat; cat /sc
+user:~$ ion -c 'echo IPC_PIPE_OK_4121 | cat; cat /sch
+user:~$ ion -c 'echo IPC_PIPE_OK_4121 | cat; cat /sche
+user:~$ ion -c 'echo IPC_PIPE_OK_4121 | cat; cat /schem
+user:~$ ion -c 'echo IPC_PIPE_OK_4121 | cat; cat /scheme
+user:~$ ion -c 'echo IPC_PIPE_OK_4121 | cat; cat /scheme/
+user:~$ ion -c 'echo IPC_PIPE_OK_4121 | cat; cat /scheme/f
+user:~$ ion -c 'echo IPC_PIPE_OK_4121 | cat; cat /scheme/fi
+user:~$ ion -c 'echo IPC_PIPE_OK_4121 | cat; cat /scheme/fil
+user:~$ ion -c 'echo IPC_PIPE_OK_4121 | cat; cat /scheme/file
+user:~$ ion -c 'echo IPC_PIPE_OK_4121 | cat; cat /scheme/file/
+user:~$ ion -c 'echo IPC_PIPE_OK_4121 | cat; cat /scheme/file/e
+user:~$ ion -c 'echo IPC_PIPE_OK_4121 | cat; cat /scheme/file/et
+user:~$ ion -c 'echo IPC_PIPE_OK_4121 | cat; cat /scheme/file/etc
+user:~$ ion -c 'echo IPC_PIPE_OK_4121 | cat; cat /scheme/file/etc/
+user:~$ ion -c 'echo IPC_PIPE_OK_4121 | cat; cat /scheme/file/etc/h
+user:~$ ion -c 'echo IPC_PIPE_OK_4121 | cat; cat /scheme/file/etc/ho
+user:~$ ion -c 'echo IPC_PIPE_OK_4121 | cat; cat /scheme/file/etc/hos
+user:~$ ion -c 'echo IPC_PIPE_OK_4121 | cat; cat /scheme/file/etc/host
+user:~$ ion -c 'echo IPC_PIPE_OK_4121 | cat; cat /scheme/file/etc/hostn
+user:~$ ion -c 'echo IPC_PIPE_OK_4121 | cat; cat /scheme/file/etc/hostna
+user:~$ ion -c 'echo IPC_PIPE_OK_4121 | cat; cat /scheme/file/etc/hostnam
+user:~$ ion -c 'echo IPC_PIPE_OK_4121 | cat; cat /scheme/file/etc/hostname
+user:~$ ion -c 'echo IPC_PIPE_OK_4121 | cat; cat /scheme/file/etc/hostname;
+user:~$ ion -c 'echo IPC_PIPE_OK_4121 | cat; cat /scheme/file/etc/hostname; 
+user:~$ ion -c 'echo IPC_PIPE_OK_4121 | cat; cat /scheme/file/etc/hostname; e
+user:~$ ion -c 'echo IPC_PIPE_OK_4121 | cat; cat /scheme/file/etc/hostname; ec
+user:~$ ion -c 'echo IPC_PIPE_OK_4121 | cat; cat /scheme/file/etc/hostname; ech
+user:~$ ion -c 'echo IPC_PIPE_OK_4121 | cat; cat /scheme/file/etc/hostname; echo
+
+
+
+
+user:~$ ion -c 'echo IPC_PIPE_OK_4121 | cat; cat /scheme/file/etc/hostname; echo;
+user:~$ ion -c 'echo IPC_PIPE_OK_4121 | cat; cat /scheme/file/etc/hostname; echo; 
+user:~$ ion -c 'echo IPC_PIPE_OK_4121 | cat; cat /scheme/file/etc/hostname; echo; e
+user:~$ ion -c 'echo IPC_PIPE_OK_4121 | cat; cat /scheme/file/etc/hostname; echo; ec
+user:~$ ion -c 'echo IPC_PIPE_OK_4121 | cat; cat /scheme/file/etc/hostname; echo; ech
+user:~$ ion -c 'echo IPC_PIPE_OK_4121 | cat; cat /scheme/file/etc/hostname; echo; echo
+user:~$ ion -c 'echo IPC_PIPE_OK_4121 | cat; cat /scheme/file/etc/hostname; echo; echo 
+user:~$ ion -c 'echo IPC_PIPE_OK_4121 | cat; cat /scheme/file/etc/hostname; echo; echo I
+user:~$ ion -c 'echo IPC_PIPE_OK_4121 | cat; cat /scheme/file/etc/hostname; echo; echo IP
+user:~$ ion -c 'echo IPC_PIPE_OK_4121 | cat; cat /scheme/file/etc/hostname; echo; echo IPC
+user:~$ ion -c 'echo IPC_PIPE_OK_4121 | cat; cat /scheme/file/etc/hostname; echo; echo IPC_
+user:~$ ion -c 'echo IPC_PIPE_OK_4121 | cat; cat /scheme/file/etc/hostname; echo; echo IPC_S
+user:~$ ion -c 'echo IPC_PIPE_OK_4121 | cat; cat /scheme/file/etc/hostname; echo; echo IPC_SM
+user:~$ ion -c 'echo IPC_PIPE_OK_4121 | cat; cat /scheme/file/etc/hostname; echo; echo IPC_SMO
+user:~$ ion -c 'echo IPC_PIPE_OK_4121 | cat; cat /scheme/file/etc/hostname; echo; echo IPC_SMOK
+user:~$ ion -c 'echo IPC_PIPE_OK_4121 | cat; cat /scheme/file/etc/hostname; echo; echo IPC_SMOKE
+user:~$ ion -c 'echo IPC_PIPE_OK_4121 | cat; cat /scheme/file/etc/hostname; echo; echo IPC_SMOKE_
+user:~$ ion -c 'echo IPC_PIPE_OK_4121 | cat; cat /scheme/file/etc/hostname; echo; echo IPC_SMOKE_D
+user:~$ ion -c 'echo IPC_PIPE_OK_4121 | cat; cat /scheme/file/etc/hostname; echo; echo IPC_SMOKE_DO
+user:~$ ion -c 'echo IPC_PIPE_OK_4121 | cat; cat /scheme/file/etc/hostname; echo; echo IPC_SMOKE_DON
+user:~$ ion -c 'echo IPC_PIPE_OK_4121 | cat; cat /scheme/file/etc/hostname; echo; echo IPC_SMOKE_DONE
+user:~$ ion -c 'echo IPC_PIPE_OK_4121 | cat; cat /scheme/file/etc/hostname; echo; echo IPC_SMOKE_DONE'
+user:~$ ion -c 'echo IPC_PIPE_OK_4121 | cat; cat /scheme/file/etc/hostname; echo; echo IPC_SMOKE_DONE'
+
+
+
+IPC_PIPE_OK_4121
+
+
+
+redox
+
+
+
+IPC_SMOKE_DONE
+
+
+
+⏎                                                                               
+ 
+user:~$ 
+user:~$ 

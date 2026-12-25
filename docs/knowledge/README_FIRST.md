@@ -39,6 +39,7 @@ Create a verifiable Redox-based Smart TV reference platform, then evaluate wheth
 | Redox build | Built 2026-12-25 from commit `3c9b9cd` in upstream CI container (M0-02 PASS) |
 | QEMU boot | 3 of 3 boots reached `redox login:` on 2026-12-25 (M0-03 PASS) |
 | IPC smoke test | Pipe (`echo | cat`) and Scheme read (`/scheme/file/etc/hostname`) pass in Redox guest, 2026-12-25 (M1-02 PASS) |
+| Automated boot test | Clean rebuild from fresh clone PASS (12 min 49 s); 3 of 3 automated boot+IPC runs PASS on that build, 2026-12-25 |
 | ARM64 board | Raspberry Pi 3 Model B+ (`raspi3bp`) selected 2026-12-25 (M0-04 PASS); not booted |
 | Tizen model matrix | 3 models profiled (RESEARCH_ONLY, 2026-12-25; M0-05 PASS with caveat: UNKNOWN fields = limit of public Samsung data) |
 | Tizen API conformance | Not implemented |
@@ -47,4 +48,6 @@ Create a verifiable Redox-based Smart TV reference platform, then evaluate wheth
 
 ## First milestone
 
-M0: architecture and feasibility. **Exit gate closed 2026-12-25**: Redox QEMU build/boot proof (M0-02, M0-03), candidate ARM64 board (M0-04), per-model Samsung TV feasibility dossier (M0-05, M0-06) and no open architecture contradiction (ADR-013). Next phase: M1.
+M0: architecture and feasibility. **Exit gate closed 2026-12-25**: Redox QEMU build/boot proof (M0-02, M0-03), candidate ARM64 board (M0-04), per-model Samsung TV feasibility dossier (M0-05, M0-06) and no open architecture contradiction (ADR-013).
+
+M1: minimal Redox platform. **Exit gate closed 2026-12-25**: repeatable clean build from a fresh clone, automated boot test (3 of 3 runs), serial logs and IPC smoke tests (M1-01, M1-02). Next phase: M2.

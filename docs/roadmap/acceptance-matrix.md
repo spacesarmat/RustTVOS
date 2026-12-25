@@ -29,6 +29,16 @@ Legend: `NOT STARTED`, `IN PROGRESS`, `PASS`, `FAIL`, `BLOCKED`, `NOT APPLICABLE
 
 A criterion requiring runtime or hardware evidence cannot pass by code inspection alone.
 
+## M1 exit gate
+
+M1 deliverables: reproducible build environment (M0-02), bootable Redox image in QEMU (M0-03), serial and persistent logs (`docs/operations/logs/`), basic process and Scheme/IPC smoke tests (M1-02), automated boot test (`scripts/redox-ipc-smoke.py`, which boots, logs in and runs the IPC checks with no manual steps).
+
+Exit gate condition: repeatable clean build and boot in CI or documented local runner, with test evidence attached.
+
+- Clean build from a fresh clone: PASS 2026-12-25, log `docs/operations/logs/redox-build-20261225T161543Z-3c9b9cd.log`.
+- Automated boot test on that clean build: 3 of 3 runs PASS, logs `docs/operations/logs/redox-boot-test-1-20261225T162930Z-3c9b9cd.log`, `...-2-20261225T162949Z-...log`, `...-3-20261225T163006Z-...log`.
+- **M1 exit gate: CLOSED 2026-12-25.** Runner is the documented local Docker runner from ADR-013 (no CI job runs QEMU).
+
 ## Test evidence log
 
 ### 2026-12-25 — Local workspace `cargo test` (host, not CI, not Redox)
@@ -179,3 +189,14 @@ Result: M0-02 PASS, M0-03 PASS. Environment deviation from `redox-build-environm
 - Result: `PASS: ok`, script exit code 0, run 2026-12-25T15:53:10Z to 15:53:29Z. Log committed at `docs/operations/logs/redox-ipc-smoke-20261225T155310Z-3c9b9cd.log`.
 - Note: the image hash changes after every boot because QEMU writes to `harddrive.img`. The log records the hash before each run. `harddrive.img` is not deterministic after boot.
 - Scope: this checks OS-level IPC (pipe Scheme via `|`, `file` Scheme read) in the Redox guest. It does not test Rust TV OS contract types inside Redox. M1-02 moves to PASS for both host wire test and real Redox IPC test. CI for this commit: https://github.com/spacesarmat/RustTVOS/actions/runs/51810528379 (success).
+
+### 2026-12-25 — M1 exit gate: clean build and automated boot test
+
+- Fresh clone of `https://github.com/redox-os/redox.git` at commit `3c9b9cd92e35d5f8ff71b3ae5ab0c4b97cd6687b` into `/work/redox-m1-clean` in container `redox-m0-build2` (same pinned image as ADR-013).
+- Clean build: `env PODMAN_BUILD=0 SKIP_CHECK_TOOLS=1 REPO_BINARY=1 FSTOOLS_NO_MOUNT=1 COOKBOOK_VERBOSE=false make desktop`. Start 2026-12-25T16:15:43Z, end 16:28:32Z (12 min 49 s), exit code 0, 70 recipes successful, 1 cached (`relibc`), 0 failed.
+- Artifacts: `harddrive.img` 681574400 bytes (sha256 `bf122495e16b5f04681bbe342e29898658d29677283c9bcc0238e5d5fa2b40dc` before first boot), `redox-live.iso` 681574400 bytes (sha256 `86609314cb332f216abad7ce48d6f01f6fc8b6442d8eed0854652716c87d307c`). Image hashes differ from the first build because ISO and ext filesystem timestamps are not reproducible; sizes match. A fully bit-reproducible image is NOT verified.
+- Build log: `docs/operations/logs/redox-build-20261225T161543Z-3c9b9cd.log` (header added before the raw output, output itself not edited).
+- Automated boot test: `scripts/redox-ipc-smoke.py` run 3 times against the clean tree. Command inside container: `cd /work/redox-m1-clean && python3 /work/redox-m1-clean-ipc-smoke.py --redox-dir /work/redox-m1-clean --log /work/m1-boot-N.log`. Each run boots QEMU (`make qemu gpu=no kvm=no`, TCG), logs in as `user` and checks the pipe and file Scheme lines. Results: run 1 PASS (16:29:30Z–16:29:48Z, exit 0), run 2 PASS (16:29:49Z–16:30:06Z, exit 0), run 3 PASS (16:30:06Z–16:30:24Z, exit 0).
+- Boot logs: `docs/operations/logs/redox-boot-test-1-20261225T162930Z-3c9b9cd.log`, `...-2-20261225T162949Z-3c9b9cd.log`, `...-3-20261225T163006Z-3c9b9cd.log`.
+- Scope: the local Docker runner is the documented runner (ADR-013). GitHub Actions CI still runs only host build/tests/clippy/fmt; it does not build or boot Redox. No `/dev/kvm` was available, so all runs used TCG.
+- Result: M1 exit gate CLOSED 2026-12-25. Next phase: M2.
