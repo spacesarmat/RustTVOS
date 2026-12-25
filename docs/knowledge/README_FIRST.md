@@ -34,8 +34,8 @@ Create a verifiable Redox-based Smart TV reference platform, then evaluate wheth
 |---|---|
 | Architecture concept | Drafted |
 | ADR baseline | ADR-000 to ADR-012 PROPOSED; ADR-013 ACCEPTED 2026-12-25 |
-| Rust workspace | Contracts, capability model and service supervisor; `cargo test` passes on host (25 tests, 2026-12-25) |
-| Service supervisor | `service-supervisor` crate: lifecycle contract with `Degraded` health, attempts and failure reason, `ServiceRunner` boundary, host thread mock, bounded restart/backoff linked to supervisor (M2-01, M2-02 PASS on host; Redox process isolation and real restart NOT TESTED; no timer loop yet) |
+| Rust workspace | Contracts, capability model and service supervisor; `cargo test` passes on host (29 tests, 2026-12-25) |
+| Service supervisor | `service-supervisor` crate: lifecycle contract with `Degraded` health, attempts and failure reason, `ServiceRunner` boundary, host thread mock, bounded restart/backoff, caller-driven `tick(now_ms)` loop (M2-01, M2-02 PASS on host; Redox process isolation and real restart NOT TESTED; caller owns the clock) |
 | CI | GitHub Actions workflow active; first run passed 2026-12-25 (M1-01) |
 | Redox build | Built 2026-12-25 from commit `3c9b9cd` in upstream CI container (M0-02 PASS) |
 | QEMU boot | 3 of 3 boots reached `redox login:` on 2026-12-25 (M0-03 PASS) |

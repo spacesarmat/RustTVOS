@@ -13,7 +13,7 @@ Legend: `NOT STARTED`, `IN PROGRESS`, `PASS`, `FAIL`, `BLOCKED`, `NOT APPLICABLE
 | M1-01 | CI build succeeds | CI run URL/log | PASS (run 51794204093, 2026-12-25, https://github.com/spacesarmat/RustTVOS/actions/runs/51794204093) |
 | M1-02 | IPC smoke test succeeds | automated test output | PASS (2026-12-25): host wire test `ipc_smoke.rs` (7 tests) and real Redox IPC smoke test `scripts/redox-ipc-smoke.py` (pipe + `/scheme/file/etc/hostname` read in QEMU, log `docs/operations/logs/redox-ipc-smoke-20261225T155310Z-3c9b9cd.log`) |
 | M2-01 | Service crash isolation | integration test | PASS on host mock runner (2026-12-25): `service-supervisor` crash-isolation test, 4 tests; real Redox process isolation NOT TESTED |
-| M2-02 | Bounded restart/backoff | deterministic test | PASS on host logic (2026-12-25): restart tracker with logical time, supervisor health (`Degraded`, restart attempts, failure reason), 12 supervisor tests; Redox process restart NOT TESTED |
+| M2-02 | Bounded restart/backoff | deterministic test | PASS on host logic (2026-12-25): restart tracker with logical time, supervisor health (`Degraded`, restart attempts, failure reason), controlled `tick` loop with restart on due time, 16 supervisor tests; Redox process restart NOT TESTED |
 | M3-01 | ARM64 reference boot | serial log + board details | NOT STARTED |
 | M3-02 | Display/input/network basic I/O | hardware test report | NOT STARTED |
 | M4-01 | Compositor proof | video/measurement evidence | NOT STARTED |
@@ -241,3 +241,17 @@ Result: M0-02 PASS, M0-03 PASS. Environment deviation from `redox-build-environm
 - Environment: Windows host (`x86_64-pc-windows-msvc`), `cargo 1.100.1`, `rustc 1.100.1`. Hardware/VM: desktop host, not QEMU, not Redox.
 - Result: 25 tests passed (4 `platform-contract` unit, 7 `ipc_smoke`, 9 `service-supervisor` unit, 2 `crash_isolation`, 3 `restart_backoff`), 0 failed; clippy passed; fmt passed.
 - Scope limit: still no timer loop and no Redox process runner. The failure sequence resets only on normal exit, manual stop, or explicit `reset_failures`; automatic reset after a stability window is NOT implemented.
+
+### 2026-12-25 — Controlled supervisor loop with caller clock
+
+- Added `Supervisor::tick(&mut self, now_ms: u64) -> TickReport` in `crates/core/service-supervisor/src/lib.rs`. The caller owns the loop and the clock; each call refreshes every registered service, then starts services whose `restart_decision` is `RestartAfter` and `is_due(now_ms)`. `Degraded` services are reported but never retried. One failing service does not stop the iteration for other services.
+- `TickReport { restarted, degraded, restart_failed }` lists service IDs. If a due start fails, the failure is recorded at `now_ms` in the restart tracker, so backoff advances and the service can reach `Degraded` without a tight retry loop. Shared `ServiceRecord::note_failure` now handles crash and failed-start recording.
+- Added deterministic test `crates/core/service-supervisor/tests/supervisor_loop.rs` on logical time with the host thread mock:
+  - crash observed at 1000 ms (Failed, 1 attempt, restart at 1100 ms); tick at 1099 ms does not restart; tick at 1100 ms restarts the service; a second healthy service stays `Running`.
+  - limit 2: restarts at 1100 ms and 1400 ms (100 ms then 200 ms delay), failure 3 at 1500 ms moves to `Degraded` with 2 attempts and reason; later ticks do not restart and report it as degraded.
+  - due start failure with no mock task left: `restart_failed` and `degraded` contain the service; it reaches `Degraded` and later ticks skip it.
+  - without a restart policy, ticks never restart and `restart_decision` stays `None`.
+- Commands on host: `cargo test --locked --workspace`, `cargo clippy --locked --workspace --all-targets -- -D warnings`, `cargo fmt --all -- --check`.
+- Environment: Windows host (`x86_64-pc-windows-msvc`), `cargo 1.100.1`, `rustc 1.100.1`. Hardware/VM: desktop host, not QEMU, not Redox.
+- Result: 29 tests passed (4 `platform-contract` unit, 7 `ipc_smoke`, 9 `service-supervisor` unit, 2 `crash_isolation`, 3 `restart_backoff`, 4 `supervisor_loop`), 0 failed; clippy passed; fmt passed.
+- Scope limit: the loop is caller-driven (`tick(now_ms)`), with no thread, sleep or OS clock inside the supervisor. A Redox runner and real process restart in QEMU are NOT TESTED.

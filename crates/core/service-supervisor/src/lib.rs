@@ -100,6 +100,33 @@ impl<H> ServiceRecord<H> {
             .map(RestartTracker::attempts_used)
             .unwrap_or(0)
     }
+
+    /// Record one failure at `now_ms` and update health and the next action.
+    fn note_failure(&mut self, reason: String, now_ms: u64) {
+        if let Some(tracker) = self.restart_tracker.as_mut() {
+            let decision = tracker.record_failure(now_ms);
+            let attempts = tracker.attempts_used();
+            self.restart_decision = Some(decision);
+            self.health = match decision {
+                RestartDecision::RestartAfter { .. } => ServiceHealth::failed(reason, attempts),
+                RestartDecision::Degraded { .. } => ServiceHealth::degraded(reason, attempts),
+            };
+        } else {
+            self.restart_decision = None;
+            self.health = ServiceHealth::failed(reason, 0);
+        }
+    }
+}
+
+/// Result of one controlled supervisor loop iteration.
+#[derive(Debug, Clone, PartialEq, Eq, Default)]
+pub struct TickReport {
+    /// Services restarted in this iteration.
+    pub restarted: Vec<ServiceId>,
+    /// Services that are in `Degraded` state after this iteration.
+    pub degraded: Vec<ServiceId>,
+    /// Services whose due restart failed to start.
+    pub restart_failed: Vec<ServiceId>,
 }
 
 /// Supervisor of service lifecycle state and health.
@@ -203,25 +230,57 @@ impl<R: ServiceRunner> Supervisor<R> {
             }
             RunnerStatus::Crashed(reason) => {
                 record.handle = None;
-                if let Some(tracker) = record.restart_tracker.as_mut() {
-                    let decision = tracker.record_failure(now_ms);
-                    let attempts = tracker.attempts_used();
-                    record.restart_decision = Some(decision);
-                    record.health = match decision {
-                        RestartDecision::RestartAfter { .. } => {
-                            ServiceHealth::failed(reason, attempts)
-                        }
-                        RestartDecision::Degraded { .. } => {
-                            ServiceHealth::degraded(reason, attempts)
-                        }
-                    };
-                } else {
-                    record.restart_decision = None;
-                    record.health = ServiceHealth::failed(reason, 0);
-                }
+                record.note_failure(reason, now_ms);
             }
         }
         Ok(record.health.state)
+    }
+
+    /// Run one controlled loop iteration at logical time `now_ms`.
+    ///
+    /// The caller owns the loop and the clock: it calls `tick` repeatedly with
+    /// the current time. One iteration refreshes every service, then starts
+    /// every service whose restart decision is due. Start failures advance the
+    /// restart tracker and can move a service to `Degraded`. One failing
+    /// service does not stop the iteration for other services.
+    pub fn tick(&mut self, now_ms: u64) -> TickReport {
+        let mut report = TickReport::default();
+        let ids: Vec<ServiceId> = self.services.keys().cloned().collect();
+        for id in ids {
+            let state = match self.refresh(&id, now_ms) {
+                Ok(state) => state,
+                Err(_) => continue,
+            };
+            if state == ServiceState::Degraded {
+                report.degraded.push(id);
+                continue;
+            }
+            let due = matches!(
+                self.restart_decision(&id),
+                Ok(Some(decision)) if decision.is_due(now_ms)
+            );
+            if !due || state != ServiceState::Failed {
+                continue;
+            }
+            match self.start(&id) {
+                Ok(()) => report.restarted.push(id),
+                Err(SupervisorError::StartFailed { reason, .. }) => {
+                    let degraded = match self.services.get_mut(&id) {
+                        Some(record) => {
+                            record.note_failure(reason, now_ms);
+                            record.health.state == ServiceState::Degraded
+                        }
+                        None => false,
+                    };
+                    report.restart_failed.push(id.clone());
+                    if degraded && !report.degraded.contains(&id) {
+                        report.degraded.push(id);
+                    }
+                }
+                Err(_) => report.restart_failed.push(id),
+            }
+        }
+        report
     }
 
     pub fn health(&self, id: &ServiceId) -> Result<&ServiceHealth, SupervisorError> {
