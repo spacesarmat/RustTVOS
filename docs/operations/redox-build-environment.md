@@ -158,8 +158,20 @@ Local Windows build is **NOT TESTED** and **NOT SUPPORTED** by upstream.
 
 | Criterion | Requirement | State after this document |
 |---|---|---|
-| M0-02 | Reproducible build environment (setup doc + build log) | IN PROGRESS: setup doc exists; build log missing |
-| M0-03 | Redox boots in QEMU | NOT STARTED |
+| M0-02 | Reproducible build environment (setup doc + build log) | PASS 2026-12-25: build ran and log is in `docs/operations/logs/` |
+| M0-03 | Redox boots in QEMU | PASS 2026-12-25: 3 of 3 boots reached `redox login:` |
+
+## 10. Recorded build run (2026-12-25)
+
+The first real build used Docker Desktop on the Windows host instead of Podman on
+Linux, because no Linux host with Podman was available. It ran inside the
+upstream CI image `redoxos/redox-base-x86_64:latest` with the variables from the
+upstream `.gitlab-ci.yml` `img` job. See the log
+`docs/operations/logs/redox-build-20261225T142200Z-3c9b9cd.log`.
+
+Lesson recorded: do not build on a Windows bind mount. Recipe `pop-icon-theme`
+failed there with `No such file or directory` during file rename. A build inside
+a Linux filesystem (Docker named volume) passed.
 
 Unresolved assumptions (decision log):
 

@@ -5,8 +5,8 @@ Legend: `NOT STARTED`, `IN PROGRESS`, `PASS`, `FAIL`, `BLOCKED`, `NOT APPLICABLE
 | ID | Requirement | Evidence required | Initial status |
 |---|---|---|---|
 | M0-01 | Redox source revision pinned | commit hash + license | PASS (redox-os/redox `3c9b9cd92e35d5f8ff71b3ae5ab0c4b97cd6687b`, MIT, accessed 2026-12-25) |
-| M0-02 | Reproducible build environment | setup doc + build log | IN PROGRESS (setup doc `docs/operations/redox-build-environment.md` added 2026-12-25; build log missing) |
-| M0-03 | Redox boots in QEMU | boot log + test result | NOT STARTED |
+| M0-02 | Reproducible build environment | setup doc + build log | PASS (doc `docs/operations/redox-build-environment.md`; build log `docs/operations/logs/redox-build-20261225T142200Z-3c9b9cd.log`, 70 recipes, exit 0, 2026-12-25) |
+| M0-03 | Redox boots in QEMU | boot log + test result | PASS (3 of 3 boots reached `redox login:`, 2026-12-25; logs `docs/operations/logs/redox-qemu-boot-*.log`; TCG in Docker container, not KVM) |
 | M0-04 | ARM64 reference board selected | board datasheet + support analysis | NOT STARTED |
 | M0-05 | Three Samsung models profiled | completed hardware profiles | NOT STARTED |
 | M0-06 | Recovery status determined per model | vendor evidence + reviewed procedure | NOT STARTED |
@@ -72,3 +72,26 @@ A criterion requiring runtime or hardware evidence cannot pass by code inspectio
 - Added `docs/operations/logs/README.md` (log naming, required header, rules) and unignored `docs/operations/logs/*.log` in `.gitignore`.
 - Current machine facts recorded: Windows host with Docker 29.9.3 (WSL2 `docker-desktop`), no Podman, no `qemu-system-x86_64` in `PATH`. This host cannot run the selected procedure as is.
 - No Redox source was cloned or built; no log exists. M0-02 stays IN PROGRESS, M0-03 stays NOT STARTED.
+
+### 2026-12-25 — Redox build and QEMU boot (M0-02, M0-03)
+
+Environment used: Windows 11 host with Docker Desktop 29.9.3 (WSL2). No Podman and no QEMU on the Windows host, so the build ran inside the upstream CI container image `docker.io/redoxos/redox-base-x86_64:latest` (Debian 13, digest `sha256:2c5df10bb52f2163e5647e7f0f514aa191a2662cb4c43b7c199e6b1fda041469`) in a Docker named volume (`redox-m0-work`), with the settings of the upstream `.gitlab-ci.yml` `img` job.
+
+Build:
+
+- Source: `git clone https://github.com/redox-os/redox.git`, checkout `3c9b9cd92e35d5f8ff71b3ae5ab0c4b97cd6687b`.
+- Command: `PODMAN_BUILD=0 SKIP_CHECK_TOOLS=1 REPO_BINARY=1 FSTOOLS_NO_MOUNT=1 COOKBOOK_VERBOSE=false make desktop`.
+- Attempt 1 failed: source tree was on a Windows bind mount; recipe `pop-icon-theme` failed with `Package archive error: Failed to commit transaction ... No such file or directory (os error 2) ... Renaming file`.
+- Attempt 2 passed: fresh clone and build inside the Linux volume. 70 recipes cooked, 0 failed, `MAKE_EXIT:0`.
+- Artifacts: `build/x86_64/desktop/harddrive.img` (681574400 bytes, sha256 `cea83a39320409f9feaf603ee93e9e8d469e10b5fdb633d024d75fd63d37033a` before boot), `build/x86_64/desktop/redox-live.iso` (681574400 bytes, sha256 `75b301001fe7f33d01c1b0a0182a3aefda76610331b52fcd718d79fa1fe632f1`).
+- Log: `docs/operations/logs/redox-build-20261225T142200Z-3c9b9cd.log`. Artifacts are not committed (size); they stay in the Docker volume.
+
+QEMU boot:
+
+- Command: `PODMAN_BUILD=0 SKIP_CHECK_TOOLS=1 FSTOOLS_NO_MOUNT=1 make qemu gpu=no kvm=no` inside the same container; QEMU 10.0.13, machine q35, 4 vCPU, 2048 MB RAM, `-nographic -vga none`, TCG (no `/dev/kvm` in the container).
+- Result: 3 of 3 boots reached the `redox login:` prompt (run 1: 150 s timeout; runs 2 and 3: 60 s timeout). QEMU exit code 124 means `timeout` stopped it after the prompt appeared.
+- Logs: `docs/operations/logs/redox-qemu-boot-20261225T143846Z-3c9b9cd.log`, `...-2-...`, `...-3-...`.
+- Observed non-fatal messages: `orbital` cannot open a display (expected with `gpu=no`), ALSA finds no sound card (expected), AHCI logs `I/O error` lines during early boot.
+- Not tested: KVM acceleration, graphical output, login, any guest application.
+
+Result: M0-02 PASS, M0-03 PASS. Environment deviation from `redox-build-environment.md`: Docker instead of Podman on the Windows host.

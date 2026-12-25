@@ -1,0 +1,151 @@
+# Redox QEMU boot log (run 1 of 3)
+# Date (UTC): 2026-12-25
+# Operator: Freebuff agent, for owner @spacesarmat
+# Host: Docker Desktop 29.9.3 (WSL2) on Windows 11; container redoxos/redox-base-x86_64:latest
+# Image: build/x86_64/desktop/harddrive.img (sha256 cea83a39320409f9feaf603ee93e9e8d469e10b5fdb633d024d75fd63d37033a)
+# Command: env PODMAN_BUILD=0 SKIP_CHECK_TOOLS=1 FSTOOLS_NO_MOUNT=1 make qemu gpu=no kvm=no  (started via timeout -k 10 150)
+# QEMU: 10.0.13, machine q35, 4 vCPU (core2duo), 2048 MB RAM, -nographic -vga none, TCG (no /dev/kvm)
+# Result: booted to "redox login:" prompt. Exit code 124 because timeout stopped QEMU after 150 s; not a boot failure.
+# Notes: orbital fails to open display (expected with gpu=no); ALSA has no sound card (expected). AHCI reports I/O error lines during early boot.
+sccache not found in PATH
+env -u RUSTUP_TOOLCHAIN -u CC -u TARGET cargo build --manifest-path Cargo.toml --release --locked 
+    Finished `release` profile [optimized] target(s) in 0.10s
+mkdir -p build
+touch build/fstools.tag
+truncate -s 1g build/x86_64/desktop/extra.img
+qemu-system-x86_64 -d guest_errors -name "Redox OS x86_64" -device qemu-xhci -smp 4 -m 2048 -chardev stdio,id=debug,signal=off,mux=on,"" -serial chardev:debug -mon chardev=debug -machine q35 -device ich9-intel-hda -device hda-output -device e1000,netdev=net0,id=nic0 -netdev user,id=net0 -object filter-dump,id=f1,netdev=net0,file=build/x86_64/desktop/network.pcap -nographic -vga none -drive file=build/x86_64/desktop/harddrive.img,format=raw,if=none,id=drv0 -device nvme,drive=drv0,serial=NVME_SERIAL -drive file=build/x86_64/desktop/extra.img,format=raw,if=none,id=drv1 -device nvme,drive=drv1,serial=NVME_EXTRA -cpu core2duo
+ALSA lib confmisc.c:855:(parse_card) cannot find card '0'
+ALSA lib conf.c:5205:(_snd_config_evaluate) function snd_func_card_inum returned error: No such file or directory
+ALSA lib confmisc.c:422:(snd_func_concat) error evaluating strings
+ALSA lib conf.c:5205:(_snd_config_evaluate) function snd_func_concat returned error: No such file or directory
+ALSA lib confmisc.c:1342:(snd_func_refer) error evaluating name
+ALSA lib conf.c:5205:(_snd_config_evaluate) function snd_func_refer returned error: No such file or directory
+ALSA lib conf.c:5728:(snd_config_expand) Evaluate error: No such file or directory
+ALSA lib pcm.c:2722:(snd_pcm_open_noupdate) Unknown PCM default
+alsa: Could not initialize DAC
+alsa: Failed to open `default':
+alsa: Reason: No such file or directory
+ALSA lib confmisc.c:855:(parse_card) cannot find card '0'
+ALSA lib conf.c:5205:(_snd_config_evaluate) function snd_func_card_inum returned error: No such file or directory
+ALSA lib confmisc.c:422:(snd_func_concat) error evaluating strings
+ALSA lib conf.c:5205:(_snd_config_evaluate) function snd_func_concat returned error: No such file or directory
+ALSA lib confmisc.c:1342:(snd_func_refer) error evaluating name
+ALSA lib conf.c:5205:(_snd_config_evaluate) function snd_func_refer returned error: No such file or directory
+ALSA lib conf.c:5728:(snd_config_expand) Evaluate error: No such file or directory
+ALSA lib pcm.c:2722:(snd_pcm_open_noupdate) Unknown PCM default
+alsa: Could not initialize DAC
+alsa: Failed to open `default':
+alsa: Reason: No such file or directory
+audio: Could not create a backend for voice `dac'
+c[?7l[2J[0mSeaBIOS (version 1.16.3-debian-1.16.3-2)
+
+
+iPXE (https://ipxe.org) 00:03.0 C000 PCI2.10 PnP PMM+7EFC6C00+7EF06C00 C000
+Press Ctrl-B to configure iPXE (PCI 00:03.0)...                                                                               
+
+
+Booting from Hard Disk...
+Stage 1
+00000022#007F 0000:C000
+000000A1#007F 0FE0:C000
+00000120#007F 1FC0:C000
+0000019F#007F 2FA0:C000
+0000021E#002C 3F80:C000
+Stage c[?7l[2J[0m2Starting graphical debug
+Framebuffer not found
+kernel::arch::x86_shared::start:INFO -- Redox OS starting...
+kernel::startup::memory:INFO -- Memory 100000:7FFD0000 contains reservation 37F1000:37FE000
+kernel::startup::memory:INFO -- Memory 100000:37F1000 contains reservation 145000:26D000
+kernel::startup::memory:INFO -- Memory 100000:145000 overlaps with reservation 100000:101000
+kernel::startup::memory:INFO -- Memory 101000:145000 overlaps with reservation 125000:145000
+kernel::startup::memory:INFO -- Memory 26D000:37F1000 contains reservation 1D27000:37E2000
+kernel::startup::memory:INFO -- Memory: 2019 MB
+kernel::startup::memory:INFO -- Highest huge page level: 1
+kernel::startup::memory:INFO -- Permanently used: 1112 KB
+kernel::arch::x86_shared::start:INFO -- Now on kmain stack
+Unable to find HPET
+PC-AT 8259 present, keeping PIC.
+Failed to determine NUMA topology
+init: switchroot to /scheme/initfs /scheme/initfs/etc
+randd: Seeding failed, no entropy source.  Random numbers on this platform are NOT SECURE
+vesad: No boot framebuffer
+fbbootlogd: No display present yet: Invalid argument (os error 22)
+[3m[38;5;15m2026-12-25T14-38-45.805[m[39m[3m[38;5;7mZ[m[39m [[38;5;7m@acpid[39m:32 [1m[38;5;12mINFO[m[39m] [1m[38;5;15macpid start[m[39m
+[3m[38;5;15m2026-12-25T14-38-45.823[m[39m[3m[38;5;7mZ[m[39m [[38;5;7m@acpid[39m:116 [1m[38;5;12mINFO[m[39m] [1m[38;5;15macpid ready[m[39m
+[3m[38;5;15m2026-12-25T14-38-45.826[m[39m[3m[38;5;7mZ[m[39m [[38;5;7m@hwd[39m:25 [1m[38;5;12mINFO[m[39m] [1m[38;5;15musing ACPI backend[m[39m
+[3m[38;5;15m2026-12-25T14-38-45.890[m[39m[3m[38;5;7mZ[m[39m [[38;5;7m@pcid[39m:248 [1m[38;5;12mINFO[m[39m] [1m[38;5;15mPCI SG-BS:DV.F VEND:DEVI CL.SC.IN.RV[m[39m
+[3m[38;5;15m2026-12-25T14-38-45.903[m[39m[3m[38;5;7mZ[m[39m [[38;5;7m@pcid[39m:345 [1m[38;5;12mINFO[m[39m] [1m[38;5;15mPCI 0000:00:00.0 8086:29C0 06.00.00.00 HostBridge[m[39m
+[3m[38;5;15m2026-12-25T14-38-45.911[m[39m[3m[38;5;7mZ[m[39m [[38;5;7m@pcid[39m:345 [1m[38;5;12mINFO[m[39m] [1m[38;5;15mPCI 0000:00:01.0 1B36:000D 0C.03.30.01 UsbController Xhci[m[39m
+[3m[38;5;15m2026-12-25T14-38-45.924[m[39m[3m[38;5;7mZ[m[39m [[38;5;7m@pcid[39m:345 [1m[38;5;12mINFO[m[39m] [1m[38;5;15mPCI 0000:00:02.0 8086:293E 04.03.00.03 OtherMultimediaDevice[m[39m
+[3m[38;5;15m2026-12-25T14-38-45.932[m[39m[3m[38;5;7mZ[m[39m [[38;5;7m@pcid[39m:345 [1m[38;5;12mINFO[m[39m] [1m[38;5;15mPCI 0000:00:03.0 8086:100E 02.00.00.03 EthernetController[m[39m
+[3m[38;5;15m2026-12-25T14-38-45.940[m[39m[3m[38;5;7mZ[m[39m [[38;5;7m@pcid[39m:345 [1m[38;5;12mINFO[m[39m] [1m[38;5;15mPCI 0000:00:04.0 1B36:0010 01.08.02.02 NvmeController[m[39m
+[3m[38;5;15m2026-12-25T14-38-45.951[m[39m[3m[38;5;7mZ[m[39m [[38;5;7m@pcid[39m:345 [1m[38;5;12mINFO[m[39m] [1m[38;5;15mPCI 0000:00:05.0 1B36:0010 01.08.02.02 NvmeController[m[39m
+[3m[38;5;15m2026-12-25T14-38-45.960[m[39m[3m[38;5;7mZ[m[39m [[38;5;7m@pcid[39m:345 [1m[38;5;12mINFO[m[39m] [1m[38;5;15mPCI 0000:00:1f.0 8086:2918 06.01.00.02 IsaBridge[m[39m
+[3m[38;5;15m2026-12-25T14-38-45.966[m[39m[3m[38;5;7mZ[m[39m [[38;5;7m@pcid[39m:345 [1m[38;5;12mINFO[m[39m] [1m[38;5;15mPCI 0000:00:1f.2 8086:2922 01.06.01.02 SataController[m[39m
+[3m[38;5;15m2026-12-25T14-38-45.975[m[39m[3m[38;5;7mZ[m[39m [[38;5;7m@pcid[39m:345 [1m[38;5;12mINFO[m[39m] [1m[38;5;15mPCI 0000:00:1f.3 8086:2930 0C.05.00.02 SmBusController[m[39m
+[3m[38;5;15m2026-12-25T14-38-45.988[m[39m[3m[38;5;7mZ[m[39m [[38;5;7m@acpi::aml[39m:136 [1m[38;5;12mINFO[m[39m] [1m[38;5;15mInitializing AML interpreter v6.1.1[m[39m
+[3m[38;5;15m2026-12-25T14-38-46.077[m[39m[3m[38;5;7mZ[m[39m [[38;5;7m@pcid_spawner[39m:87 [1m[38;5;12mINFO[m[39m] [1m[38;5;15mpcid-spawner: spawn "/scheme/initfs/lib/drivers/nvmed"[m[39m
+[3m[38;5;15m2026-12-25T14-38-46.203[m[39m[3m[38;5;7mZ[m[39m [[38;5;7m@nvmed[39m:107 [1m[38;5;9mERROR[m[39m] [1m[38;5;15mnvmed: Successfully set process priority to 10[m[39m
+[3m[38;5;15m2026-12-25T14-38-46.235[m[39m[3m[38;5;7mZ[m[39m [[38;5;7m@nvmed::nvme::identify[39m:176 [1m[38;5;12mINFO[m[39m] [1m[38;5;15m  - Model: QEMU NVMe Ctrl                          10.0.13 Serial: NVME_SERIAL Firmware:  TR   [m[39m
+[3m[38;5;15m2026-12-25T14-38-46.245[m[39m[3m[38;5;7mZ[m[39m [[38;5;7m@nvmed::nvme::identify[39m:214 [1m[38;5;12mINFO[m[39m] [1m[38;5;15mNSID: 1 Size: 1331200 Capacity: 1331200[m[39m
+[3m[38;5;15m2026-12-25T14-38-46.378[m[39m[3m[38;5;7mZ[m[39m [[38;5;7m@pcid_spawner[39m:87 [1m[38;5;12mINFO[m[39m] [1m[38;5;15mpcid-spawner: spawn "/scheme/initfs/lib/drivers/nvmed"[m[39m
+[3m[38;5;15m2026-12-25T14-38-46.430[m[39m[3m[38;5;7mZ[m[39m [[38;5;7m@nvmed[39m:107 [1m[38;5;9mERROR[m[39m] [1m[38;5;15mnvmed: Successfully set process priority to 10[m[39m
+[3m[38;5;15m2026-12-25T14-38-46.457[m[39m[3m[38;5;7mZ[m[39m [[38;5;7m@nvmed::nvme::identify[39m:176 [1m[38;5;12mINFO[m[39m] [1m[38;5;15m  - Model: QEMU NVMe Ctrl                          10.0.13 Serial: NVME_EXTRA Firmware:  TR   [m[39m
+[3m[38;5;15m2026-12-25T14-38-46.468[m[39m[3m[38;5;7mZ[m[39m [[38;5;7m@nvmed::nvme::identify[39m:214 [1m[38;5;12mINFO[m[39m] [1m[38;5;15mNSID: 1 Size: 2097152 Capacity: 2097152[m[39m
+[3m[38;5;15m2026-12-25T14-38-46.495[m[39m[3m[38;5;7mZ[m[39m [[38;5;7m@pcid_spawner[39m:87 [1m[38;5;12mINFO[m[39m] [1m[38;5;15mpcid-spawner: spawn "/scheme/initfs/lib/drivers/ahcid"[m[39m
+[3m[38;5;15m2026-12-25T14-38-46.540[m[39m[3m[38;5;7mZ[m[39m [[38;5;7m@ahcid[39m:36 [1m[38;5;12mINFO[m[39m] [1m[38;5;15mAHCI pci-0000-00-1f.2 on: 4=PC080 5=FEBF0000 IRQ: 10[m[39m
+[3m[38;5;15m2026-12-25T14-38-46.550[m[39m[3m[38;5;7mZ[m[39m [[38;5;7m@ahcid::ahci[39m:54 [1m[38;5;12mINFO[m[39m] [1m[38;5;15mpci-0000-00-1f.2_ahci-0: None[m[39m
+[3m[38;5;15m2026-12-25T14-38-46.556[m[39m[3m[38;5;7mZ[m[39m [[38;5;7m@ahcid::ahci[39m:54 [1m[38;5;12mINFO[m[39m] [1m[38;5;15mpci-0000-00-1f.2_ahci-1: None[m[39m
+[3m[38;5;15m2026-12-25T14-38-46.561[m[39m[3m[38;5;7mZ[m[39m [[38;5;7m@ahcid::ahci[39m:54 [1m[38;5;12mINFO[m[39m] [1m[38;5;15mpci-0000-00-1f.2_ahci-2: SATAPI[m[39m
+[3m[38;5;15m2026-12-25T14-38-46.609[m[39m[3m[38;5;7mZ[m[39m [[38;5;7m@ahcid::ahci::hba[39m:249 [1m[38;5;12mINFO[m[39m] [1m[38;5;15mSerial: QM00005 Firmware: 2.5+ Model: QEMU DVD-ROM 28-bit LBA Size: 0 MB[m[39m
+[3m[38;5;15m2026-12-25T14-38-46.615[m[39m[3m[38;5;7mZ[m[39m [[38;5;7m@ahcid::ahci::hba[39m:445 [1m[38;5;9mERROR[m[39m] [1m[38;5;15mIS 40000000 IE 17 CMD 6 TFD 2041[m[39m
+[3m[38;5;15m2026-12-25T14-38-46.621[m[39m[3m[38;5;7mZ[m[39m [[38;5;7m@ahcid::ahci::hba[39m:446 [1m[38;5;9mERROR[m[39m] [1m[38;5;15mSSTS 113 SCTL 700 SERR 0 SACT 0[m[39m
+[3m[38;5;15m2026-12-25T14-38-46.626[m[39m[3m[38;5;7mZ[m[39m [[38;5;7m@ahcid::ahci::hba[39m:450 [1m[38;5;9mERROR[m[39m] [1m[38;5;15mCI 0 SNTF 0 FBS 0[m[39m
+[3m[38;5;15m2026-12-25T14-38-46.641[m[39m[3m[38;5;7mZ[m[39m [[38;5;7m@ahcid::ahci[39m:67 [1m[38;5;9mERROR[m[39m] [1m[38;5;15m2: I/O error[m[39m
+[3m[38;5;15m2026-12-25T14-38-46.645[m[39m[3m[38;5;7mZ[m[39m [[38;5;7m@ahcid::ahci[39m:54 [1m[38;5;12mINFO[m[39m] [1m[38;5;15mpci-0000-00-1f.2_ahci-3: None[m[39m
+[3m[38;5;15m2026-12-25T14-38-46.649[m[39m[3m[38;5;7mZ[m[39m [[38;5;7m@ahcid::ahci[39m:54 [1m[38;5;12mINFO[m[39m] [1m[38;5;15mpci-0000-00-1f.2_ahci-4: None[m[39m
+[3m[38;5;15m2026-12-25T14-38-46.654[m[39m[3m[38;5;7mZ[m[39m [[38;5;7m@ahcid::ahci[39m:54 [1m[38;5;12mINFO[m[39m] [1m[38;5;15mpci-0000-00-1f.2_ahci-5: None[m[39m
+init: switchroot to /usr /etc
+[3m[38;5;15m2026-12-25T14-38-47.403[m[39m[3m[38;5;7mZ[m[39m [[38;5;7m@pcid_spawner[39m:87 [1m[38;5;12mINFO[m[39m] [1m[38;5;15mpcid-spawner: spawn "/usr/lib/drivers/xhcid"[m[39m
+[3m[38;5;15m2026-12-25T14-38-47.616[m[39m[3m[38;5;7mZ[m[39m [[38;5;7m@xhcid[39m:99 [1m[38;5;12mINFO[m[39m] [1m[38;5;15mXHCI pci-0000-00-01.0 on: 0=00000000FEBE0000 IRQ: 10[m[39m
+[3m[38;5;15m2026-12-25T14-38-47.692[m[39m[3m[38;5;7mZ[m[39m [[38;5;7m@pcid_spawner[39m:87 [1m[38;5;12mINFO[m[39m] [1m[38;5;15mpcid-spawner: spawn "/usr/lib/drivers/ihdad"[m[39m
+[3m[38;5;15m2026-12-25T14-38-47.781[m[39m[3m[38;5;7mZ[m[39m [[38;5;7m@ihdad[39m:40 [1m[38;5;12mINFO[m[39m] [1m[38;5;15mIHDA pci-0000-00-02.0 on: 0=FEBE4000 IRQ: 11[m[39m
+intel-hda: write to r/o reg CORBSIZE
+ALSA lib confmisc.c:855:(parse_card) cannot find card '0'
+ALSA lib conf.c:5205:(_snd_config_evaluate) function snd_func_card_inum returned error: No such file or directory
+ALSA lib confmisc.c:422:(snd_func_concat) error evaluating strings
+ALSA lib conf.c:5205:(_snd_config_evaluate) function snd_func_concat returned error: No such file or directory
+ALSA lib confmisc.c:1342:(snd_func_refer) error evaluating name
+ALSA lib conf.c:5205:(_snd_config_evaluate) function snd_func_refer returned error: No such file or directory
+ALSA lib conf.c:5728:(snd_config_expand) Evaluate error: No such file or directory
+ALSA lib pcm.c:2722:(snd_pcm_open_noupdate) Unknown PCM default
+alsa: Could not initialize DAC
+alsa: Failed to open `default':
+alsa: Reason: No such file or directory
+ALSA lib confmisc.c:855:(parse_card) cannot find card '0'
+ALSA lib conf.c:5205:(_snd_config_evaluate) function snd_func_card_inum returned error: No such file or directory
+ALSA lib confmisc.c:422:(snd_func_concat) error evaluating strings
+ALSA lib conf.c:5205:(_snd_config_evaluate) function snd_func_concat returned error: No such file or directory
+ALSA lib confmisc.c:1342:(snd_func_refer) error evaluating name
+ALSA lib conf.c:5205:(_snd_config_evaluate) function snd_func_refer returned error: No such file or directory
+ALSA lib conf.c:5728:(snd_config_expand) Evaluate error: No such file or directory
+ALSA lib pcm.c:2722:(snd_pcm_open_noupdate) Unknown PCM default
+alsa: Could not initialize DAC
+alsa: Failed to open `default':
+alsa: Reason: No such file or directory
+audio: Could not create a backend for voice `dac'
+[3m[38;5;15m2026-12-25T14-38-47.815[m[39m[3m[38;5;7mZ[m[39m [[38;5;7m@pcid_spawner[39m:87 [1m[38;5;12mINFO[m[39m] [1m[38;5;15mpcid-spawner: spawn "/usr/lib/drivers/e1000d"[m[39m
+[3m[38;5;15m2026-12-25T14-38-47.908[m[39m[3m[38;5;7mZ[m[39m [[38;5;7m@e1000d[39m:34 [1m[38;5;12mINFO[m[39m] [1m[38;5;15mE1000 pci-0000-00-03.0 on: 0=FEBC0000 1=PC000 IRQ: 11[m[39m
+[3m[38;5;15m2026-12-25T14-38-49.876[m[39m[3m[38;5;7mZ[m[39m [[38;5;7m@fbcond::text[39m:40 [1m[38;5;12mINFO[m[39m] [1m[38;5;15mfbcond: Performing handoff[m[39m
+[3m[38;5;15m2026-12-25T14-38-49.887[m[39m[3m[38;5;7mZ[m[39m [[38;5;7m@fbcond::text[39m:45 [1m[38;5;9mERROR[m[39m] [1m[38;5;15mfbcond: No display present yet: Invalid argument (os error 22)[m[39m
+[s[999;999H[6n[u[3m[38;5;15m2026-12-25T14-38-50.570[m[39m[3m[38;5;7mZ[m[39m [[38;5;7morbital@orbital::core[39m:94 [1m[38;5;9mERROR[m[39m] [1m[38;5;15mfailed to open display: Invalid argument (os error 22)[m[39m
+[3m[38;5;15m2026-12-25T14-38-50.579[m[39m[3m[38;5;7mZ[m[39m [[38;5;7morbital@orbital[39m:84 [1m[38;5;9mERROR[m[39m] [1m[38;5;15merror during daemon execution, exiting with status=1: could not open display, caused by: Invalid argument (os error 22)[m[39m
+########## Redox OS ##########
+# Login with the following:  #
+# `user`                     #
+# `root`:`password`          #
+##############################
+ 
+⏎                                                                                [1mredox login:[0m [?1000l[?1l[J[1mredox login:[0m qemu-system-x86_64: terminating on signal 15 from pid 13082 (timeout)
+make: *** [mk/qemu.mk:400: qemu] Terminated
+QEMU_WRAPPER_EXIT:124
