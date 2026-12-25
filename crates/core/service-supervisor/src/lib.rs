@@ -3,8 +3,10 @@
 //! The supervisor keeps lifecycle state and health for a set of services. It
 //! starts and stops them through the `ServiceRunner` boundary, records
 //! failures and applies the bounded restart/backoff policy from `restart`.
-//! It contains no OS-specific calls. A platform adapter (host mock or Redox
-//! process runner) implements `ServiceRunner`.
+//! Each service can have its own restart policy or no policy at all; a
+//! supervisor-wide policy is only the default for `register`. It contains no
+//! OS-specific calls. A platform adapter (host mock or Redox process runner)
+//! implements `ServiceRunner`.
 //!
 //! The supervisor has no timer loop. The caller supplies time in milliseconds
 //! to `refresh` and starts the service again when `restart_decision` is due.
@@ -90,6 +92,7 @@ impl std::error::Error for SupervisorError {}
 struct ServiceRecord<H> {
     handle: Option<H>,
     health: ServiceHealth,
+    restart_policy: Option<RestartPolicy>,
     restart_tracker: Option<RestartTracker>,
     restart_decision: Option<RestartDecision>,
 }
@@ -134,31 +137,59 @@ pub struct TickReport {
 pub struct Supervisor<R: ServiceRunner> {
     runner: R,
     services: BTreeMap<ServiceId, ServiceRecord<R::Handle>>,
-    restart_policy: Option<RestartPolicy>,
+    default_restart_policy: Option<RestartPolicy>,
 }
 
 impl<R: ServiceRunner> Supervisor<R> {
-    /// Create a supervisor without a restart policy.
+    /// Create a supervisor without a default restart policy.
     ///
-    /// Failures are recorded as `Failed` with zero restart attempts.
+    /// A service registered with `register` has no restart policy. Use
+    /// `register_with_policy` to give a service its own policy.
     pub fn new(runner: R) -> Self {
         Self {
             runner,
             services: BTreeMap::new(),
-            restart_policy: None,
+            default_restart_policy: None,
         }
     }
 
-    /// Create a supervisor that applies `policy` to every registered service.
+    /// Create a supervisor with a default restart policy for `register`.
+    ///
+    /// The default applies to services registered with `register` without an
+    /// explicit policy. `register_with_policy` overrides it per service,
+    /// including `None` to give that service no restart policy.
     pub fn with_restart_policy(runner: R, policy: RestartPolicy) -> Self {
         Self {
             runner,
             services: BTreeMap::new(),
-            restart_policy: Some(policy),
+            default_restart_policy: Some(policy),
         }
     }
 
+    /// Register a service with the supervisor default restart policy.
+    ///
+    /// With `Supervisor::new` the default is `None`; with
+    /// `Supervisor::with_restart_policy` the default is that policy.
     pub fn register(&mut self, id: ServiceId) -> Result<(), SupervisorError> {
+        let policy = self.default_restart_policy;
+        self.register_service(id, policy)
+    }
+
+    /// Register a service with its own restart policy, or with no policy when
+    /// `policy` is `None`. This overrides the supervisor default.
+    pub fn register_with_policy(
+        &mut self,
+        id: ServiceId,
+        policy: Option<RestartPolicy>,
+    ) -> Result<(), SupervisorError> {
+        self.register_service(id, policy)
+    }
+
+    fn register_service(
+        &mut self,
+        id: ServiceId,
+        policy: Option<RestartPolicy>,
+    ) -> Result<(), SupervisorError> {
         if self.services.contains_key(&id) {
             return Err(SupervisorError::AlreadyRegistered(id));
         }
@@ -167,11 +198,20 @@ impl<R: ServiceRunner> Supervisor<R> {
             ServiceRecord {
                 handle: None,
                 health: ServiceHealth::stopped(),
-                restart_tracker: self.restart_policy.map(RestartTracker::new),
+                restart_policy: policy,
+                restart_tracker: policy.map(RestartTracker::new),
                 restart_decision: None,
             },
         );
         Ok(())
+    }
+
+    /// Restart policy of one registered service, if any.
+    pub fn restart_policy(&self, id: &ServiceId) -> Result<Option<RestartPolicy>, SupervisorError> {
+        self.services
+            .get(id)
+            .map(|record| record.restart_policy)
+            .ok_or_else(|| SupervisorError::UnknownService(id.clone()))
     }
 
     pub fn start(&mut self, id: &ServiceId) -> Result<(), SupervisorError> {
@@ -394,6 +434,10 @@ mod tests {
         ));
         assert!(matches!(
             supervisor.restart_decision(&id),
+            Err(SupervisorError::UnknownService(_))
+        ));
+        assert!(matches!(
+            supervisor.restart_policy(&id),
             Err(SupervisorError::UnknownService(_))
         ));
     }
