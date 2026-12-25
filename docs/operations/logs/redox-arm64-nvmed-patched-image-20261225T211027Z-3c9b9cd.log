@@ -1,0 +1,287 @@
+=== patched image build start 2026-12-25T21:10:27Z ===
+sccache not found in PATH
+mkdir -p build/aarch64/minimal
+fusermount3 -u build/aarch64/minimal/filesystem || true
+fusermount3: failed to unmount /work/redox-m2-clean/build/aarch64/minimal/filesystem: Operation not permitted
+fusermount3 -u /tmp/redox_installer || true
+fusermount3: failed to unmount /tmp/redox_installer: Operation not permitted
+rm -rf build/aarch64/minimal/harddrive.img  build/aarch64/minimal/harddrive.img.partial build/aarch64/minimal/filesystem
+FILESYSTEM_SIZE= && \
+if [ -z "$FILESYSTEM_SIZE" ] ; then \
+FILESYSTEM_SIZE=256; \
+fi && \
+truncate -s "$FILESYSTEM_SIZE"m build/aarch64/minimal/harddrive.img.partial
+umask 022 && build/fstools/bin/redox_installer --cookbook=. --config-name=minimal --repo-binary --no-mount -c config/aarch64/raspi3bp/minimal.toml build/aarch64/minimal/harddrive.img.partial
+Installing to build/aarch64/minimal/harddrive.img.partial:
+files:
+- /etc/login_schemes.toml size=462 B
+- /etc/hostname size=5 B
+- /etc/net/dns size=8 B
+- /etc/net/ip size=10 B
+- /etc/net/ip_router size=9 B
+- /etc/net/ip_subnet size=14 B
+- /usr/lib/os-release size=221 B
+- /etc/os-release -> ../usr/lib/os-release
+- /etc/pkg.d/50_redox size=31 B
+- /usr type=dir mode=755
+- /usr/bin type=dir mode=755
+- /bin -> usr/bin
+- /usr/include type=dir mode=755
+- /include -> usr/include
+- /usr/lib type=dir mode=755
+- /lib -> usr/lib
+- /usr/libexec type=dir mode=755
+- /usr/share type=dir mode=755
+- /share -> usr/share
+- /var type=dir mode=755
+- /var/cache type=dir mode=755
+- /var/empty type=dir mode=755
+- /var/lib type=dir mode=755
+- /var/lock type=dir mode=1777
+- /var/log type=dir mode=755
+- /var/run type=dir mode=755
+- /var/tmp type=dir mode=1777
+- /usr/lib/init.d/30_console_switch size=44 B
+- /usr/lib/init.d/40_pkg_trigger size=44 B
+- filesystem.toml size=5.20 KB
+- /usr/lib/os-release size=70 B append=yes
+users:
+- nobody: uid=65534 gid=65534 home=/nonexistent shell=/usr/bin/false
+- root: uid=0 gid=0 shell=/usr/bin/ion password=yes
+- user: shell=/usr/bin/ion
+packages:  base bootloader ca-certificates coreutils extrautils ion kernel kibi libgcc libstdcxx netdb netutils pkgutils relibc userutils uutils uutils-grep uutils-procps
+
+Overwriting build/aarch64/minimal/harddrive.img.partial with size 256 MB
+ bootloader[2KFetching: [1/1][2KFetch complete.
+
+Packages to install:
+  + bootloader
+
+  Download size:  320 KB
+  Install size:   320 KB
+
+[2KExtracting bootloader[2KExtracting bootloader [2/2]
+Committing changes...
+[2KCommitting: [2/2]
+Commit done.
+Opening disk build/aarch64/minimal/harddrive.img.partial
+Write bootloader with size 0x0
+Writing protective MBR with disk blocks 0x7ffff
+Writing GPT tables: {
+    1: Partition {
+        part_type_guid: Type {
+            guid: "21686148-6449-6E6F-744E-656564454649",
+            os: None,
+        },
+        part_guid: c492008b-2e91-482e-ad43-edec0de98e06,
+        first_lba: 34,
+        last_lba: 2047,
+        flags: 0,
+        name: "BIOS",
+    },
+    2: Partition {
+        part_type_guid: Type {
+            guid: "C12A7328-F81F-11D2-BA4B-00A0C93EC93B",
+            os: None,
+        },
+        part_guid: 0a5829a1-235d-43d0-8b7d-f9c06d0bf38f,
+        first_lba: 2048,
+        last_lba: 264191,
+        flags: 0,
+        name: "EFI",
+    },
+    3: Partition {
+        part_type_guid: Type {
+            guid: "0FC63DAF-8483-4772-8E79-3D69D8477DE4",
+            os: Linux,
+        },
+        part_guid: de4ae78e-d742-49d0-aa69-7cf0bf45b70f,
+        first_lba: 264192,
+        last_lba: 522239,
+        flags: 0,
+        name: "REDOX",
+    },
+}
+Formatting EFI partition...
+Opening EFI partition
+Creating EFI directory
+Creating EFI/BOOT directory
+Writing EFI/BOOT/BOOTAA64.EFI file with size 0x27c00
+Installing to RedoxFS partition with size 0x7dffe00
+Create file parent /tmp/redox_installer_80251/etc
+Create file /tmp/redox_installer_80251/etc/login_schemes.toml
+Create file parent /tmp/redox_installer_80251/etc
+Create file /tmp/redox_installer_80251/etc/hostname
+Create file parent /tmp/redox_installer_80251/etc/net
+Create file /tmp/redox_installer_80251/etc/net/dns
+Create file parent /tmp/redox_installer_80251/etc/net
+Create file /tmp/redox_installer_80251/etc/net/ip
+Create file parent /tmp/redox_installer_80251/etc/net
+Create file /tmp/redox_installer_80251/etc/net/ip_router
+Create file parent /tmp/redox_installer_80251/etc/net
+Create file /tmp/redox_installer_80251/etc/net/ip_subnet
+Create file parent /tmp/redox_installer_80251/usr/lib
+Create file /tmp/redox_installer_80251/usr/lib/os-release
+Create file parent /tmp/redox_installer_80251/etc
+Create symlink /tmp/redox_installer_80251/etc/os-release to ../usr/lib/os-release
+Create file parent /tmp/redox_installer_80251/etc/pkg.d
+Create file /tmp/redox_installer_80251/etc/pkg.d/50_redox
+Create directory /tmp/redox_installer_80251/usr
+Create directory /tmp/redox_installer_80251/usr/bin
+Create file parent /tmp/redox_installer_80251
+Create symlink /tmp/redox_installer_80251/bin to usr/bin
+Create directory /tmp/redox_installer_80251/usr/include
+Create file parent /tmp/redox_installer_80251
+Create symlink /tmp/redox_installer_80251/include to usr/include
+Create directory /tmp/redox_installer_80251/usr/lib
+Create file parent /tmp/redox_installer_80251
+Create symlink /tmp/redox_installer_80251/lib to usr/lib
+Create directory /tmp/redox_installer_80251/usr/libexec
+Create directory /tmp/redox_installer_80251/usr/share
+Create file parent /tmp/redox_installer_80251
+Create symlink /tmp/redox_installer_80251/share to usr/share
+Create directory /tmp/redox_installer_80251/var
+Create directory /tmp/redox_installer_80251/var/cache
+Create directory /tmp/redox_installer_80251/var/empty
+Create directory /tmp/redox_installer_80251/var/lib
+Create directory /tmp/redox_installer_80251/var/lock
+Create directory /tmp/redox_installer_80251/var/log
+Create directory /tmp/redox_installer_80251/var/run
+Create directory /tmp/redox_installer_80251/var/tmp
+Create file parent /tmp/redox_installer_80251/usr/lib/init.d
+Create file /tmp/redox_installer_80251/usr/lib/init.d/30_console_switch
+Create file parent /tmp/redox_installer_80251/usr/lib/init.d
+Create file /tmp/redox_installer_80251/usr/lib/init.d/40_pkg_trigger
+Create file parent /tmp/redox_installer_80251
+Create file /tmp/redox_installer_80251/filesystem.toml
+Create file parent /tmp/redox_installer_80251/usr/lib
+Append file /tmp/redox_installer_80251/usr/lib/os-release
+Create file parent /tmp/redox_installer_80251/etc/pkg
+Create file /tmp/redox_installer_80251/etc/pkg/id_ed25519.pub.toml
+ base bootloader ca-certificates coreutils extrautils ion kernel kibi libgcc libstdcxx netdb netutils pkgutils relibc userutils uutils uutils-grep uutils-procps[2KFetching: [18/18] bzip2 xz[2KFetching: [21/21][2KFetch complete.
+
+Packages to install:
+  + base
+  + bootloader
+  + bzip2
+  + ca-certificates
+  + coreutils
+  + extrautils
+  + ion
+  + kernel
+  + kibi
+  + libgcc
+  + libstdcxx
+  + netdb
+  + netutils
+  + pkgutils
+  + relibc
+  + userutils
+  + uutils
+  + uutils-grep
+  + uutils-procps
+  + xz
+
+  Download size:  112 MB
+  Install size:   112 MB
+
+[2KExtracting base[2KExtracting base [59/59]
+[2KExtracting bootloader[2KExtracting bootloader [1/2][2KExtracting bootloader [2/2]
+[2KExtracting bzip2[2KExtracting bzip2 [26/26]
+[2KExtracting ca-certificates[2KExtracting ca-certificates [135/509][2KExtracting ca-certificates [484/509][2KExtracting ca-certificates [509/509]
+[2KExtracting coreutils[2KExtracting coreutils [10/10]
+[2KExtracting extrautils[2KExtracting extrautils [16/16]
+[2KExtracting ion[2KExtracting ion [1/1]
+[2KExtracting kernel[2KExtracting kernel [1/1]
+[2KExtracting kibi[2KExtracting kibi [53/53]
+[2KExtracting libgcc[2KExtracting libgcc [2/2]
+[2KExtracting libstdcxx[2KExtracting libstdcxx [4/4]
+[2KExtracting netdb[2KExtracting netdb [4/4]
+[2KExtracting netutils[2KExtracting netutils [4/4]
+[2KExtracting pkgutils[2KExtracting pkgutils [1/1]
+[2KExtracting relibc[2KExtracting relibc [201/203][2KExtracting relibc [203/203]
+[2KExtracting userutils[2KExtracting userutils [14/14]
+[2KExtracting uutils[2KExtracting uutils [93/93]
+[2KExtracting uutils-grep[2KExtracting uutils-grep [1/1]
+[2KExtracting uutils-procps[2KExtracting uutils-procps [14/14]
+[2KExtracting xz[2KExtracting xz [65/65]
+Committing changes...
+[2KCommitting: [1082/1082]
+Commit done.
+Adding user nobody:
+	Password: unset
+	UID: 65534
+	GID: 65534
+	Name: nobody
+	Home: /nonexistent
+	Shell: /usr/bin/false
+Create directory /tmp/redox_installer_80251/nonexistent
+Create directory /tmp/redox_installer_80251/nonexistent/Desktop
+Create directory /tmp/redox_installer_80251/nonexistent/Documents
+Create directory /tmp/redox_installer_80251/nonexistent/Downloads
+Create directory /tmp/redox_installer_80251/nonexistent/Music
+Create directory /tmp/redox_installer_80251/nonexistent/Pictures
+Create directory /tmp/redox_installer_80251/nonexistent/Public
+Create directory /tmp/redox_installer_80251/nonexistent/Templates
+Create directory /tmp/redox_installer_80251/nonexistent/Videos
+Create directory /tmp/redox_installer_80251/nonexistent/.config
+Create directory /tmp/redox_installer_80251/nonexistent/.local
+Create directory /tmp/redox_installer_80251/nonexistent/.local/share
+Create directory /tmp/redox_installer_80251/nonexistent/.local/share/Trash
+Create directory /tmp/redox_installer_80251/nonexistent/.local/share/Trash/info
+Create file parent /tmp/redox_installer_80251/nonexistent/.config
+Create file /tmp/redox_installer_80251/nonexistent/.config/user-dirs.dirs
+Adding user root:
+	Password: set
+	UID: 0
+	GID: 0
+	Name: root
+	Home: /home/root
+	Shell: /usr/bin/ion
+Create directory /tmp/redox_installer_80251/home/root
+Adding user user:
+	Password: unset
+	UID: 65535
+	GID: 65535
+	Name: user
+	Home: /home/user
+	Shell: /usr/bin/ion
+Create directory /tmp/redox_installer_80251/home/user
+Create directory /tmp/redox_installer_80251/home/user/Desktop
+Create directory /tmp/redox_installer_80251/home/user/Documents
+Create directory /tmp/redox_installer_80251/home/user/Downloads
+Create directory /tmp/redox_installer_80251/home/user/Music
+Create directory /tmp/redox_installer_80251/home/user/Pictures
+Create directory /tmp/redox_installer_80251/home/user/Public
+Create directory /tmp/redox_installer_80251/home/user/Templates
+Create directory /tmp/redox_installer_80251/home/user/Videos
+Create directory /tmp/redox_installer_80251/home/user/.config
+Create directory /tmp/redox_installer_80251/home/user/.local
+Create directory /tmp/redox_installer_80251/home/user/.local/share
+Create directory /tmp/redox_installer_80251/home/user/.local/share/Trash
+Create directory /tmp/redox_installer_80251/home/user/.local/share/Trash/info
+Create file parent /tmp/redox_installer_80251/home/user/.config
+Create file /tmp/redox_installer_80251/home/user/.config/user-dirs.dirs
+Create file parent /tmp/redox_installer_80251/etc
+Create file /tmp/redox_installer_80251/etc/passwd
+Create file parent /tmp/redox_installer_80251/etc
+Create file /tmp/redox_installer_80251/etc/shadow
+Adding group nobody:
+	GID: 65534
+	Members: nobody
+Adding group root:
+	GID: 0
+	Members: root
+Adding group user:
+	GID: 65535
+	Members: user
+Adding group sudo:
+	GID: 1
+	Members: user
+Create file parent /tmp/redox_installer_80251/etc
+Create file /tmp/redox_installer_80251/etc/group
+mv build/aarch64/minimal/harddrive.img.partial build/aarch64/minimal/harddrive.img
+MAKE_EXIT:0
+-rw-r--r-- 1 root root 268435456 Dec 25 21:10 build/aarch64/minimal/harddrive.img
+8055cdd83fac558407344c37579f19cc66f30081fc79f99d2db2c326a625f001  build/aarch64/minimal/harddrive.img
+=== end 2026-12-25T21:10:29Z ===

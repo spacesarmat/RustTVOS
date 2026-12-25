@@ -1,0 +1,176 @@
+=== ARM64 nvmed-patched QEMU start 2026-12-25T21:10:41Z ===
+ALSA lib confmisc.c:855:(parse_card) cannot find card '0'
+ALSA lib conf.c:5205:(_snd_config_evaluate) function snd_func_card_inum returned error: No such file or directory
+ALSA lib confmisc.c:422:(snd_func_concat) error evaluating strings
+ALSA lib conf.c:5205:(_snd_config_evaluate) function snd_func_concat returned error: No such file or directory
+ALSA lib confmisc.c:1342:(snd_func_refer) error evaluating name
+ALSA lib conf.c:5205:(_snd_config_evaluate) function snd_func_refer returned error: No such file or directory
+ALSA lib conf.c:5728:(snd_config_expand) Evaluate error: No such file or directory
+ALSA lib pcm.c:2722:(snd_pcm_open_noupdate) Unknown PCM default
+alsa: Could not initialize DAC
+alsa: Failed to open `default':
+alsa: Reason: No such file or directory
+ALSA lib confmisc.c:855:(parse_card) cannot find card '0'
+ALSA lib conf.c:5205:(_snd_config_evaluate) function snd_func_card_inum returned error: No such file or directory
+ALSA lib confmisc.c:422:(snd_func_concat) error evaluating strings
+ALSA lib conf.c:5205:(_snd_config_evaluate) function snd_func_concat returned error: No such file or directory
+ALSA lib confmisc.c:1342:(snd_func_refer) error evaluating name
+ALSA lib conf.c:5205:(_snd_config_evaluate) function snd_func_refer returned error: No such file or directory
+ALSA lib conf.c:5728:(snd_config_expand) Evaluate error: No such file or directory
+ALSA lib pcm.c:2722:(snd_pcm_open_noupdate) Unknown PCM default
+alsa: Could not initialize DAC
+alsa: Failed to open `default':
+alsa: Reason: No such file or directory
+audio: Could not create a backend for voice `dac'
+UEFI firmware (version 2025.02-8+deb13u1 built at 18:06:17 on Nov  8 2025)
+[2J[01;01H[=3h[2J[01;01H[2J[01;01H[=3h[2J[01;01HBdsDxe: loading Boot0001 "UEFI QEMU NVMe Ctrl NVME_SERIAL 1" from PciRoot(0x0)/Pci(0x4,0x0)/NVMe(0x1,00-00-00-00-00-00-00-00)
+BdsDxe: starting Boot0001 "UEFI QEMU NVMe Ctrl NVME_SERIAL 1" from PciRoot(0x0)/Pci(0x4,0x0)/NVMe(0x1,00-00-00-00-00-00-00-00)
+[2J[01;01HWARN - Failed to locate Outputs: Status(0x800000000000000E) "not found"
+INFO - Currently in EL1
+Redox OS Bootloader 1.0.0 on aarch64/UEFI
+Hardware descriptor: Acpi(be7b0000, 24)
+Looking for RedoxFS:
+RedoxFS bfa6f117-5bdc-4e15-9a69-2c692ef2300a: 126 MiB
+
+usr/lib/boot/kernel: 0/1 MiBusr/lib/boot/kernel: 0/1 MiBusr/lib/boot/kernel: 1/1 MiBusr/lib/boot/kernel: 1/1 MiB
+usr/lib/boot/initfs: 0/25 MiBusr/lib/boot/initfs: 0/25 MiBusr/lib/boot/initfs: 1/25 MiBusr/lib/boot/initfs: 2/25 MiBusr/lib/boot/initfs: 3/25 MiBusr/lib/boot/initfs: 4/25 MiBusr/lib/boot/initfs: 5/25 MiBusr/lib/boot/initfs: 6/25 MiBusr/lib/boot/initfs: 7/25 MiBusr/lib/boot/initfs: 8/25 MiBusr/lib/boot/initfs: 9/25 MiBusr/lib/boot/initfs: 10/25 MiBusr/lib/boot/initfs: 11/25 MiBusr/lib/boot/initfs: 12/25 MiBusr/lib/boot/initfs: 13/25 MiBusr/lib/boot/initfs: 14/25 MiBusr/lib/boot/initfs: 15/25 MiBusr/lib/boot/initfs: 16/25 MiBusr/lib/boot/initfs: 17/25 MiBusr/lib/boot/initfs: 18/25 MiBusr/lib/boot/initfs: 19/25 MiBusr/lib/boot/initfs: 20/25 MiBusr/lib/boot/initfs: 21/25 MiBusr/lib/boot/initfs: 22/25 MiBusr/lib/boot/initfs: 23/25 MiBusr/lib/boot/initfs: 24/25 MiBusr/lib/boot/initfs: 25/25 MiBusr/lib/boot/initfs: 25/25 MiB
+kernel_entry(0xbb1b0000, 0xffff8000be6b0000, 0xffffff000007a458, 0x477fa890)
+KernelArgs {
+    kernel_base: 0xbe520000,
+    kernel_size: 0x16abc8,
+    stack_base: 0xbe690000,
+    stack_size: 0x20000,
+    env_base: 0xbe7a0000,
+    env_size: 0x87,
+    acpi_rsdp_base: 0xbe7b0000,
+    acpi_rsdp_size: 0x24,
+    areas_base: 0xbe793050,
+    areas_size: 0x6000,
+    bootstrap_base: 0xbb1c0000,
+    bootstrap_size: 0x19a9000,
+}
+kernel::arch::aarch64::device::serial:INFO -- serial_port virq = 33
+Unable to find HPET
+kernel::arch::aarch64::device::generic_timer:INFO -- architected timer virq = 30 (non-secure physical)
+kernel::startup:INFO -- SECONDARY CPU INIT
+kernel::startup:DEBUG -- BSP: 1 CPUs
+kernel::startup:DEBUG -- Env: Ok("RSDP_ADDR=00000000be7b0000\nRSDP_SIZE=0000000000000024\nREDOXFS_BLOCK=0000000000000000\nREDOXFS_UUID=bfa6f117-5bdc-4e15-9a69-2c692ef2300a\n")
+kernel::syscall::process:DEBUG -- Bootstrap entry point: 3000
+kernel::scheme::user:DEBUG -- call_fdread: payload: 8 metadata: 2
+init: switchroot to /scheme/initfs /scheme/initfs/etc
+kernel::scheme::user:DEBUG -- call_fdread: payload: 8 metadata: 2
+kernel::scheme::user:DEBUG -- call_fdread: payload: 8 metadata: 2
+kernel::scheme::user:DEBUG -- call_fdread: payload: 8 metadata: 2
+kernel::scheme::user:DEBUG -- call_fdread: payload: 8 metadata: 2
+kernel::scheme::user:DEBUG -- call_fdread: payload: 8 metadata: 2
+kernel::scheme::user:DEBUG -- call_fdread: payload: 8 metadata: 2
+kernel::scheme::user:DEBUG -- call_fdread: payload: 8 metadata: 2
+kernel::scheme::user:DEBUG -- call_fdread: payload: 8 metadata: 2
+kernel::scheme::user:DEBUG -- call_fdread: payload: 8 metadata: 2
+kernel::scheme::user:DEBUG -- call_fdread: payload: 8 metadata: 2
+vesad: No boot framebuffer
+fbbootlogd: No display present yet: Invalid argument (os error 22)
+kernel::scheme::user:DEBUG -- call_fdread: payload: 8 metadata: 2
+read from OS, len = 0
+init: env -i INIT_NOTIFY="4" LD_LIBRARY_PATH="/scheme/initfs/lib" PATH="/scheme/initfs/bin" RUST_BACKTRACE="1" "bcm2835-sdhcid" exited without notifying readiness
+[3m[38;5;15m1970-01-01T00-00-07.885[m[39m[3m[38;5;7mZ[m[39m [[38;5;7m@acpid[39m:32 [1m[38;5;12mINFO[m[39m] [1m[38;5;15macpid start[m[39m
+kernel::scheme::user:DEBUG -- call_fdread: payload: 8 metadata: 2
+[3m[38;5;15m1970-01-01T00-00-07.904[m[39m[3m[38;5;7mZ[m[39m [[38;5;7m@acpid[39m:116 [1m[38;5;12mINFO[m[39m] [1m[38;5;15macpid ready[m[39m
+[3m[38;5;15m1970-01-01T00-00-07.911[m[39m[3m[38;5;7mZ[m[39m [[38;5;7m@hwd[39m:25 [1m[38;5;12mINFO[m[39m] [1m[38;5;15musing ACPI backend[m[39m
+[3m[38;5;15m1970-01-01T00-00-07.976[m[39m[3m[38;5;7mZ[m[39m [[38;5;7m@pcid[39m:248 [1m[38;5;12mINFO[m[39m] [1m[38;5;15mPCI SG-BS:DV.F VEND:DEVI CL.SC.IN.RV[m[39m
+kernel::scheme::user:DEBUG -- call_fdread: payload: 8 metadata: 2
+[3m[38;5;15m1970-01-01T00-00-07.991[m[39m[3m[38;5;7mZ[m[39m [[38;5;7m@pcid[39m:345 [1m[38;5;12mINFO[m[39m] [1m[38;5;15mPCI 0000:00:00.0 1B36:0008 06.00.00.00 HostBridge[m[39m
+[3m[38;5;15m1970-01-01T00-00-08.001[m[39m[3m[38;5;7mZ[m[39m [[38;5;7m@pcid[39m:345 [1m[38;5;12mINFO[m[39m] [1m[38;5;15mPCI 0000:00:01.0 1B36:000D 0C.03.30.01 UsbController Xhci[m[39m
+[3m[38;5;15m1970-01-01T00-00-08.010[m[39m[3m[38;5;7mZ[m[39m [[38;5;7m@pcid[39m:345 [1m[38;5;12mINFO[m[39m] [1m[38;5;15mPCI 0000:00:02.0 8086:293E 04.03.00.03 OtherMultimediaDevice[m[39m
+[3m[38;5;15m1970-01-01T00-00-08.019[m[39m[3m[38;5;7mZ[m[39m [[38;5;7m@pcid[39m:345 [1m[38;5;12mINFO[m[39m] [1m[38;5;15mPCI 0000:00:03.0 8086:100E 02.00.00.03 EthernetController[m[39m
+[3m[38;5;15m1970-01-01T00-00-08.027[m[39m[3m[38;5;7mZ[m[39m [[38;5;7m@pcid[39m:345 [1m[38;5;12mINFO[m[39m] [1m[38;5;15mPCI 0000:00:04.0 1B36:0010 01.08.02.02 NvmeController[m[39m
+kernel::scheme::user:DEBUG -- call_fdread: payload: 8 metadata: 2
+[3m[38;5;15m1970-01-01T00-00-08.044[m[39m[3m[38;5;7mZ[m[39m [[38;5;7m@acpi::aml[39m:136 [1m[38;5;12mINFO[m[39m] [1m[38;5;15mInitializing AML interpreter v6.1.1[m[39m
+[3m[38;5;15m1970-01-01T00-00-08.176[m[39m[3m[38;5;7mZ[m[39m [[38;5;7m@pcid_spawner[39m:87 [1m[38;5;12mINFO[m[39m] [1m[38;5;15mpcid-spawner: spawn "/scheme/initfs/lib/drivers/nvmed"[m[39m
+[3m[38;5;15m1970-01-01T00-00-08.300[m[39m[3m[38;5;7mZ[m[39m [[38;5;7m@nvmed[39m:107 [1m[38;5;9mERROR[m[39m] [1m[38;5;15mnvmed: Successfully set process priority to 10[m[39m
+[3m[38;5;15m1970-01-01T00-00-08.330[m[39m[3m[38;5;7mZ[m[39m [[38;5;7m@nvmed::nvme::identify[39m:176 [1m[38;5;12mINFO[m[39m] [1m[38;5;15m  - Model: QEMU NVMe Ctrl                          10.0.13 Serial: NVME_SERIAL Firmware:  TR   [m[39m
+[3m[38;5;15m1970-01-01T00-00-13.330[m[39m[3m[38;5;7mZ[m[39m [[38;5;7m@executor[39m:461 [1m[38;5;9mERROR[m[39m] [1m[38;5;15mspurious poll[m[39m
+
+thread 'main' (1) panicked at drivers/storage/nvmed/src/main.rs:144:50:
+timeout on init
+[ERROR nvmed@src/header/stdlib/mod.rs:118] Abort
+kernel::arch::aarch64::interrupt::exception:ERROR -- FATAL: Not an SVC induced synchronous exception (ty=111100)
+FAR_EL1: 0x71b8
+ELR_EL1: 0000000000458A20
+SPSR_EL1: 0000000080000000
+ESR_EL1: 00000000F2000001
+SP_EL0: 00007FFFFFFFE800
+X0:    0000000000000000
+X1:    000000000047BF13
+X2:    000000000047BF14
+X3:    0000000000455C60
+X4:    0000000000000000
+X5:    0000000000000003
+X6:    0000000000000003
+X7:    0000000000000003
+X8:    0000000000000001
+X9:    0000000000000000
+X10:   0000000000000001
+X11:   0000000000000001
+X12:   0000000000487B9D
+X13:   0000000000000018
+X14:   0000000000000018
+X15:   0000000000000000
+X16:   0000000000000000
+X17:   0000000000000080
+X18:   0000000000000000
+X19:   0000000000000001
+X20:   0000000000000000
+X21:   00000000004AC400
+X22:   00007FFFFFFFE910
+X23:   00000000004B2038
+X24:   00007FFFFFFFF268
+X25:   000000000000000A
+X26:   0000000000015000
+X27:   00007FFFFFFFF2B0
+X28:   00000000004B2020
+X29:   00007FFFFFFFE800
+X30:   0000000000405AA0
+  FP 00007fffffffe800: PC 00000000004058a8
+  FP 00007fffffffe810: PC 0000000000404ec4
+  FP 00007fffffffe820: PC 0000000000423094
+  FP 00007fffffffe830: PC 0000000000404e80
+  FP 00007fffffffe870: PC 0000000000440530
+  FP 00007fffffffe8d0: PC 000000000043c624
+  FP 00007fffffffe930: PC 000000000043cdcc
+  FP 00007fffffffe970: PC 00000000004073e8
+  FP 00007fffffffe9b0: PC 000000000040c6d4
+  FP 00007fffffffea50: PC 0000000000412260
+  FP 00007fffffffeae0: PC 0000000000411d10
+  FP 00007fffffffeee0: PC 000000000041b910
+  FP 00007ffffffff810: PC 000000000041c418
+  FP 00007ffffffff9e0: PC 000000000041b4d0
+  FP 00007ffffffffcf0: PC 000000000041b020
+  FP 00007ffffffffd20: PC 000000000041c688
+  FP 00007ffffffffd30: PC 000000000041b4dc
+  FP 00007ffffffffd40: PC 000000000041ea28
+  FP 00007ffffffffd50: PC 000000000043fbb8
+  FP 00007ffffffffd70: PC 000000000041c44c
+  FP 00007ffffffffdd0: PC 000000000045f2fc
+  FP 00007ffffffffe60: PC 0000000000407a58
+  FP 00007ffffffffeb0: PC 0000000000407a44
+  <Invalid next frame pointer 0x00007fffffffaf20; stack walk ended>
+  FP ffff8000429bfd20: PC ffffff0000099794
+    FFFFFF0000096DA8+29EC
+    <kernel::arch::aarch64::interrupt::handler::InterruptStack>::trace
+  FP ffff8000429bfdd0: PC ffffff0000039d40
+    FFFFFF000003985C+04E4
+    kernel::arch::aarch64::interrupt::exception::synchronous_exception_at_el0::inner
+  FP ffff8000429bfe80: PC ffffff000003087c
+    FFFFFF0000030818+0064
+    synchronous_exception_at_el0
+  FP ffff8000429bfee0: PC 00000000f2000001
+  00007fffffffe800: GUARD PAGE
+kernel::context::signal:INFO -- UNHANDLED EXCEPTION, CPU #0, PID 19, NAME /scheme/initfs/lib/drivers/nvmed, CONTEXT 25
+daemon: INIT_NOTIFY="9" PCID_CLIENT_CHANNEL="7" "/scheme/initfs/lib/drivers/nvmed" exited without notifying readiness
+[ERROR redoxfs] not able to mount uuid bfa6f117-5bdc-4e15-9a69-2c692ef2300a
+init: env -i INIT_NOTIFY="4" LD_LIBRARY_PATH="/scheme/initfs/lib" PATH="/scheme/initfs/bin" RUST_BACKTRACE="1" "redoxfs" "--uuid" "bfa6f117-5bdc-4e15-9a69-2c692ef2300a" "file" "0000000000000000" failed with exit status: 1
+init: switchroot to /usr /etc
+qemu-system-aarch64: terminating on signal 15 from pid 80364 (timeout)
+QEMU_EXIT:124
+=== end 2026-12-25T21:12:21Z ===

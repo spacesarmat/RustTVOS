@@ -1,0 +1,254 @@
+=== ARM64 ata QEMU start 2026-12-25T20:44:47Z ===
+sccache not found in PATH
+qemu-system-aarch64 -d guest_errors -name "Redox OS aarch64" -device qemu-xhci -device usb-kbd -device usb-tablet -smp 1 -m 2048 -bios /usr/share/AAVMF/AAVMF_CODE.fd -chardev stdio,id=debug,signal=off,mux=on,"" -serial chardev:debug -mon chardev=debug -machine virt -device ich9-intel-hda -device hda-output -device e1000,netdev=net0,id=nic0 -netdev user,id=net0 -object filter-dump,id=f1,netdev=net0,file=build/aarch64/minimal/network.pcap -nographic -vga none -drive file=build/aarch64/minimal/harddrive.img,format=raw -drive file=build/aarch64/minimal/extra.img,format=raw -cpu max
+ALSA lib confmisc.c:855:(parse_card) cannot find card '0'
+ALSA lib conf.c:5205:(_snd_config_evaluate) function snd_func_card_inum returned error: No such file or directory
+ALSA lib confmisc.c:422:(snd_func_concat) error evaluating strings
+ALSA lib conf.c:5205:(_snd_config_evaluate) function snd_func_concat returned error: No such file or directory
+ALSA lib confmisc.c:1342:(snd_func_refer) error evaluating name
+ALSA lib conf.c:5205:(_snd_config_evaluate) function snd_func_refer returned error: No such file or directory
+ALSA lib conf.c:5728:(snd_config_expand) Evaluate error: No such file or directory
+ALSA lib pcm.c:2722:(snd_pcm_open_noupdate) Unknown PCM default
+alsa: Could not initialize DAC
+alsa: Failed to open `default':
+alsa: Reason: No such file or directory
+ALSA lib confmisc.c:855:(parse_card) cannot find card '0'
+ALSA lib conf.c:5205:(_snd_config_evaluate) function snd_func_card_inum returned error: No such file or directory
+ALSA lib confmisc.c:422:(snd_func_concat) error evaluating strings
+ALSA lib conf.c:5205:(_snd_config_evaluate) function snd_func_concat returned error: No such file or directory
+ALSA lib confmisc.c:1342:(snd_func_refer) error evaluating name
+ALSA lib conf.c:5205:(_snd_config_evaluate) function snd_func_refer returned error: No such file or directory
+ALSA lib conf.c:5728:(snd_config_expand) Evaluate error: No such file or directory
+ALSA lib pcm.c:2722:(snd_pcm_open_noupdate) Unknown PCM default
+alsa: Could not initialize DAC
+alsa: Failed to open `default':
+alsa: Reason: No such file or directory
+audio: Could not create a backend for voice `dac'
+UEFI firmware (version 2025.02-8+deb13u1 built at 18:06:17 on Nov  8 2025)
+[2J[01;01H[=3h[2J[01;01H[2J[01;01H[=3h[2J[01;01HBdsDxe: loading Boot0001 "UEFI Misc Device" from PciRoot(0x0)/Pci(0x4,0x0)
+BdsDxe: starting Boot0001 "UEFI Misc Device" from PciRoot(0x0)/Pci(0x4,0x0)
+[2J[01;01HWARN - Failed to locate Outputs: Status(0x800000000000000E) "not found"
+INFO - Currently in EL1
+Redox OS Bootloader 1.0.0 on aarch64/UEFI
+Hardware descriptor: Acpi(be7a0000, 24)
+Looking for RedoxFS:
+RedoxFS a85073a8-8756-456f-b3d3-6b9457aff83e: 126 MiB
+
+usr/lib/boot/kernel: 0/1 MiBusr/lib/boot/kernel: 0/1 MiBusr/lib/boot/kernel: 1/1 MiBusr/lib/boot/kernel: 1/1 MiB
+usr/lib/boot/initfs: 0/24 MiBusr/lib/boot/initfs: 0/24 MiBusr/lib/boot/initfs: 1/24 MiBusr/lib/boot/initfs: 2/24 MiBusr/lib/boot/initfs: 3/24 MiBusr/lib/boot/initfs: 4/24 MiBusr/lib/boot/initfs: 5/24 MiBusr/lib/boot/initfs: 6/24 MiBusr/lib/boot/initfs: 7/24 MiBusr/lib/boot/initfs: 8/24 MiBusr/lib/boot/initfs: 9/24 MiBusr/lib/boot/initfs: 10/24 MiBusr/lib/boot/initfs: 11/24 MiBusr/lib/boot/initfs: 12/24 MiBusr/lib/boot/initfs: 13/24 MiBusr/lib/boot/initfs: 14/24 MiBusr/lib/boot/initfs: 15/24 MiBusr/lib/boot/initfs: 16/24 MiBusr/lib/boot/initfs: 17/24 MiBusr/lib/boot/initfs: 18/24 MiBusr/lib/boot/initfs: 19/24 MiBusr/lib/boot/initfs: 20/24 MiBusr/lib/boot/initfs: 21/24 MiBusr/lib/boot/initfs: 22/24 MiBusr/lib/boot/initfs: 23/24 MiBusr/lib/boot/initfs: 24/24 MiBusr/lib/boot/initfs: 24/24 MiB
+kernel_entry(0xbb340000, 0xffff8000be680000, 0xffffff000007a458, 0x477fa890)
+KernelArgs {
+    kernel_base: 0xbe4f0000,
+    kernel_size: 0x16abc8,
+    stack_base: 0xbe660000,
+    stack_size: 0x20000,
+    env_base: 0xbe790000,
+    env_size: 0x87,
+    acpi_rsdp_base: 0xbe7a0000,
+    acpi_rsdp_size: 0x24,
+    areas_base: 0xbe785050,
+    areas_size: 0x6000,
+    bootstrap_base: 0xbb350000,
+    bootstrap_size: 0x18c5000,
+}
+kernel::arch::aarch64::device::serial:INFO -- serial_port virq = 33
+Unable to find HPET
+kernel::arch::aarch64::device::generic_timer:INFO -- architected timer virq = 30 (non-secure physical)
+kernel::startup:INFO -- SECONDARY CPU INIT
+kernel::startup:DEBUG -- BSP: 1 CPUs
+kernel::startup:DEBUG -- Env: Ok("RSDP_ADDR=00000000be7a0000\nRSDP_SIZE=0000000000000024\nREDOXFS_BLOCK=0000000000000000\nREDOXFS_UUID=a85073a8-8756-456f-b3d3-6b9457aff83e\n")
+kernel::syscall::process:DEBUG -- Bootstrap entry point: 3000
+kernel::scheme::user:DEBUG -- call_fdread: payload: 8 metadata: 2
+init: switchroot to /scheme/initfs /scheme/initfs/etc
+kernel::scheme::user:DEBUG -- call_fdread: payload: 8 metadata: 2
+kernel::scheme::user:DEBUG -- call_fdread: payload: 8 metadata: 2
+kernel::scheme::user:DEBUG -- call_fdread: payload: 8 metadata: 2
+kernel::scheme::user:DEBUG -- call_fdread: payload: 8 metadata: 2
+kernel::scheme::user:DEBUG -- call_fdread: payload: 8 metadata: 2
+kernel::scheme::user:DEBUG -- call_fdread: payload: 8 metadata: 2
+kernel::scheme::user:DEBUG -- call_fdread: payload: 8 metadata: 2
+kernel::scheme::user:DEBUG -- call_fdread: payload: 8 metadata: 2
+kernel::scheme::user:DEBUG -- call_fdread: payload: 8 metadata: 2
+kernel::scheme::user:DEBUG -- call_fdread: payload: 8 metadata: 2
+vesad: No boot framebuffer
+fbbootlogd: No display present yet: Invalid argument (os error 22)
+kernel::scheme::user:DEBUG -- call_fdread: payload: 8 metadata: 2
+[3m[38;5;15m1970-01-01T00-00-07.828[m[39m[3m[38;5;7mZ[m[39m [[38;5;7m@acpid[39m:32 [1m[38;5;12mINFO[m[39m] [1m[38;5;15macpid start[m[39m
+kernel::scheme::user:DEBUG -- call_fdread: payload: 8 metadata: 2
+[3m[38;5;15m1970-01-01T00-00-07.848[m[39m[3m[38;5;7mZ[m[39m [[38;5;7m@acpid[39m:116 [1m[38;5;12mINFO[m[39m] [1m[38;5;15macpid ready[m[39m
+[3m[38;5;15m1970-01-01T00-00-07.855[m[39m[3m[38;5;7mZ[m[39m [[38;5;7m@hwd[39m:25 [1m[38;5;12mINFO[m[39m] [1m[38;5;15musing ACPI backend[m[39m
+[3m[38;5;15m1970-01-01T00-00-07.919[m[39m[3m[38;5;7mZ[m[39m [[38;5;7m@pcid[39m:248 [1m[38;5;12mINFO[m[39m] [1m[38;5;15mPCI SG-BS:DV.F VEND:DEVI CL.SC.IN.RV[m[39m
+kernel::scheme::user:DEBUG -- call_fdread: payload: 8 metadata: 2
+[3m[38;5;15m1970-01-01T00-00-07.935[m[39m[3m[38;5;7mZ[m[39m [[38;5;7m@pcid[39m:345 [1m[38;5;12mINFO[m[39m] [1m[38;5;15mPCI 0000:00:00.0 1B36:0008 06.00.00.00 HostBridge[m[39m
+[3m[38;5;15m1970-01-01T00-00-07.944[m[39m[3m[38;5;7mZ[m[39m [[38;5;7m@pcid[39m:345 [1m[38;5;12mINFO[m[39m] [1m[38;5;15mPCI 0000:00:01.0 1B36:000D 0C.03.30.01 UsbController Xhci[m[39m
+[3m[38;5;15m1970-01-01T00-00-07.954[m[39m[3m[38;5;7mZ[m[39m [[38;5;7m@pcid[39m:345 [1m[38;5;12mINFO[m[39m] [1m[38;5;15mPCI 0000:00:02.0 8086:293E 04.03.00.03 OtherMultimediaDevice[m[39m
+[3m[38;5;15m1970-01-01T00-00-07.963[m[39m[3m[38;5;7mZ[m[39m [[38;5;7m@pcid[39m:345 [1m[38;5;12mINFO[m[39m] [1m[38;5;15mPCI 0000:00:03.0 8086:100E 02.00.00.03 EthernetController[m[39m
+[3m[38;5;15m1970-01-01T00-00-07.971[m[39m[3m[38;5;7mZ[m[39m [[38;5;7m@pcid[39m:345 [1m[38;5;12mINFO[m[39m] [1m[38;5;15mPCI 0000:00:04.0 1AF4:1001 01.00.00.00 ScsiBusController[m[39m
+[3m[38;5;15m1970-01-01T00-00-07.979[m[39m[3m[38;5;7mZ[m[39m [[38;5;7m@pcid[39m:345 [1m[38;5;12mINFO[m[39m] [1m[38;5;15mPCI 0000:00:05.0 1AF4:1001 01.00.00.00 ScsiBusController[m[39m
+kernel::scheme::user:DEBUG -- call_fdread: payload: 8 metadata: 2
+[3m[38;5;15m1970-01-01T00-00-07.996[m[39m[3m[38;5;7mZ[m[39m [[38;5;7m@acpi::aml[39m:136 [1m[38;5;12mINFO[m[39m] [1m[38;5;15mInitializing AML interpreter v6.1.1[m[39m
+[3m[38;5;15m1970-01-01T00-00-08.167[m[39m[3m[38;5;7mZ[m[39m [[38;5;7m@pcid_spawner[39m:87 [1m[38;5;12mINFO[m[39m] [1m[38;5;15mpcid-spawner: spawn "/scheme/initfs/lib/drivers/virtio-blkd"[m[39m
+[3m[38;5;15m1970-01-01T00-00-08.251[m[39m[3m[38;5;7mZ[m[39m [[38;5;7m@virtio_blkd[39m:128 [1m[38;5;12mINFO[m[39m] [1m[38;5;15mvirtio-blk: initiating startup sequence :^)[m[39m
+
+thread 'main' (1) panicked at drivers/pcid/src/driver_interface/irq_helpers.rs:313:9:
+not implemented: virtio: MSI-X is not implemented on this architecture
+[ERROR virtio-blkd@src/header/stdlib/mod.rs:118] Abort
+kernel::arch::aarch64::interrupt::exception:ERROR -- FATAL: Not an SVC induced synchronous exception (ty=111100)
+FAR_EL1: 0x8018
+ELR_EL1: 000000000044D9A0
+SPSR_EL1: 0000000080000000
+ESR_EL1: 00000000F2000001
+SP_EL0: 00007FFFFFFFEF10
+X0:    0000000000000000
+X1:    00000000004730BC
+X2:    00000000004730BD
+X3:    000000000044AC28
+X4:    0000000000000000
+X5:    0000000000000003
+X6:    0000000000000003
+X7:    0000000000000003
+X8:    0000000000000001
+X9:    0000000000000000
+X10:   0000000000000001
+X11:   0000000000000001
+X12:   000000000047F1C2
+X13:   0000000000000018
+X14:   0000000000000000
+X15:   0000000000000007
+X16:   000000000047996C
+X17:   00000000004238E8
+X18:   0000000000000092
+X19:   0000000000000001
+X20:   0000000000000000
+X21:   000000000049BFD0
+X22:   00007FFFFFFFF020
+X23:   00000000004A2060
+X24:   0000000000000328
+X25:   00000000000068C0
+X26:   00007FFFFFFFF230
+X27:   00007FFFFFFFF240
+X28:   0000000000000001
+X29:   00007FFFFFFFEF10
+X30:   0000000000402B74
+  FP 00007fffffffef10: PC 000000000040297c
+  FP 00007fffffffef20: PC 0000000000401dd8
+  FP 00007fffffffef30: PC 000000000040ff60
+  FP 00007fffffffef40: PC 0000000000401d94
+  FP 00007fffffffef80: PC 0000000000434220
+  FP 00007fffffffefe0: PC 000000000042f82c
+  FP 00007ffffffff040: PC 0000000000430170
+  FP 00007ffffffff080: PC 00000000004045a4
+  FP 00007ffffffff0c0: PC 0000000000400c00
+  FP 00007ffffffff0f0: PC 0000000000414084
+  FP 00007ffffffff2a0: PC 000000000040f954
+  FP 00007ffffffff820: PC 000000000040e9dc
+  FP 00007ffffffff9e0: PC 000000000040e8d0
+  FP 00007ffffffffcf0: PC 000000000040e178
+  FP 00007ffffffffd20: PC 000000000040f83c
+  FP 00007ffffffffd30: PC 000000000040fd54
+  FP 00007ffffffffd40: PC 000000000040f84c
+  FP 00007ffffffffd50: PC 00000000004338a8
+  FP 00007ffffffffd70: PC 000000000040fef8
+  FP 00007ffffffffdd0: PC 0000000000454fcc
+  FP 00007ffffffffe60: PC 0000000000404b0c
+  FP 00007ffffffffeb0: PC 0000000000404af8
+  <Invalid next frame pointer 0x00007fffffffaf20; stack walk ended>
+  FP ffff80004233fd20: PC ffffff0000099794
+    FFFFFF0000096DA8+29EC
+    <kernel::arch::aarch64::interrupt::handler::InterruptStack>::trace
+  FP ffff80004233fdd0: PC ffffff0000039d40
+    FFFFFF000003985C+04E4
+    kernel::arch::aarch64::interrupt::exception::synchronous_exception_at_el0::inner
+  FP ffff80004233fe80: PC ffffff000003087c
+    FFFFFF0000030818+0064
+    synchronous_exception_at_el0
+  FP ffff80004233fee0: PC 00000000f2000001
+  00007fffffffef10: GUARD PAGE
+kernel::context::signal:INFO -- UNHANDLED EXCEPTION, CPU #0, PID 18, NAME /scheme/initfs/lib/drivers/virti, CONTEXT 24
+daemon: INIT_NOTIFY="9" PCID_CLIENT_CHANNEL="7" "/scheme/initfs/lib/drivers/virtio-blkd" exited without notifying readiness
+[3m[38;5;15m1970-01-01T00-00-08.301[m[39m[3m[38;5;7mZ[m[39m [[38;5;7m@pcid_spawner[39m:87 [1m[38;5;12mINFO[m[39m] [1m[38;5;15mpcid-spawner: spawn "/scheme/initfs/lib/drivers/virtio-blkd"[m[39m
+[3m[38;5;15m1970-01-01T00-00-08.387[m[39m[3m[38;5;7mZ[m[39m [[38;5;7m@virtio_blkd[39m:128 [1m[38;5;12mINFO[m[39m] [1m[38;5;15mvirtio-blk: initiating startup sequence :^)[m[39m
+
+thread 'main' (1) panicked at drivers/pcid/src/driver_interface/irq_helpers.rs:313:9:
+not implemented: virtio: MSI-X is not implemented on this architecture
+[ERROR virtio-blkd@src/header/stdlib/mod.rs:118] Abort
+kernel::arch::aarch64::interrupt::exception:ERROR -- FATAL: Not an SVC induced synchronous exception (ty=111100)
+FAR_EL1: 0x7048
+ELR_EL1: 000000000044D9A0
+SPSR_EL1: 0000000080000000
+ESR_EL1: 00000000F2000001
+SP_EL0: 00007FFFFFFFEF10
+X0:    0000000000000000
+X1:    00000000004730BC
+X2:    00000000004730BD
+X3:    000000000044AC28
+X4:    0000000000000000
+X5:    0000000000000003
+X6:    0000000000000003
+X7:    0000000000000003
+X8:    0000000000000001
+X9:    0000000000000000
+X10:   0000000000000001
+X11:   0000000000000001
+X12:   000000000047F1C2
+X13:   0000000000000018
+X14:   0000000000000000
+X15:   0000000000000007
+X16:   000000000047996C
+X17:   00000000004238E8
+X18:   0000000000000092
+X19:   0000000000000001
+X20:   0000000000000000
+X21:   000000000049BFD0
+X22:   00007FFFFFFFF020
+X23:   00000000004A2060
+X24:   0000000000000328
+X25:   00000000000068C0
+X26:   00007FFFFFFFF230
+X27:   00007FFFFFFFF240
+X28:   0000000000000001
+X29:   00007FFFFFFFEF10
+X30:   0000000000402B74
+  FP 00007fffffffef10: PC 000000000040297c
+  FP 00007fffffffef20: PC 0000000000401dd8
+  FP 00007fffffffef30: PC 000000000040ff60
+  FP 00007fffffffef40: PC 0000000000401d94
+  FP 00007fffffffef80: PC 0000000000434220
+  FP 00007fffffffefe0: PC 000000000042f82c
+  FP 00007ffffffff040: PC 0000000000430170
+  FP 00007ffffffff080: PC 00000000004045a4
+  FP 00007ffffffff0c0: PC 0000000000400c00
+  FP 00007ffffffff0f0: PC 0000000000414084
+  FP 00007ffffffff2a0: PC 000000000040f954
+  FP 00007ffffffff820: PC 000000000040e9dc
+  FP 00007ffffffff9e0: PC 000000000040e8d0
+  FP 00007ffffffffcf0: PC 000000000040e178
+  FP 00007ffffffffd20: PC 000000000040f83c
+  FP 00007ffffffffd30: PC 000000000040fd54
+  FP 00007ffffffffd40: PC 000000000040f84c
+  FP 00007ffffffffd50: PC 00000000004338a8
+  FP 00007ffffffffd70: PC 000000000040fef8
+  FP 00007ffffffffdd0: PC 0000000000454fcc
+  FP 00007ffffffffe60: PC 0000000000404b0c
+  FP 00007ffffffffeb0: PC 0000000000404af8
+  <Invalid next frame pointer 0x00007fffffffaf20; stack walk ended>
+  FP ffff80004238fd20: PC ffffff0000099794
+    FFFFFF0000096DA8+29EC
+    <kernel::arch::aarch64::interrupt::handler::InterruptStack>::trace
+  FP ffff80004238fdd0: PC ffffff0000039d40
+    FFFFFF000003985C+04E4
+    kernel::arch::aarch64::interrupt::exception::synchronous_exception_at_el0::inner
+  FP ffff80004238fe80: PC ffffff000003087c
+    FFFFFF0000030818+0064
+    synchronous_exception_at_el0
+  FP ffff80004238fee0: PC 00000000f2000001
+  00007fffffffef10: GUARD PAGE
+kernel::context::signal:INFO -- UNHANDLED EXCEPTION, CPU #0, PID 19, NAME /scheme/initfs/lib/drivers/virti, CONTEXT 25
+daemon: INIT_NOTIFY="9" PCID_CLIENT_CHANNEL="7" "/scheme/initfs/lib/drivers/virtio-blkd" exited without notifying readiness
+[ERROR redoxfs] not able to mount uuid a85073a8-8756-456f-b3d3-6b9457aff83e
+init: env -i INIT_NOTIFY="4" LD_LIBRARY_PATH="/scheme/initfs/lib" PATH="/scheme/initfs/bin" RUST_BACKTRACE="1" "redoxfs" "--uuid" "a85073a8-8756-456f-b3d3-6b9457aff83e" "file" "0000000000000000" failed with exit status: 1
+init: switchroot to /usr /etc
+make: *** [mk/qemu.mk:400: qemu] Terminated
+qemu-system-aarch64: terminating on signal 15 from pid 63163 (timeout)
+QEMU_MAKE_EXIT:124
+=== end 2026-12-25T20:46:07Z ===

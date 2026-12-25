@@ -41,7 +41,7 @@ Create a verifiable Redox-based Smart TV reference platform, then evaluate wheth
 | QEMU boot | 3 of 3 boots reached `redox login:` on 2026-12-25 (M0-03 PASS) |
 | IPC smoke test | Pipe (`echo | cat`) and Scheme read (`/scheme/file/etc/hostname`) pass in Redox guest, 2026-12-25 (M1-02 PASS) |
 | Automated boot test | Clean rebuild from fresh clone PASS (12 min 49 s); 3 of 3 automated boot+IPC runs PASS on that build, 2026-12-25 |
-| ARM64 board | Raspberry Pi 3 Model B+ (`raspi3bp`) selected 2026-12-25 (M0-04 PASS); not booted; ARM64 QEMU pre-check: image builds, `raspi3bp` QEMU blocked by firmware HTTP 403, generic QEMU `virt` fails in storage drivers before login (`docs/operations/m3-arm64-qemu-precheck.md`); M3-01 blocked by hardware |
+| ARM64 board | Raspberry Pi 3 Model B+ (`raspi3bp`) selected 2026-12-25 (M0-04 PASS); not booted; ARM64 QEMU pre-check: image builds, `raspi3bp` QEMU blocked by firmware HTTP 403, generic QEMU `virt` fails in storage/IRQ handling before login (`nvmed` timeout on init; virtio needs unimplemented aarch64 MSI-X; AHCI/USB attempts failed; local `nvmed` intx patch did not resolve it); no working QEMU ARM64 boot yet (`docs/operations/m3-arm64-qemu-precheck.md`); M3-01 blocked by hardware |
 | Tizen model matrix | 3 models profiled (RESEARCH_ONLY, 2026-12-25; M0-05 PASS with caveat: UNKNOWN fields = limit of public Samsung data) |
 | Tizen API conformance | Not implemented |
 | TV hardware port | Not started |

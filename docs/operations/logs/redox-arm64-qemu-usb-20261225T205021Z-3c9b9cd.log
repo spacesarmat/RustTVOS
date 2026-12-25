@@ -1,0 +1,94 @@
+=== ARM64 usb QEMU start 2026-12-25T20:50:21Z ===
+sccache not found in PATH
+qemu-system-aarch64 -d guest_errors -name "Redox OS aarch64" -device qemu-xhci -device usb-kbd -device usb-tablet -smp 1 -m 2048 -bios /usr/share/AAVMF/AAVMF_CODE.fd -chardev stdio,id=debug,signal=off,mux=on,"" -serial chardev:debug -mon chardev=debug -machine virt -device ich9-intel-hda -device hda-output -device e1000,netdev=net0,id=nic0 -netdev user,id=net0 -object filter-dump,id=f1,netdev=net0,file=build/aarch64/minimal/network.pcap -nographic -vga none -drive if=none,id=usbstick,format=raw,file=build/aarch64/minimal/harddrive.img -device usb-storage,drive=usbstick -cpu max
+ALSA lib confmisc.c:855:(parse_card) cannot find card '0'
+ALSA lib conf.c:5205:(_snd_config_evaluate) function snd_func_card_inum returned error: No such file or directory
+ALSA lib confmisc.c:422:(snd_func_concat) error evaluating strings
+ALSA lib conf.c:5205:(_snd_config_evaluate) function snd_func_concat returned error: No such file or directory
+ALSA lib confmisc.c:1342:(snd_func_refer) error evaluating name
+ALSA lib conf.c:5205:(_snd_config_evaluate) function snd_func_refer returned error: No such file or directory
+ALSA lib conf.c:5728:(snd_config_expand) Evaluate error: No such file or directory
+ALSA lib pcm.c:2722:(snd_pcm_open_noupdate) Unknown PCM default
+alsa: Could not initialize DAC
+alsa: Failed to open `default':
+alsa: Reason: No such file or directory
+ALSA lib confmisc.c:855:(parse_card) cannot find card '0'
+ALSA lib conf.c:5205:(_snd_config_evaluate) function snd_func_card_inum returned error: No such file or directory
+ALSA lib confmisc.c:422:(snd_func_concat) error evaluating strings
+ALSA lib conf.c:5205:(_snd_config_evaluate) function snd_func_concat returned error: No such file or directory
+ALSA lib confmisc.c:1342:(snd_func_refer) error evaluating name
+ALSA lib conf.c:5205:(_snd_config_evaluate) function snd_func_refer returned error: No such file or directory
+ALSA lib conf.c:5728:(snd_config_expand) Evaluate error: No such file or directory
+ALSA lib pcm.c:2722:(snd_pcm_open_noupdate) Unknown PCM default
+alsa: Could not initialize DAC
+alsa: Failed to open `default':
+alsa: Reason: No such file or directory
+audio: Could not create a backend for voice `dac'
+UEFI firmware (version 2025.02-8+deb13u1 built at 18:06:17 on Nov  8 2025)
+[2J[01;01H[=3h[2J[01;01H[2J[01;01H[=3h[2J[01;01HBdsDxe: loading Boot0001 "UEFI QEMU QEMU USB HARDDRIVE 1-0000:00:01.0-3" from PciRoot(0x0)/Pci(0x1,0x0)/USB(0x2,0x0)
+BdsDxe: starting Boot0001 "UEFI QEMU QEMU USB HARDDRIVE 1-0000:00:01.0-3" from PciRoot(0x0)/Pci(0x1,0x0)/USB(0x2,0x0)
+[2J[01;01HWARN - Failed to locate Outputs: Status(0x800000000000000E) "not found"
+INFO - Currently in EL1
+Redox OS Bootloader 1.0.0 on aarch64/UEFI
+Hardware descriptor: Acpi(be7c0000, 24)
+Looking for RedoxFS:
+RedoxFS a85073a8-8756-456f-b3d3-6b9457aff83e: 126 MiB
+
+usr/lib/boot/kernel: 0/1 MiBusr/lib/boot/kernel: 0/1 MiBusr/lib/boot/kernel: 1/1 MiBusr/lib/boot/kernel: 1/1 MiB
+usr/lib/boot/initfs: 0/24 MiBusr/lib/boot/initfs: 0/24 MiBusr/lib/boot/initfs: 1/24 MiBusr/lib/boot/initfs: 2/24 MiBusr/lib/boot/initfs: 3/24 MiBusr/lib/boot/initfs: 4/24 MiBusr/lib/boot/initfs: 5/24 MiBusr/lib/boot/initfs: 6/24 MiBusr/lib/boot/initfs: 7/24 MiBusr/lib/boot/initfs: 8/24 MiBusr/lib/boot/initfs: 9/24 MiBusr/lib/boot/initfs: 10/24 MiBusr/lib/boot/initfs: 11/24 MiBusr/lib/boot/initfs: 12/24 MiBusr/lib/boot/initfs: 13/24 MiBusr/lib/boot/initfs: 14/24 MiBusr/lib/boot/initfs: 15/24 MiBusr/lib/boot/initfs: 16/24 MiBusr/lib/boot/initfs: 17/24 MiBusr/lib/boot/initfs: 18/24 MiBusr/lib/boot/initfs: 19/24 MiBusr/lib/boot/initfs: 20/24 MiBusr/lib/boot/initfs: 21/24 MiBusr/lib/boot/initfs: 22/24 MiBusr/lib/boot/initfs: 23/24 MiBusr/lib/boot/initfs: 24/24 MiBusr/lib/boot/initfs: 24/24 MiB
+kernel_entry(0xbb370000, 0xffff8000be6c0000, 0xffffff000007a458, 0x477fa890)
+KernelArgs {
+    kernel_base: 0xbe530000,
+    kernel_size: 0x16abc8,
+    stack_base: 0xbe6a0000,
+    stack_size: 0x20000,
+    env_base: 0xbb380000,
+    env_size: 0x87,
+    acpi_rsdp_base: 0xbe7c0000,
+    acpi_rsdp_size: 0x24,
+    areas_base: 0xbe79f050,
+    areas_size: 0x6000,
+    bootstrap_base: 0xbb390000,
+    bootstrap_size: 0x18c5000,
+}
+kernel::arch::aarch64::device::serial:INFO -- serial_port virq = 33
+Unable to find HPET
+kernel::arch::aarch64::device::generic_timer:INFO -- architected timer virq = 30 (non-secure physical)
+kernel::startup:INFO -- SECONDARY CPU INIT
+kernel::startup:DEBUG -- BSP: 1 CPUs
+kernel::startup:DEBUG -- Env: Ok("RSDP_ADDR=00000000be7c0000\nRSDP_SIZE=0000000000000024\nREDOXFS_BLOCK=0000000000000000\nREDOXFS_UUID=a85073a8-8756-456f-b3d3-6b9457aff83e\n")
+kernel::syscall::process:DEBUG -- Bootstrap entry point: 3000
+kernel::scheme::user:DEBUG -- call_fdread: payload: 8 metadata: 2
+init: switchroot to /scheme/initfs /scheme/initfs/etc
+kernel::scheme::user:DEBUG -- call_fdread: payload: 8 metadata: 2
+kernel::scheme::user:DEBUG -- call_fdread: payload: 8 metadata: 2
+kernel::scheme::user:DEBUG -- call_fdread: payload: 8 metadata: 2
+kernel::scheme::user:DEBUG -- call_fdread: payload: 8 metadata: 2
+kernel::scheme::user:DEBUG -- call_fdread: payload: 8 metadata: 2
+kernel::scheme::user:DEBUG -- call_fdread: payload: 8 metadata: 2
+kernel::scheme::user:DEBUG -- call_fdread: payload: 8 metadata: 2
+kernel::scheme::user:DEBUG -- call_fdread: payload: 8 metadata: 2
+kernel::scheme::user:DEBUG -- call_fdread: payload: 8 metadata: 2
+kernel::scheme::user:DEBUG -- call_fdread: payload: 8 metadata: 2
+vesad: No boot framebuffer
+fbbootlogd: No display present yet: Invalid argument (os error 22)
+kernel::scheme::user:DEBUG -- call_fdread: payload: 8 metadata: 2
+[3m[38;5;15m1970-01-01T00-00-08.081[m[39m[3m[38;5;7mZ[m[39m [[38;5;7m@acpid[39m:32 [1m[38;5;12mINFO[m[39m] [1m[38;5;15macpid start[m[39m
+kernel::scheme::user:DEBUG -- call_fdread: payload: 8 metadata: 2
+[3m[38;5;15m1970-01-01T00-00-08.101[m[39m[3m[38;5;7mZ[m[39m [[38;5;7m@acpid[39m:116 [1m[38;5;12mINFO[m[39m] [1m[38;5;15macpid ready[m[39m
+[3m[38;5;15m1970-01-01T00-00-08.108[m[39m[3m[38;5;7mZ[m[39m [[38;5;7m@hwd[39m:25 [1m[38;5;12mINFO[m[39m] [1m[38;5;15musing ACPI backend[m[39m
+[3m[38;5;15m1970-01-01T00-00-08.172[m[39m[3m[38;5;7mZ[m[39m [[38;5;7m@pcid[39m:248 [1m[38;5;12mINFO[m[39m] [1m[38;5;15mPCI SG-BS:DV.F VEND:DEVI CL.SC.IN.RV[m[39m
+kernel::scheme::user:DEBUG -- call_fdread: payload: 8 metadata: 2
+[3m[38;5;15m1970-01-01T00-00-08.188[m[39m[3m[38;5;7mZ[m[39m [[38;5;7m@pcid[39m:345 [1m[38;5;12mINFO[m[39m] [1m[38;5;15mPCI 0000:00:00.0 1B36:0008 06.00.00.00 HostBridge[m[39m
+[3m[38;5;15m1970-01-01T00-00-08.198[m[39m[3m[38;5;7mZ[m[39m [[38;5;7m@pcid[39m:345 [1m[38;5;12mINFO[m[39m] [1m[38;5;15mPCI 0000:00:01.0 1B36:000D 0C.03.30.01 UsbController Xhci[m[39m
+[3m[38;5;15m1970-01-01T00-00-08.207[m[39m[3m[38;5;7mZ[m[39m [[38;5;7m@pcid[39m:345 [1m[38;5;12mINFO[m[39m] [1m[38;5;15mPCI 0000:00:02.0 8086:293E 04.03.00.03 OtherMultimediaDevice[m[39m
+[3m[38;5;15m1970-01-01T00-00-08.216[m[39m[3m[38;5;7mZ[m[39m [[38;5;7m@pcid[39m:345 [1m[38;5;12mINFO[m[39m] [1m[38;5;15mPCI 0000:00:03.0 8086:100E 02.00.00.03 EthernetController[m[39m
+kernel::scheme::user:DEBUG -- call_fdread: payload: 8 metadata: 2
+[3m[38;5;15m1970-01-01T00-00-08.232[m[39m[3m[38;5;7mZ[m[39m [[38;5;7m@acpi::aml[39m:136 [1m[38;5;12mINFO[m[39m] [1m[38;5;15mInitializing AML interpreter v6.1.1[m[39m
+[ERROR redoxfs] not able to mount uuid a85073a8-8756-456f-b3d3-6b9457aff83e
+init: env -i INIT_NOTIFY="4" LD_LIBRARY_PATH="/scheme/initfs/lib" PATH="/scheme/initfs/bin" RUST_BACKTRACE="1" "redoxfs" "--uuid" "a85073a8-8756-456f-b3d3-6b9457aff83e" "file" "0000000000000000" failed with exit status: 1
+init: switchroot to /usr /etc
+qemu-system-aarch64: terminating on signal 15 from pid 63322 (timeout)
+make: *** [mk/qemu.mk:400: qemu] Terminated
+QEMU_MAKE_EXIT:124
+=== end 2026-12-25T20:51:41Z ===

@@ -97,3 +97,46 @@ env PODMAN_BUILD=0 SKIP_CHECK_TOOLS=1 FSTOOLS_NO_MOUNT=1 \
   `docs/operations/m0-04-reference-board.md` section 6), then booting the
   built image on the real board and capturing the serial log. QEMU logs can
   support that work but cannot close M3-01.
+
+## 6. Follow-up experiments (2026-12-25, supporting only)
+
+Goal: find a working ARM64 storage path in QEMU at the pinned Redox revision.
+All runs used the same built image, QEMU TCG, container `redox-m0-build2`.
+
+| Attempt | Result | Evidence |
+|---|---|---|
+| `virtio` with legacy INTx (`virtio-blk-pci,disable-modern=on`) | FAIL: `virtio common capability missing` at `drivers/virtio-core/src/probe.rs:108`; modern virtio needs MSI-X, legacy device exposes no common config capability | `docs/operations/logs/redox-arm64-qemu-virtio-legacy-20261225T203814Z-3c9b9cd.log` |
+| `make qemu disk=ata` | FAIL: QEMU still attaches the image as `1AF4:1001` virtio, same MSI-X panic; no AHCI controller on `virt` | `docs/operations/logs/redox-arm64-qemu-ata-20261225T204447Z-3c9b9cd.log` |
+| Manual `ich9-ahci` + `ide-hd` | FAIL: UEFI does not detect the disk (`EFI Internal Shell`, `map: No mapping found`), no Redox boot | `docs/operations/logs/redox-arm64-qemu-ahci-20261225T204731Z-3c9b9cd.log` |
+| USB disk (`make qemu disk=usb`) | FAIL: UEFI boots bootloader from USB, kernel and initfs start, root filesystem does not mount; no block driver takes over | `docs/operations/logs/redox-arm64-qemu-usb-20261225T205021Z-3c9b9cd.log` |
+| Source-level `nvmed` experiment (`intx=false -> true`) | FAIL: image builds and boots, but `nvmed` still panics `timeout on init` after controller identify | see below |
+
+Root-cause notes from driver source (`redox-os/drivers` / `redox-os/base`,
+inspected in `/work/redox-base-src` at base commit
+`3e5feac56ae8e3bf5a3b25e369f667028efc9349`):
+
+- `virtio-blkd` panics because the virtual device uses modern virtio, which
+  requires MSI-X, while the non-x86 path in `pcid` only allocates legacy INTx
+  and the pinned build panics with `virtio: MSI-X is not implemented on this
+  architecture`.
+- `nvmed` allocates a legacy INTx vector on aarch64 but calls
+  `nvme::executor::init(..., false /* FIXME */, irq_handle)`; the executor only
+  acknowledges/reads the legacy IRQ handle when `intx` is true.
+- Experiment: local-only patch of `drivers/storage/nvmed/src/main.rs` line 126
+  (`false` to `true`), local `base` recipe built from the pinned base source
+  commit, new `base` package and image built (`MAKE_EXIT:0`, image sha256
+  `8055cdd83fac558407344c37579f19cc66f30081fc79f99d2db2c326a625f001`). Build
+  needed `REDOXER_TOOLCHAIN=/work/redox-m2-clean/prefix/aarch64-unknown-redox/sysroot`
+  and `RUSTFLAGS="-C link-arg=-lgcc"` (link failed on missing outline atomics
+  from `libgcc_eh.a`). The original recipe file was restored afterwards.
+- With the patched image, default NVMe QEMU still stops at the same `nvmed`
+  `timeout on init` panic (5 s guest timeout after identify). A GICv3/ITS run
+  also stayed blocked after identify within a 45 s wall-clock timeout. Logs:
+  `docs/operations/logs/redox-arm64-qemu-nvmed-patched-20261225T211041Z-3c9b9cd.log`,
+  `docs/operations/logs/redox-arm64-qemu-nvmed-patched-gicv3-20261225T211322Z-3c9b9cd.log`;
+  build logs `docs/operations/logs/redox-arm64-nvmed-patched-build-20261225T210849Z-3c9b9cd.log`,
+  `docs/operations/logs/redox-arm64-nvmed-patched-image-20261225T211027Z-3c9b9cd.log`.
+- Conclusion of follow-up: the `intx` flag alone does not make NVMe work; the
+  remaining failure is likely aarch64 PCI interrupt delivery or NVMe queue
+  readiness in the pinned kernel/driver pair. Not fixed here; would need an
+  upstream Redox fix or deeper kernel/UART work. No M3-01 evidence was gained.

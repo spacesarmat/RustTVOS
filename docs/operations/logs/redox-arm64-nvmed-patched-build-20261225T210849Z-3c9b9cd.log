@@ -1,0 +1,1830 @@
+=== base patched aarch64 build3 start 2026-12-25T21:08:49Z ===
+DEBUG: using cached build, not checking source
+[1m[38;5;45mcook redoxfs - cached[39m[m
+CARGO_PROFILE_RELEASE_OPT_LEVEL=s CARGO_PROFILE_RELEASE_PANIC=abort \
+	/work/redox-m2-clean/target/release/cookbook_redoxer build --release --target-dir /work/redox-m2-clean/recipes/core/base/target/aarch64-unknown-redox/build \
+	--manifest-path "/work/redox-m2-clean/recipes/core/base/source/Cargo.toml" \
+	-p fbcond -p getty -p inputd -p pcid -p pcid-spawner -p redoxerd -p audiod -p dhcpd -p ptyd -p netstack -p nbdd -p usbctl -p e1000d -p ihdad -p ihdgd -p ixgbed -p rtl8139d -p rtl8168d -p usbhidd -p usbhubd -p usbscsid -p virtio-netd -p xhcid -p virtio-fsd
+   Compiling bitflags v2.13.2
+   Compiling plain v0.2.3
+   Compiling log v0.4.35
+   Compiling numtoa v0.2.4
+   Compiling iana-time-zone v0.1.65
+   Compiling cfg-if v1.0.5
+   Compiling memchr v2.8.3
+   Compiling stable_deref_trait v1.2.1
+   Compiling bit_field v0.10.4
+   Compiling fdt v0.2.0-alpha3
+   Compiling pico-args v0.5.0
+   Compiling pin-project-lite v0.2.18
+   Compiling slab v0.4.12
+   Compiling futures-sink v0.3.34
+   Compiling futures-core v0.3.34
+   Compiling futures-task v0.3.34
+   Compiling scopeguard v1.2.0
+   Compiling futures-io v0.3.34
+   Compiling regex-syntax v0.8.12
+   Compiling libc v0.2.191
+   Compiling serde_core v1.0.229
+   Compiling serde v1.0.229
+   Compiling thiserror v2.0.21
+   Compiling zerocopy v0.8.64
+   Compiling anyhow v1.0.104
+   Compiling parking_lot_core v0.9.12
+   Compiling crossbeam-utils v0.8.23
+   Compiling rustix v1.1.6
+   Compiling num-traits v0.2.19
+   Compiling owning_ref v0.4.1
+   Compiling winnow v1.0.5
+   Compiling drm-sys v0.8.1
+   Compiling toml_writer v1.2.0+spec-1.1.0
+   Compiling futures-channel v0.3.34
+   Compiling orbclient v0.4.7 (https://gitlab.redox-os.org/redox-os/orbclient.git#861606ee)
+   Compiling zmij v1.0.23
+   Compiling byteorder v1.5.0
+   Compiling drm-fourcc v2.2.0
+   Compiling getrandom v0.4.3
+   Compiling serde_json v1.0.154
+   Compiling config v0.0.0 (/work/redox-m2-clean/recipes/core/base/source/config)
+   Compiling itoa v1.0.19
+   Compiling bytemuck v1.25.2
+   Compiling utf8parse v0.2.2
+   Compiling crc-catalog v2.5.0
+   Compiling redox_syscall v0.9.5
+   Compiling pci_types v0.10.1
+   Compiling redox_syscall v0.5.18
+   Compiling is_terminal_polyfill v1.70.2
+   Compiling anstyle-query v1.1.5
+   Compiling colorchoice v1.0.5
+   Compiling cobs v0.3.0
+   Compiling lock_api v0.4.14
+   Compiling anstyle-parse v1.0.0
+   Compiling anstyle v1.0.14
+   Compiling crc v3.4.0
+   Compiling signal-hook v0.4.6
+   Compiling heapless v0.8.0
+   Compiling scroll v0.13.0
+   Compiling ahash v0.8.12
+   Compiling parking v2.2.1
+   Compiling hash32 v0.3.1
+   Compiling arrayvec v0.7.8
+   Compiling cursor-icon v1.2.0
+   Compiling clap_lex v1.1.2
+   Compiling strsim v0.11.1
+   Compiling once_cell v1.21.4
+   Compiling nb v1.1.0
+   Compiling intrusive-collections v0.10.3
+   Compiling hidreport v0.6.0
+   Compiling ioslice v0.6.0
+   Compiling termion v4.0.6
+   Compiling errno v0.3.15
+   Compiling anstream v1.0.0
+   Compiling nb v0.1.3
+   Compiling event-listener v5.4.2
+   Compiling heapless v0.9.4
+   Compiling display-types v0.7.1
+   Compiling home v0.5.12
+   Compiling base64 v0.22.1
+   Compiling futures-util v0.3.34
+   Compiling aho-corasick v1.1.5
+   Compiling signal-hook-registry v1.4.8
+   Compiling toml_parser v1.1.6+spec-1.1.0
+   Compiling uuid v1.29.3
+   Compiling vte v0.15.0
+   Compiling hut v0.5.0
+   Compiling static_assertions v1.1.0
+   Compiling unicode-width v0.2.3
+   Compiling crossbeam-channel v0.5.17
+   Compiling crossbeam-queue v0.3.14
+   Compiling void v1.0.2
+   Compiling clap_builder v4.6.7
+   Compiling embedded-hal v0.2.7
+   Compiling event-listener-strategy v0.5.4
+   Compiling smoltcp v0.14.0
+   Compiling num_enum v0.7.6
+   Compiling bitflags v1.3.2
+   Compiling redox_termios v0.1.4
+   Compiling strum v0.27.2
+   Compiling managed v0.8.0
+   Compiling gpt v3.1.0
+   Compiling bitbang-hal v0.3.3
+   Compiling async-lock v3.5.0
+   Compiling spin v0.12.3
+   Compiling mio v1.2.5
+   Compiling base64 v0.23.1
+   Compiling redox-path v0.4.1
+   Compiling range-alloc v0.1.4 (https://github.com/jackpot51/range-alloc.git#23493c40)
+   Compiling qemu-exit v4.0.0
+   Compiling dhcpd v0.0.0 (/work/redox-m2-clean/recipes/core/base/source/dhcpd)
+   Compiling chrono v0.4.45
+   Compiling libredox v0.2.0
+   Compiling redox-ioctl v0.1.0 (https://gitlab.redox-os.org/redox-os/relibc.git#74b5e7e3)
+   Compiling partitionlib v0.1.0 (/work/redox-m2-clean/recipes/core/base/source/drivers/storage/partitionlib)
+   Compiling redox-scheme v0.13.0 (https://gitlab.redox-os.org/redox-os/redox-scheme.git#3514d569)
+   Compiling redox_event v0.5.0
+   Compiling executor v0.1.0 (/work/redox-m2-clean/recipes/core/base/source/drivers/executor)
+   Compiling piaf v0.9.0
+   Compiling scheme-utils v0.0.0 (/work/redox-m2-clean/recipes/core/base/source/scheme-utils)
+   Compiling daemon v0.0.0 (/work/redox-m2-clean/recipes/core/base/source/daemon)
+   Compiling rehid v0.1.0 (https://gitlab.redox-os.org/redox-os/rehid.git#c4ad6412)
+   Compiling driver-network v0.1.0 (/work/redox-m2-clean/recipes/core/base/source/drivers/net/driver-network)
+   Compiling regex-automata v0.4.19
+   Compiling ptyd v0.1.0 (/work/redox-m2-clean/recipes/core/base/source/ptyd)
+   Compiling drm-ffi v0.9.1
+   Compiling rustix-openpty v0.2.0
+   Compiling polling v3.11.0
+   Compiling drm v0.15.0
+   Compiling clap v4.6.9
+   Compiling toml_datetime v1.1.3+spec-1.1.0
+   Compiling serde_spanned v1.1.3
+   Compiling toml v1.2.2+spec-1.1.0
+   Compiling smallvec v1.16.6
+   Compiling postcard v1.2.0
+   Compiling graphics-ipc v0.1.0 (/work/redox-m2-clean/recipes/core/base/source/drivers/graphics/graphics-ipc)
+   Compiling futures-executor v0.3.34
+   Compiling redox-log v0.1.5 (https://gitlab.redox-os.org/redox-os/redox-log.git#ac8cbc40)
+   Compiling futures v0.3.34
+   Compiling common v0.1.0 (/work/redox-m2-clean/recipes/core/base/source/drivers/common)
+   Compiling getty v0.1.0 (/work/redox-m2-clean/recipes/core/base/source/getty)
+   Compiling parking_lot v0.12.5
+   Compiling pcid v0.1.0 (/work/redox-m2-clean/recipes/core/base/source/drivers/pcid)
+   Compiling inputd v0.1.0 (/work/redox-m2-clean/recipes/core/base/source/drivers/inputd)
+   Compiling netstack v0.1.0 (/work/redox-m2-clean/recipes/core/base/source/netstack)
+   Compiling driver-graphics v0.1.0 (/work/redox-m2-clean/recipes/core/base/source/drivers/graphics/driver-graphics)
+   Compiling chashmap v2.2.4
+warning: unused import: `MsiAddrAndData`
+  --> drivers/pcid/src/driver_interface/irq_helpers.rs:12:18
+   |
+12 | use crate::msi::{MsiAddrAndData, MsixTableEntry};
+   |                  ^^^^^^^^^^^^^^
+   |
+   = note: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default
+
+   Compiling redoxerd v0.1.0 (/work/redox-m2-clean/recipes/core/base/source/drivers/redoxerd)
+warning: unused variable: `b`
+  --> drivers/redoxerd/src/sys.rs:45:24
+   |
+45 |     pub fn write_debug(b: u8) -> syscall::Result<()> {
+   |                        ^ help: if this is intentional, prefix it with an underscore: `_b`
+   |
+   = note: `#[warn(unused_variables)]` (part of `#[warn(unused)]`) on by default
+
+warning: field `writable` is never read
+  --> drivers/graphics/driver-graphics/src/buffer.rs:12:9
+   |
+10 | pub(crate) struct DrmBuffer<T: GraphicsAdapter> {
+   |                   --------- field in this struct
+11 |     pub buffer: Arc<T::Buffer>,
+12 |     pub writable: bool,
+   |         ^^^^^^^^
+   |
+   = note: `DrmBuffer` has a derived impl for the trait `Debug`, but this is intentionally ignored during dead code analysis
+   = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+
+warning: `redoxerd` (bin "redoxerd") generated 1 warning (run `cargo fix --bin "redoxerd" -p redoxerd` to apply 1 suggestion)
+warning: `driver-graphics` (lib) generated 1 warning
+warning: function `read_bsp_apic_id` is never used
+  --> drivers/pcid/src/driver_interface/irq_helpers.rs:21:4
+   |
+21 | fn read_bsp_apic_id() -> io::Result<usize> {
+   |    ^^^^^^^^^^^^^^^^
+   |
+   = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+
+warning: variants `Msi` and `MsiX` are never constructed
+   --> drivers/pcid/src/driver_interface/irq_helpers.rs:324:5
+    |
+322 | enum InterruptVectorKind {
+    |      ------------------- variants in this enum
+323 |     Legacy,
+324 |     Msi,
+    |     ^^^
+325 |     MsiX { table_entry: *mut MsixTableEntry },
+    |     ^^^^
+    |
+    = note: `InterruptVectorKind` has a derived impl for the trait `Debug`, but this is intentionally ignored during dead code analysis
+
+   Compiling virtio-core v0.1.0 (/work/redox-m2-clean/recipes/core/base/source/drivers/virtio-core)
+   Compiling redox-rings v0.2.0 (https://gitlab.redox-os.org/redox-os/redox-rings.git#d787c28c)
+   Compiling fuse-abi v0.2.0
+   Compiling psf-rs v2.2.0
+warning: `pcid` (lib) generated 3 warnings (run `cargo fix --lib -p pcid` to apply 1 suggestion)
+   Compiling rtl8139d v0.1.0 (/work/redox-m2-clean/recipes/core/base/source/drivers/net/rtl8139d)
+   Compiling ixgbed v1.0.0 (/work/redox-m2-clean/recipes/core/base/source/drivers/net/ixgbed)
+   Compiling rtl8168d v0.1.0 (/work/redox-m2-clean/recipes/core/base/source/drivers/net/rtl8168d)
+   Compiling pcid-spawner v0.1.0 (/work/redox-m2-clean/recipes/core/base/source/drivers/pcid-spawner)
+   Compiling ihdgd v0.1.0 (/work/redox-m2-clean/recipes/core/base/source/drivers/graphics/ihdgd)
+   Compiling e1000d v0.1.0 (/work/redox-m2-clean/recipes/core/base/source/drivers/net/e1000d)
+warning: unused import: `std::convert::TryFrom`
+ --> drivers/pcid/src/cfg_access/fallback.rs:2:5
+  |
+2 | use std::convert::TryFrom;
+  |     ^^^^^^^^^^^^^^^^^^^^^
+  |
+  = note: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default
+
+warning: constant `TSD_TOK` is never used
+  --> drivers/net/rtl8139d/src/device.rs:13:7
+   |
+13 | const TSD_TOK: u32 = 1 << 15;
+   |       ^^^^^^^
+   |
+   = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+
+warning: constant `RCR_RBLEN_8K` is never used
+  --> drivers/net/rtl8139d/src/device.rs:25:7
+   |
+25 | const RCR_RBLEN_8K: u32 = 0b00 << 11;
+   |       ^^^^^^^^^^^^
+
+warning: constant `RCR_RBLEN_16K` is never used
+  --> drivers/net/rtl8139d/src/device.rs:26:7
+   |
+26 | const RCR_RBLEN_16K: u32 = 0b01 << 11;
+   |       ^^^^^^^^^^^^^
+
+warning: constant `RCR_RBLEN_32K` is never used
+  --> drivers/net/rtl8139d/src/device.rs:27:7
+   |
+27 | const RCR_RBLEN_32K: u32 = 0b10 << 11;
+   |       ^^^^^^^^^^^^^
+
+warning: constant `RCR_RBLEN_MASK` is never used
+  --> drivers/net/rtl8139d/src/device.rs:29:7
+   |
+29 | const RCR_RBLEN_MASK: u32 = 0b11 << 11;
+   |       ^^^^^^^^^^^^^^
+
+warning: constant `RCR_AER` is never used
+  --> drivers/net/rtl8139d/src/device.rs:30:7
+   |
+30 | const RCR_AER: u32 = 1 << 5;
+   |       ^^^^^^^
+
+warning: constant `RCR_AR` is never used
+  --> drivers/net/rtl8139d/src/device.rs:31:7
+   |
+31 | const RCR_AR: u32 = 1 << 4;
+   |       ^^^^^^
+
+warning: constant `IMS_TXDW` is never used
+  --> drivers/net/e1000d/src/device.rs:27:7
+   |
+27 | const IMS_TXDW: u32 = 1;
+   |       ^^^^^^^^
+   |
+   = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+
+warning: constant `IMS_TXQE` is never used
+  --> drivers/net/e1000d/src/device.rs:28:7
+   |
+28 | const IMS_TXQE: u32 = 1 << 1;
+   |       ^^^^^^^^
+
+warning: constant `IMS_LSC` is never used
+  --> drivers/net/e1000d/src/device.rs:29:7
+   |
+29 | const IMS_LSC: u32 = 1 << 2;
+   |       ^^^^^^^
+
+warning: constant `RCTL_MPE` is never used
+  --> drivers/net/e1000d/src/device.rs:38:7
+   |
+38 | const RCTL_MPE: u32 = 1 << 4;
+   |       ^^^^^^^^
+
+warning: constant `RD_EOP` is never used
+  --> drivers/net/e1000d/src/device.rs:67:7
+   |
+67 | const RD_EOP: u8 = 1 << 1;
+   |       ^^^^^^
+
+warning: constant `TD_DD` is never used
+  --> drivers/net/e1000d/src/device.rs:93:7
+   |
+93 | const TD_DD: u8 = 1;
+   |       ^^^^^
+
+warning: unused variable: `addr`
+  --> drivers/pcid/src/cfg_access/fallback.rs:86:27
+   |
+86 |     unsafe fn read(&self, addr: PciAddress, offset: u16) -> u32 {
+   |                           ^^^^ help: if this is intentional, prefix it with an underscore: `_addr`
+   |
+   = note: `#[warn(unused_variables)]` (part of `#[warn(unused)]`) on by default
+
+warning: unused variable: `offset`
+  --> drivers/pcid/src/cfg_access/fallback.rs:86:45
+   |
+86 |     unsafe fn read(&self, addr: PciAddress, offset: u16) -> u32 {
+   |                                             ^^^^^^ help: if this is intentional, prefix it with an underscore: `_offset`
+
+warning: unused variable: `addr`
+  --> drivers/pcid/src/cfg_access/fallback.rs:91:28
+   |
+91 |     unsafe fn write(&self, addr: PciAddress, offset: u16, value: u32) {
+   |                            ^^^^ help: if this is intentional, prefix it with an underscore: `_addr`
+
+warning: unused variable: `offset`
+  --> drivers/pcid/src/cfg_access/fallback.rs:91:46
+   |
+91 |     unsafe fn write(&self, addr: PciAddress, offset: u16, value: u32) {
+   |                                              ^^^^^^ help: if this is intentional, prefix it with an underscore: `_offset`
+
+warning: unused variable: `value`
+  --> drivers/pcid/src/cfg_access/fallback.rs:91:59
+   |
+91 |     unsafe fn write(&self, addr: PciAddress, offset: u16, value: u32) {
+   |                                                           ^^^^^ help: if this is intentional, prefix it with an underscore: `_value`
+
+   Compiling virtio-netd v0.1.0 (/work/redox-m2-clean/recipes/core/base/source/drivers/net/virtio-netd)
+warning: associated functions `set_iopl` and `address` are never used
+  --> drivers/pcid/src/cfg_access/fallback.rs:21:8
+   |
+14 | impl Pci {
+   | -------- associated functions in this implementation
+...
+21 |     fn set_iopl() {
+   |        ^^^^^^^^
+...
+40 |     fn address(address: PciAddress, offset: u8) -> u32 {
+   |        ^^^^^^^
+   |
+   = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+
+   Compiling audiod v0.1.0 (/work/redox-m2-clean/recipes/core/base/source/audiod)
+   Compiling driver-block v0.1.0 (/work/redox-m2-clean/recipes/core/base/source/drivers/storage/driver-block)
+   Compiling regex v1.13.2
+   Compiling alacritty_terminal v0.26.0
+   Compiling ihdad v0.1.0 (/work/redox-m2-clean/recipes/core/base/source/drivers/audio/ihdad)
+warning: field `bios` is never read
+   --> drivers/graphics/ihdgd/src/device/mod.rs:190:5
+    |
+186 | pub struct Device {
+    |            ------ field in this struct
+...
+190 |     bios: Option<Bios>,
+    |     ^^^^
+    |
+    = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+
+warning: fields `region` and `header` are never read
+   --> drivers/graphics/ihdgd/src/device/bios.rs:145:5
+    |
+144 | pub struct Bios {
+    |            ---- fields in this struct
+145 |     region: MmioRegion,
+    |     ^^^^^^
+146 |     header: &'static mut BiosHeader,
+    |     ^^^^^^
+
+warning: variants `Dw1`, `Dw3`, `Dw8`, `Dw9`, and `Dw10` are never constructed
+  --> drivers/graphics/ihdgd/src/device/ddi.rs:72:5
+   |
+70 | pub enum PortCompReg {
+   |          ----------- variants in this enum
+71 |     Dw0 = 0x100,
+72 |     Dw1 = 0x104,
+   |     ^^^
+73 |     Dw3 = 0x10C,
+   |     ^^^
+74 |     Dw8 = 0x120,
+   |     ^^^
+75 |     Dw9 = 0x124,
+   |     ^^^
+76 |     Dw10 = 0x128,
+   |     ^^^^
+   |
+   = note: `PortCompReg` has derived impls for the traits `Debug` and `Clone`, but these are intentionally ignored during dead code analysis
+
+warning: variant `Aux` is never constructed
+   --> drivers/graphics/ihdgd/src/device/ddi.rs:102:5
+    |
+101 | pub enum PortLane {
+    |          -------- variant in this enum
+102 |     Aux = 0x300,
+    |     ^^^
+    |
+    = note: `PortLane` has derived impls for the traits `Debug` and `Clone`, but these are intentionally ignored during dead code analysis
+
+warning: fields `pdiv`, `kdiv`, and `qdiv` are never read
+   --> drivers/graphics/ihdgd/src/device/dpll.rs:143:13
+    |
+142 |         struct Setting {
+    |                ------- fields in this struct
+143 |             pdiv: u64,
+    |             ^^^^
+144 |             kdiv: u64,
+    |             ^^^^
+145 |             qdiv: u64,
+    |             ^^^^
+    |
+    = note: `Setting` has a derived impl for the trait `Debug`, but this is intentionally ignored during dead code analysis
+
+warning: constant `GPIO_VAL_OUT` is never used
+  --> drivers/graphics/ihdgd/src/device/gpio.rs:13:7
+   |
+13 | const GPIO_VAL_OUT: u32 = 1 << 3;
+   |       ^^^^^^^^^^^^
+
+warning: variants `Port0`, `Port6`, `Port7`, `Port8`, and `Port15` are never constructed
+  --> drivers/graphics/ihdgd/src/device/gpio.rs:21:5
+   |
+20 | pub enum GpioPort {
+   |          -------- variants in this enum
+21 |     Port0 = 0xC5010,
+   |     ^^^^^
+...
+27 |     Port6 = 0xC5028,
+   |     ^^^^^
+28 |     Port7 = 0xC502C,
+   |     ^^^^^
+29 |     Port8 = 0xC5030,
+   |     ^^^^^
+...
+36 |     Port15 = 0xC504C,
+   |     ^^^^^^
+   |
+   = note: `GpioPort` has derived impls for the traits `Debug` and `Clone`, but these are intentionally ignored during dead code analysis
+
+warning: fields `gttmm`, `gtt_size`, `base_dsm`, and `size_data_stolen_memory` are never read
+  --> drivers/graphics/ihdgd/src/device/ggtt.rs:22:5
+   |
+21 | pub struct GlobalGtt {
+   |            --------- fields in this struct
+22 |     gttmm: Arc<MmioRegion>,
+   |     ^^^^^
+...
+26 |     gtt_size: usize,
+   |     ^^^^^^^^
+...
+33 |     base_dsm: *mut (),
+   |     ^^^^^^^^
+34 |     /// Size of DSM
+35 |     size_data_stolen_memory: usize,
+   |     ^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: method `reset` is never used
+  --> drivers/graphics/ihdgd/src/device/ggtt.rs:86:19
+   |
+40 | impl GlobalGtt {
+   | -------------- method in this implementation
+...
+86 |     pub unsafe fn reset(&mut self) {
+   |                   ^^^^^
+
+warning: `rtl8139d` (bin "rtl8139d") generated 7 warnings
+warning: `e1000d` (bin "e1000d") generated 6 warnings
+warning: variable `corbsize_bytes` is assigned to, but never used
+  --> drivers/audio/ihdad/src/hda/cmdbuff.rs:98:13
+   |
+98 |         let mut corbsize_bytes: usize = 0;
+   |             ^^^^^^^^^^^^^^^^^^
+   |
+   = note: consider using `_corbsize_bytes` instead
+   = note: `#[warn(unused_variables)]` (part of `#[warn(unused)]`) on by default
+
+warning: value assigned to `corbsize_bytes` is never read
+   --> drivers/audio/ihdad/src/hda/cmdbuff.rs:113:13
+    |
+113 |             corbsize_bytes = 8;
+    |             ^^^^^^^^^^^^^^^^^^
+    |
+    = help: maybe it is overwritten before being read?
+    = note: `#[warn(unused_assignments)]` (part of `#[warn(unused)]`) on by default
+
+warning: value assigned to `corbsize_bytes` is never read
+   --> drivers/audio/ihdad/src/hda/cmdbuff.rs:108:13
+    |
+108 |             corbsize_bytes = 64;
+    |             ^^^^^^^^^^^^^^^^^^^
+    |
+    = help: maybe it is overwritten before being read?
+
+warning: value assigned to `corbsize_bytes` is never read
+   --> drivers/audio/ihdad/src/hda/cmdbuff.rs:103:13
+    |
+103 |             corbsize_bytes = 1024;
+    |             ^^^^^^^^^^^^^^^^^^^^^
+    |
+    = help: maybe it is overwritten before being read?
+
+warning: variable `rirbsize_bytes` is assigned to, but never used
+   --> drivers/audio/ihdad/src/hda/cmdbuff.rs:256:13
+    |
+256 |         let mut rirbsize_bytes: usize = 0;
+    |             ^^^^^^^^^^^^^^^^^^
+    |
+    = note: consider using `_rirbsize_bytes` instead
+
+warning: variable `rirbsize` is assigned to, but never used
+   --> drivers/audio/ihdad/src/hda/cmdbuff.rs:257:13
+    |
+257 |         let mut rirbsize: u8 = 0;
+    |             ^^^^^^^^^^^^
+    |
+    = note: consider using `_rirbsize` instead
+
+warning: value assigned to `rirbsize_bytes` is never read
+   --> drivers/audio/ihdad/src/hda/cmdbuff.rs:271:13
+    |
+271 |             rirbsize_bytes = 16;
+    |             ^^^^^^^^^^^^^^^^^^^
+    |
+    = help: maybe it is overwritten before being read?
+
+warning: value assigned to `rirbsize_bytes` is never read
+   --> drivers/audio/ihdad/src/hda/cmdbuff.rs:266:13
+    |
+266 |             rirbsize_bytes = 128;
+    |             ^^^^^^^^^^^^^^^^^^^^
+    |
+    = help: maybe it is overwritten before being read?
+
+warning: value assigned to `rirbsize_bytes` is never read
+   --> drivers/audio/ihdad/src/hda/cmdbuff.rs:261:13
+    |
+261 |             rirbsize_bytes = 2048;
+    |             ^^^^^^^^^^^^^^^^^^^^^
+    |
+    = help: maybe it is overwritten before being read?
+
+warning: value assigned to `rirbsize` is never read
+   --> drivers/audio/ihdad/src/hda/cmdbuff.rs:270:13
+    |
+270 |             rirbsize = 0;
+    |             ^^^^^^^^^^^^
+    |
+    = help: maybe it is overwritten before being read?
+
+warning: value assigned to `rirbsize` is never read
+   --> drivers/audio/ihdad/src/hda/cmdbuff.rs:265:13
+    |
+265 |             rirbsize = 1;
+    |             ^^^^^^^^^^^^
+    |
+    = help: maybe it is overwritten before being read?
+
+warning: value assigned to `rirbsize` is never read
+   --> drivers/audio/ihdad/src/hda/cmdbuff.rs:260:13
+    |
+260 |             rirbsize = 2;
+    |             ^^^^^^^^^^^^
+    |
+    = help: maybe it is overwritten before being read?
+
+warning: type `ring::PartitionTable` is more private than the item `RingDiskWrapper::pt`
+  --> drivers/storage/driver-block/src/ring.rs:76:5
+   |
+76 |     pub pt: Option<PartitionTable>,
+   |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ field `RingDiskWrapper::pt` is reachable at visibility `pub`
+   |
+note: but type `ring::PartitionTable` is only usable at visibility `pub(self)`
+  --> drivers/storage/driver-block/src/ring.rs:68:1
+   |
+68 | struct PartitionTable {
+   | ^^^^^^^^^^^^^^^^^^^^^
+   = note: `#[warn(private_interfaces)]` on by default
+
+warning: field `kind` is never read
+  --> drivers/storage/driver-block/src/ring.rs:70:5
+   |
+68 | struct PartitionTable {
+   |        -------------- field in this struct
+69 |     partitions: Vec<Rc<partitionlib::Partition>>,
+70 |     kind: partitionlib::PartitionTableKind,
+   |     ^^^^
+   |
+   = note: `PartitionTable` has a derived impl for the trait `Clone`, but this is intentionally ignored during dead code analysis
+   = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+
+warning: use of `async fn` in public traits is discouraged as auto trait bounds cannot be specified
+  --> drivers/storage/driver-block/src/lib.rs:90:5
+   |
+90 |     async fn read(&mut self, block: u64, buffer: &mut [u8]) -> syscall::Result<usize>;
+   |     ^^^^^
+   |
+   = note: you can suppress this lint if you plan to use the trait only in your own code, or do not care about auto traits like `Send` on the `Future`
+   = note: `#[warn(async_fn_in_trait)]` on by default
+help: you can alternatively desugar to a normal `fn` that returns `impl Future` and add any desired bounds such as `Send`, but these cannot be relaxed without a breaking API change
+   |
+90 -     async fn read(&mut self, block: u64, buffer: &mut [u8]) -> syscall::Result<usize>;
+90 +     fn read(&mut self, block: u64, buffer: &mut [u8]) -> impl std::future::Future<Output = syscall::Result<usize>> + Send;
+   |
+
+warning: use of `async fn` in public traits is discouraged as auto trait bounds cannot be specified
+  --> drivers/storage/driver-block/src/lib.rs:91:5
+   |
+91 |     async fn write(&mut self, block: u64, buffer: &[u8]) -> syscall::Result<usize>;
+   |     ^^^^^
+   |
+   = note: you can suppress this lint if you plan to use the trait only in your own code, or do not care about auto traits like `Send` on the `Future`
+help: you can alternatively desugar to a normal `fn` that returns `impl Future` and add any desired bounds such as `Send`, but these cannot be relaxed without a breaking API change
+   |
+91 -     async fn write(&mut self, block: u64, buffer: &[u8]) -> syscall::Result<usize>;
+91 +     fn write(&mut self, block: u64, buffer: &[u8]) -> impl std::future::Future<Output = syscall::Result<usize>> + Send;
+   |
+
+warning: use of `async fn` in public traits is discouraged as auto trait bounds cannot be specified
+   --> drivers/storage/driver-block/src/lib.rs:94:5
+    |
+ 94 |     async unsafe fn read_dma(
+    |     ^^^^^
+    |
+    = note: you can suppress this lint if you plan to use the trait only in your own code, or do not care about auto traits like `Send` on the `Future`
+help: you can alternatively desugar to a normal `fn` that returns `impl Future` and add any desired bounds such as `Send`, but these cannot be relaxed without a breaking API change
+    |
+ 94 ~     unsafe fn read_dma(
+ 95 |         &mut self,
+...
+ 98 |         num_sectors: u32,
+ 99 ~     ) -> impl std::future::Future<Output = syscall::Result<()>> + Send {async {
+100 |         Err(Error::new(EOPNOTSUPP))
+101 ~     } }
+    |
+
+warning: use of `async fn` in public traits is discouraged as auto trait bounds cannot be specified
+   --> drivers/storage/driver-block/src/lib.rs:104:5
+    |
+104 |     async unsafe fn write_dma(
+    |     ^^^^^
+    |
+    = note: you can suppress this lint if you plan to use the trait only in your own code, or do not care about auto traits like `Send` on the `Future`
+help: you can alternatively desugar to a normal `fn` that returns `impl Future` and add any desired bounds such as `Send`, but these cannot be relaxed without a breaking API change
+    |
+104 ~     unsafe fn write_dma(
+105 |         &mut self,
+...
+108 |         num_sectors: u32,
+109 ~     ) -> impl std::future::Future<Output = syscall::Result<()>> + Send {async {
+110 |         Err(Error::new(EOPNOTSUPP))
+111 ~     } }
+    |
+
+warning: use of `async fn` in public traits is discouraged as auto trait bounds cannot be specified
+   --> drivers/storage/driver-block/src/lib.rs:398:5
+    |
+398 |     async fn next(self: Pin<&mut Self>);
+    |     ^^^^^
+    |
+    = note: you can suppress this lint if you plan to use the trait only in your own code, or do not care about auto traits like `Send` on the `Future`
+help: you can alternatively desugar to a normal `fn` that returns `impl Future` and add any desired bounds such as `Send`, but these cannot be relaxed without a breaking API change
+    |
+398 -     async fn next(self: Pin<&mut Self>);
+398 +     fn next(self: Pin<&mut Self>) -> impl std::future::Future<Output = ()> + Send;
+    |
+
+warning: unused variable: `codec`
+   --> drivers/audio/ihdad/src/hda/device.rs:634:30
+    |
+634 |     pub fn dump_codec(&self, codec: u8) -> String {
+    |                              ^^^^^ help: if this is intentional, prefix it with an underscore: `_codec`
+
+warning: `driver-block` (lib) generated 7 warnings
+   Compiling nbdd v0.1.0 (/work/redox-m2-clean/recipes/core/base/source/drivers/storage/nbdd)
+   Compiling xhcid v0.1.0 (/work/redox-m2-clean/recipes/core/base/source/drivers/usb/xhcid)
+warning: `pcid` (bin "pcid") generated 7 warnings (run `cargo fix --bin "pcid" -p pcid` to apply 6 suggestions)
+   Compiling console-draw v0.1.0 (/work/redox-m2-clean/recipes/core/base/source/drivers/graphics/console-draw)
+warning: `ihdad` (bin "ihdad") generated 13 warnings (run `cargo fix --bin "ihdad" -p ihdad` to apply 1 suggestion)
+warning: field `inner` is never read
+   --> drivers/usb/xhcid/src/driver_interface/client.rs:321:5
+    |
+320 | pub struct TransferWriteStream<'a> {
+    |            ------------------- field in this struct
+321 |     inner: TransferStream<'a>,
+    |     ^^^^^
+    |
+    = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+
+warning: field `inner` is never read
+   --> drivers/usb/xhcid/src/driver_interface/client.rs:324:5
+    |
+323 | pub struct TransferReadStream<'a> {
+    |            ------------------ field in this struct
+324 |     inner: TransferStream<'a>,
+    |     ^^^^^
+
+warning: fields `bytes_to_transfer`, `bytes_transferred`, `bytes_per_transfer`, and `endp_handle` are never read
+   --> drivers/usb/xhcid/src/driver_interface/client.rs:327:5
+    |
+326 | struct TransferStream<'a> {
+    |        -------------- fields in this struct
+327 |     bytes_to_transfer: u32,
+    |     ^^^^^^^^^^^^^^^^^
+328 |     bytes_transferred: u32,
+    |     ^^^^^^^^^^^^^^^^^
+329 |     bytes_per_transfer: u32,
+    |     ^^^^^^^^^^^^^^^^^^
+330 |     endp_handle: &'a mut XhciEndpHandle,
+    |     ^^^^^^^^^^^
+
+warning: variants `Notification`, `Rsvd2`, and `Rsvd3` are never constructed
+   --> drivers/usb/xhcid/src/driver_interface/protocol.rs:175:13
+    |
+173 |         enum InterruptUsageBits {
+    |              ------------------ variants in this enum
+174 |             Periodic,
+175 |             Notification,
+    |             ^^^^^^^^^^^^
+176 |             Rsvd2,
+    |             ^^^^^
+177 |             Rsvd3,
+    |             ^^^^^
+
+warning: struct `OtherSpeedConfig` is never constructed
+  --> drivers/usb/xhcid/src/usb/config.rs:18:12
+   |
+18 | pub struct OtherSpeedConfig {
+   |            ^^^^^^^^^^^^^^^^
+
+warning: struct `DeviceQualifier` is never constructed
+   --> drivers/usb/xhcid/src/usb/device.rs:151:12
+    |
+151 | pub struct DeviceQualifier {
+    |            ^^^^^^^^^^^^^^^
+
+warning: method `ty` is never used
+  --> drivers/usb/xhcid/src/usb/endpoint.rs:38:8
+   |
+37 | impl EndpointDescriptor {
+   | ----------------------- method in this implementation
+38 |     fn ty(self) -> EndpointTy {
+   |        ^^
+
+warning: variant `Reserved` is never constructed
+  --> drivers/usb/xhcid/src/usb/setup.rs:41:5
+   |
+29 | pub enum ReqType {
+   |          ------- variant in this enum
+...
+41 |     Reserved = 3,
+   |     ^^^^^^^^
+
+warning: enum `ReqRecipient` is never used
+  --> drivers/usb/xhcid/src/usb/setup.rs:54:10
+   |
+54 | pub enum ReqRecipient {
+   |          ^^^^^^^^^^^^
+
+warning: constant `USB_SETUP_DIR_SHIFT` is never used
+  --> drivers/usb/xhcid/src/usb/setup.rs:90:11
+   |
+90 | pub const USB_SETUP_DIR_SHIFT: u8 = 7;
+   |           ^^^^^^^^^^^^^^^^^^^
+
+warning: `ihdgd` (bin "ihdgd") generated 9 warnings
+warning: `xhcid` (lib) generated 10 warnings
+   Compiling usbctl v0.1.0 (/work/redox-m2-clean/recipes/core/base/source/drivers/usb/usbctl)
+   Compiling usbhidd v0.1.0 (/work/redox-m2-clean/recipes/core/base/source/drivers/input/usbhidd)
+   Compiling usbhubd v0.1.0 (/work/redox-m2-clean/recipes/core/base/source/drivers/usb/usbhubd)
+   Compiling usbscsid v0.1.0 (/work/redox-m2-clean/recipes/core/base/source/drivers/storage/usbscsid)
+warning: field `port_id` is never read
+   --> drivers/usb/usbhubd/src/main.rs:119:9
+    |
+118 |     struct PortState {
+    |            --------- field in this struct
+119 |         port_id: PortId,
+    |         ^^^^^^^
+    |
+    = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+
+warning: use of deprecated function `base64::encode`: Use Engine::encode
+  --> drivers/storage/usbscsid/src/main.rs:88:42
+   |
+88 |     println!("DISK CONTENT: {}", base64::encode(&buffer[..]));
+   |                                          ^^^^^^
+   |
+   = note: `#[warn(deprecated)]` on by default
+
+warning: use of deprecated function `base64::encode`: Use Engine::encode
+   --> drivers/storage/usbscsid/src/scsi/cmds.rs:542:63
+    |
+542 |                 println!("Unimplemented sub_page {}", base64::encode(next_buf));
+    |                                                               ^^^^^^
+
+warning: use of deprecated function `base64::encode`: Use Engine::encode
+   --> drivers/storage/usbscsid/src/scsi/cmds.rs:546:57
+    |
+546 |             println!("Unimplemented page_0 {}", base64::encode(next_buf));
+    |                                                         ^^^^^^
+
+warning: variants `Report` and `Physical` are never constructed
+  --> drivers/input/usbhidd/src/device/descriptors.rs:12:5
+   |
+ 9 | pub enum HidClassType {
+   |          ------------ variants in this enum
+...
+12 |     Report,
+   |     ^^^^^^
+13 |     Physical,
+   |     ^^^^^^^^
+   |
+   = note: `HidClassType` has derived impls for the traits `Debug` and `Clone`, but these are intentionally ignored during dead code analysis
+   = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+
+warning: fields `length`, `kind`, `hid_spec_release`, `country_code`, and `num_descriptors` are never read
+  --> drivers/input/usbhidd/src/device/descriptors.rs:27:9
+   |
+26 | pub struct HidDescriptor {
+   |            ------------- fields in this struct
+27 |     pub length: u8,
+   |         ^^^^^^
+28 |     pub kind: u8,
+   |         ^^^^
+29 |     pub hid_spec_release: u16,
+   |         ^^^^^^^^^^^^^^^^
+30 |     pub country_code: u8,
+   |         ^^^^^^^^^^^^
+31 |     pub num_descriptors: u8,
+   |         ^^^^^^^^^^^^^^^
+   |
+   = note: `HidDescriptor` has derived impls for the traits `Debug` and `Clone`, but these are intentionally ignored during dead code analysis
+
+warning: constant `SET_REPORT_REQ` is never used
+ --> drivers/input/usbhidd/src/device/requests.rs:9:7
+  |
+9 | const SET_REPORT_REQ: u8 = 0x9;
+  |       ^^^^^^^^^^^^^^
+
+warning: constant `GET_IDLE_REQ` is never used
+  --> drivers/input/usbhidd/src/device/requests.rs:10:7
+   |
+10 | const GET_IDLE_REQ: u8 = 0x2;
+   |       ^^^^^^^^^^^^
+
+warning: constant `GET_PROTOCOL_REQ` is never used
+  --> drivers/input/usbhidd/src/device/requests.rs:12:7
+   |
+12 | const GET_PROTOCOL_REQ: u8 = 0x3;
+   |       ^^^^^^^^^^^^^^^^
+
+warning: constant `SET_PROTOCOL_REQ` is never used
+  --> drivers/input/usbhidd/src/device/requests.rs:13:7
+   |
+13 | const SET_PROTOCOL_REQ: u8 = 0xB;
+   |       ^^^^^^^^^^^^^^^^
+
+warning: function `set_report` is never used
+  --> drivers/input/usbhidd/src/device/requests.rs:35:8
+   |
+35 | pub fn set_report(
+   |        ^^^^^^^^^^
+
+warning: function `get_idle` is never used
+  --> drivers/input/usbhidd/src/device/requests.rs:51:8
+   |
+51 | pub fn get_idle(
+   |        ^^^^^^^^
+
+warning: function `get_protocol` is never used
+  --> drivers/input/usbhidd/src/device/requests.rs:83:8
+   |
+83 | pub fn get_protocol(handle: &XhciClientHandle, if_num: u16) -> Result<u8, XhciClientHandleError> {
+   |        ^^^^^^^^^^^^
+
+warning: function `set_protocol` is never used
+  --> drivers/input/usbhidd/src/device/requests.rs:96:8
+   |
+96 | pub fn set_protocol(
+   |        ^^^^^^^^^^^^
+
+warning: unused variable: `config_desc`
+   --> drivers/storage/usbscsid/src/protocol/bot.rs:101:9
+    |
+101 |         config_desc: &ConfDesc,
+    |         ^^^^^^^^^^^ help: if this is intentional, prefix it with an underscore: `_config_desc`
+    |
+    = note: `#[warn(unused_variables)]` (part of `#[warn(unused)]`) on by default
+
+warning: unused variable: `dev_desc`
+  --> drivers/storage/usbscsid/src/protocol/mod.rs:66:5
+   |
+66 |     dev_desc: &DevDesc,
+   |     ^^^^^^^^ help: if this is intentional, prefix it with an underscore: `_dev_desc`
+
+warning: field `max_lun` is never read
+  --> drivers/storage/usbscsid/src/protocol/bot.rs:91:5
+   |
+85 | pub struct BulkOnlyTransport<'a> {
+   |            ----------------- field in this struct
+...
+91 |     max_lun: u8,
+   |     ^^^^^^^
+   |
+   = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+
+warning: constant `REPORT_SUPP_OPCODES_CMD_LEN` is never used
+  --> drivers/storage/usbscsid/src/scsi/mod.rs:21:7
+   |
+21 | const REPORT_SUPP_OPCODES_CMD_LEN: u8 = 12;
+   |       ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: constant `MIN_REPORT_SUPP_OPCODES_ALLOC_LEN` is never used
+  --> drivers/storage/usbscsid/src/scsi/mod.rs:24:7
+   |
+24 | const MIN_REPORT_SUPP_OPCODES_ALLOC_LEN: u32 = 4;
+   |       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: `usbhubd` (bin "usbhubd") generated 1 warning
+   Compiling virtio-fsd v0.1.0 (/work/redox-m2-clean/recipes/core/base/source/drivers/storage/virtio-fsd)
+   Compiling fbcond v0.1.0 (/work/redox-m2-clean/recipes/core/base/source/drivers/graphics/fbcond)
+warning: `usbhidd` (bin "usbhidd") generated 10 warnings
+warning: `usbscsid` (bin "usbscsid") generated 8 warnings (run `cargo fix --bin "usbscsid" -p usbscsid` to apply 2 suggestions)
+warning: fields `notif_queue` and `notif_buf_size` are never read
+  --> drivers/storage/virtio-fsd/src/virtio.rs:30:5
+   |
+26 | pub struct VirtioFsSession {
+   |            --------------- fields in this struct
+...
+30 |     notif_queue: Option<Arc<Queue>>,
+   |     ^^^^^^^^^^^
+31 |     /// Only exists if VIRTIO_FS_F_NOTIFICATION is set.
+32 |     notif_buf_size: Option<u32>,
+   |     ^^^^^^^^^^^^^^
+   |
+   = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+
+warning: `virtio-fsd` (bin "virtio-fsd") generated 1 warning
+    Finished `release` profile [optimized] target(s) in 19.94s
+CARGO_PROFILE_RELEASE_OPT_LEVEL=s CARGO_PROFILE_RELEASE_PANIC=abort \
+	/work/redox-m2-clean/target/release/cookbook_redoxer build --release --target-dir /work/redox-m2-clean/recipes/core/base/target/aarch64-unknown-redox/build \
+	--manifest-path "/work/redox-m2-clean/recipes/core/base/source/Cargo.toml" \
+	-p ipcd -p init -p logd -p ramfs -p randd -p udsd -p zerod -p acpid -p fbbootlogd -p hwd -p inputd -p lived -p pcid -p pcid-spawner -p rtcd -p vesad -p bcm2835-sdhcid -p nvmed -p virtio-blkd -p virtio-gpud
+   Compiling log v0.4.35
+   Compiling smallvec v1.16.6
+   Compiling num-traits v0.2.19
+   Compiling lock_api v0.4.14
+   Compiling regex-syntax v0.8.12
+   Compiling arrayvec v0.7.8
+   Compiling typeid v1.0.3
+   Compiling typenum v1.20.1
+   Compiling bitflags v2.13.2
+   Compiling byte-tools v0.3.1
+   Compiling stable_deref_trait v1.2.1
+   Compiling unicode-ident v1.0.27
+   Compiling jiff-core v1.0.1
+   Compiling equivalent v1.0.3
+   Compiling hashbrown v0.17.2
+   Compiling syn v2.0.119
+   Compiling anstream v1.0.0
+   Compiling fake-simd v0.1.2
+   Compiling rand_core v0.5.1
+   Compiling opaque-debug v0.2.3
+   Compiling rustc-hash v2.1.3
+   Compiling num-derive v0.5.1
+   Compiling block-padding v0.1.5
+   Compiling heapless v0.8.0
+   Compiling redox_syscall v0.9.5
+   Compiling rustix v1.1.6
+   Compiling pci_types v0.10.1
+   Compiling redox_syscall v0.5.18
+   Compiling gpt v3.1.0
+   Compiling display-types v0.7.1
+   Compiling vte v0.15.0
+   Compiling spinning_top v0.3.1
+   Compiling spin v0.12.3
+   Compiling ron v0.12.3
+   Compiling acpi v6.1.1 (https://gitlab.redox-os.org/redox-os/acpi.git?branch=redox-6.x#90cbe88e)
+   Compiling indexmap v2.14.2
+   Compiling partitionlib v0.1.0 (/work/redox-m2-clean/recipes/core/base/source/drivers/storage/partitionlib)
+   Compiling generic-array v0.12.4
+   Compiling digest v0.8.1
+   Compiling block-buffer v0.7.3
+   Compiling sha2 v0.8.2
+   Compiling jiff v1.0.2
+   Compiling chrono v0.4.45
+   Compiling libredox v0.2.0
+   Compiling redox-ioctl v0.1.0 (https://gitlab.redox-os.org/redox-os/relibc.git#74b5e7e3)
+   Compiling parking_lot_core v0.9.12
+   Compiling redox-scheme v0.13.0 (https://gitlab.redox-os.org/redox-os/redox-scheme.git#3514d569)
+   Compiling redox_event v0.5.0
+   Compiling orbclient v0.4.7 (https://gitlab.redox-os.org/redox-os/orbclient.git#861606ee)
+   Compiling parking_lot v0.12.5
+   Compiling init v0.1.0 (/work/redox-m2-clean/recipes/core/base/source/init)
+   Compiling piaf v0.9.0
+   Compiling executor v0.1.0 (/work/redox-m2-clean/recipes/core/base/source/drivers/executor)
+   Compiling daemon v0.0.0 (/work/redox-m2-clean/recipes/core/base/source/daemon)
+   Compiling scheme-utils v0.0.0 (/work/redox-m2-clean/recipes/core/base/source/scheme-utils)
+   Compiling amlserde v0.0.1 (/work/redox-m2-clean/recipes/core/base/source/drivers/amlserde)
+   Compiling regex-automata v0.4.19
+warning: unreachable expression
+   --> drivers/amlserde/src/lib.rs:380:24
+    |
+378 |                   code: (return None), //TODO figure out what to do here
+    |                         ------------- any code following this expression is unreachable
+379 |                   //TODO check specs to see if all bit patterns are allowed
+380 |                   flags: MethodFlags(
+    |  ________________________^
+381 | |                     (arg_count as u8).clamp(0, 7)
+382 | |                         + u8::from(serialize).shl(3)
+383 | |                         + sync_level.clamp(0, 15).shl(4),
+384 | |                 ),
+    | |_________________^ unreachable expression
+    |
+    = note: `#[warn(unreachable_code)]` (part of `#[warn(unused)]`) on by default
+
+   Compiling ipcd v0.1.0 (/work/redox-m2-clean/recipes/core/base/source/ipcd)
+   Compiling logd v0.1.0 (/work/redox-m2-clean/recipes/core/base/source/logd)
+   Compiling zerod v0.1.0 (/work/redox-m2-clean/recipes/core/base/source/zerod)
+   Compiling udsd v0.1.0 (/work/redox-m2-clean/recipes/core/base/source/udsd)
+   Compiling drm-ffi v0.9.1
+warning: unused variable: `arg_count`
+   --> drivers/amlserde/src/lib.rs:374:17
+    |
+374 |                 arg_count,
+    |                 ^^^^^^^^^ help: try ignoring the field: `arg_count: _`
+    |
+    = note: `#[warn(unused_variables)]` (part of `#[warn(unused)]`) on by default
+
+warning: unused variable: `serialize`
+   --> drivers/amlserde/src/lib.rs:375:17
+    |
+375 |                 serialize,
+    |                 ^^^^^^^^^ help: try ignoring the field: `serialize: _`
+
+warning: unused variable: `sync_level`
+   --> drivers/amlserde/src/lib.rs:376:17
+    |
+376 |                 sync_level,
+    |                 ^^^^^^^^^^ help: try ignoring the field: `sync_level: _`
+
+   Compiling redox-log v0.1.5 (https://gitlab.redox-os.org/redox-os/redox-log.git#ac8cbc40)
+   Compiling polling v3.11.0
+   Compiling rustix-openpty v0.2.0
+   Compiling common v0.1.0 (/work/redox-m2-clean/recipes/core/base/source/drivers/common)
+   Compiling pcid v0.1.0 (/work/redox-m2-clean/recipes/core/base/source/drivers/pcid)
+   Compiling drm v0.15.0
+warning: `amlserde` (lib) generated 4 warnings (run `cargo fix --lib -p amlserde` to apply 3 suggestions)
+   Compiling inputd v0.1.0 (/work/redox-m2-clean/recipes/core/base/source/drivers/inputd)
+warning: unused import: `MsiAddrAndData`
+  --> drivers/pcid/src/driver_interface/irq_helpers.rs:12:18
+   |
+12 | use crate::msi::{MsiAddrAndData, MsixTableEntry};
+   |                  ^^^^^^^^^^^^^^
+   |
+   = note: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default
+
+warning: function `read_bsp_apic_id` is never used
+  --> drivers/pcid/src/driver_interface/irq_helpers.rs:21:4
+   |
+21 | fn read_bsp_apic_id() -> io::Result<usize> {
+   |    ^^^^^^^^^^^^^^^^
+   |
+   = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+
+warning: variants `Msi` and `MsiX` are never constructed
+   --> drivers/pcid/src/driver_interface/irq_helpers.rs:324:5
+    |
+322 | enum InterruptVectorKind {
+    |      ------------------- variants in this enum
+323 |     Legacy,
+324 |     Msi,
+    |     ^^^
+325 |     MsiX { table_entry: *mut MsixTableEntry },
+    |     ^^^^
+    |
+    = note: `InterruptVectorKind` has a derived impl for the trait `Debug`, but this is intentionally ignored during dead code analysis
+
+   Compiling rtcd v0.1.0 (/work/redox-m2-clean/recipes/core/base/source/drivers/rtcd)
+   Compiling acpid v0.1.0 (/work/redox-m2-clean/recipes/core/base/source/drivers/acpid)
+   Compiling hwd v0.1.0 (/work/redox-m2-clean/recipes/core/base/source/drivers/hwd)
+warning: unused import: `Context`
+ --> drivers/rtcd/src/main.rs:1:14
+  |
+1 | use anyhow::{Context, Result};
+  |              ^^^^^^^
+  |
+  = note: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default
+
+warning: field `rxsdt` is never read
+  --> drivers/hwd/src/backend/acpi.rs:12:5
+   |
+11 | pub struct AcpiBackend {
+   |            ----------- field in this struct
+12 |     rxsdt: Vec<u8>,
+   |     ^^^^^
+   |
+   = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+
+   Compiling zerocopy-derive v0.8.64
+   Compiling virtio-core v0.1.0 (/work/redox-m2-clean/recipes/core/base/source/drivers/virtio-core)
+warning: `rtcd` (bin "rtcd") generated 1 warning (run `cargo fix --bin "rtcd" -p rtcd` to apply 1 suggestion)
+   Compiling graphics-ipc v0.1.0 (/work/redox-m2-clean/recipes/core/base/source/drivers/graphics/graphics-ipc)
+warning: field `0` is never read
+   --> drivers/acpid/src/acpi.rs:230:17
+    |
+230 | pub struct Dsdt(Sdt);
+    |            ---- ^^^
+    |            |
+    |            field in this struct
+    |
+    = help: consider removing this field
+    = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+
+warning: struct `Ssdt` is never constructed
+   --> drivers/acpid/src/acpi.rs:231:12
+    |
+231 | pub struct Ssdt(Sdt);
+    |            ^^^^
+
+warning: field `next_ctx` is never read
+   --> drivers/acpid/src/acpi.rs:383:9
+    |
+371 | pub struct AcpiContext {
+    |            ----------- field in this struct
+...
+383 |     pub next_ctx: RwLock<u64>,
+    |         ^^^^^^^^
+
+warning: methods `dsdt`, `ssdts`, `find_multiple_sdts`, `get_signature_from_index`, `get_index_from_signature`, and `aml_symbols_reset` are never used
+   --> drivers/acpid/src/acpi.rs:455:12
+    |
+386 | impl AcpiContext {
+    | ---------------- methods in this implementation
+...
+455 |     pub fn dsdt(&self) -> Option<&Dsdt> {
+    |            ^^^^
+...
+458 |     pub fn ssdts(&self) -> impl Iterator<Item = Ssdt> + '_ {
+    |            ^^^^^
+...
+482 |     pub fn find_multiple_sdts(&self, signature: [u8; 4]) -> impl Iterator<Item = &Sdt> {
+    |            ^^^^^^^^^^^^^^^^^^
+...
+501 |     pub fn get_signature_from_index(&self, index: usize) -> Option<SdtSignature> {
+    |            ^^^^^^^^^^^^^^^^^^^^^^^^
+...
+504 |     pub fn get_index_from_signature(&self, signature: &SdtSignature) -> Option<usize> {
+    |            ^^^^^^^^^^^^^^^^^^^^^^^^
+...
+549 |     pub fn aml_symbols_reset(&self) {
+    |            ^^^^^^^^^^^^^^^^^
+
+warning: enum `PossibleAmlTables` is never used
+   --> drivers/acpid/src/acpi.rs:802:10
+    |
+802 | pub enum PossibleAmlTables {
+    |          ^^^^^^^^^^^^^^^^^
+
+warning: associated function `try_new` is never used
+   --> drivers/acpid/src/acpi.rs:807:12
+    |
+806 | impl PossibleAmlTables {
+    | ---------------------- associated function in this implementation
+807 |     pub fn try_new(inner: Sdt) -> Option<Self> {
+    |            ^^^^^^^
+
+warning: trait `AmlContainingTable` is never used
+   --> drivers/acpid/src/acpi.rs:830:11
+    |
+830 | pub trait AmlContainingTable {
+    |           ^^^^^^^^^^^^^^^^^^
+
+warning: method `clear` is never used
+   --> drivers/acpid/src/aml_physmem.rs:136:12
+    |
+ 54 | impl AmlPageCache {
+    | ----------------- method in this implementation
+...
+136 |     pub fn clear(&mut self) {
+    |            ^^^^^
+
+   Compiling driver-graphics v0.1.0 (/work/redox-m2-clean/recipes/core/base/source/drivers/graphics/driver-graphics)
+warning: `pcid` (lib) generated 3 warnings (run `cargo fix --lib -p pcid` to apply 1 suggestion)
+   Compiling pcid-spawner v0.1.0 (/work/redox-m2-clean/recipes/core/base/source/drivers/pcid-spawner)
+warning: unused import: `std::convert::TryFrom`
+ --> drivers/pcid/src/cfg_access/fallback.rs:2:5
+  |
+2 | use std::convert::TryFrom;
+  |     ^^^^^^^^^^^^^^^^^^^^^
+  |
+  = note: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default
+
+warning: unused variable: `addr`
+  --> drivers/pcid/src/cfg_access/fallback.rs:86:27
+   |
+86 |     unsafe fn read(&self, addr: PciAddress, offset: u16) -> u32 {
+   |                           ^^^^ help: if this is intentional, prefix it with an underscore: `_addr`
+   |
+   = note: `#[warn(unused_variables)]` (part of `#[warn(unused)]`) on by default
+
+warning: unused variable: `offset`
+  --> drivers/pcid/src/cfg_access/fallback.rs:86:45
+   |
+86 |     unsafe fn read(&self, addr: PciAddress, offset: u16) -> u32 {
+   |                                             ^^^^^^ help: if this is intentional, prefix it with an underscore: `_offset`
+
+warning: unused variable: `addr`
+  --> drivers/pcid/src/cfg_access/fallback.rs:91:28
+   |
+91 |     unsafe fn write(&self, addr: PciAddress, offset: u16, value: u32) {
+   |                            ^^^^ help: if this is intentional, prefix it with an underscore: `_addr`
+
+warning: unused variable: `offset`
+  --> drivers/pcid/src/cfg_access/fallback.rs:91:46
+   |
+91 |     unsafe fn write(&self, addr: PciAddress, offset: u16, value: u32) {
+   |                                              ^^^^^^ help: if this is intentional, prefix it with an underscore: `_offset`
+
+warning: unused variable: `value`
+  --> drivers/pcid/src/cfg_access/fallback.rs:91:59
+   |
+91 |     unsafe fn write(&self, addr: PciAddress, offset: u16, value: u32) {
+   |                                                           ^^^^^ help: if this is intentional, prefix it with an underscore: `_value`
+
+warning: associated functions `set_iopl` and `address` are never used
+  --> drivers/pcid/src/cfg_access/fallback.rs:21:8
+   |
+14 | impl Pci {
+   | -------- associated functions in this implementation
+...
+21 |     fn set_iopl() {
+   |        ^^^^^^^^
+...
+40 |     fn address(address: PciAddress, offset: u8) -> u32 {
+   |        ^^^^^^^
+   |
+   = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+
+warning: field `writable` is never read
+  --> drivers/graphics/driver-graphics/src/buffer.rs:12:9
+   |
+10 | pub(crate) struct DrmBuffer<T: GraphicsAdapter> {
+   |                   --------- field in this struct
+11 |     pub buffer: Arc<T::Buffer>,
+12 |     pub writable: bool,
+   |         ^^^^^^^^
+   |
+   = note: `DrmBuffer` has a derived impl for the trait `Debug`, but this is intentionally ignored during dead code analysis
+   = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+
+warning: `driver-graphics` (lib) generated 1 warning
+   Compiling vesad v0.1.0 (/work/redox-m2-clean/recipes/core/base/source/drivers/graphics/vesad)
+   Compiling virtio-gpud v0.1.0 (/work/redox-m2-clean/recipes/core/base/source/drivers/graphics/virtio-gpud)
+warning: field `transport` is never read
+  --> drivers/graphics/virtio-gpud/src/scheme.rs:94:5
+   |
+89 | pub struct VirtGpuAdapter<'a> {
+   |            -------------- field in this struct
+...
+94 |     transport: Arc<dyn Transport>,
+   |     ^^^^^^^^^
+   |
+   = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+
+warning: `pcid` (bin "pcid") generated 7 warnings (run `cargo fix --bin "pcid" -p pcid` to apply 6 suggestions)
+   Compiling zerocopy v0.8.64
+warning: `hwd` (bin "hwd") generated 1 warning
+warning: `virtio-gpud` (bin "virtio-gpud") generated 1 warning
+   Compiling regex v1.13.2
+   Compiling alacritty_terminal v0.26.0
+   Compiling env_filter v2.1.0
+warning: `acpid` (bin "acpid") generated 8 warnings
+   Compiling env_logger v0.11.12
+   Compiling redox-rings v0.2.0 (https://gitlab.redox-os.org/redox-os/redox-rings.git#d787c28c)
+   Compiling ahash v0.8.12
+   Compiling ppv-lite86 v0.2.21
+   Compiling psf-rs v2.2.0
+   Compiling console-draw v0.1.0 (/work/redox-m2-clean/recipes/core/base/source/drivers/graphics/console-draw)
+   Compiling rand_chacha v0.2.2
+   Compiling randd v0.1.0 (/work/redox-m2-clean/recipes/core/base/source/randd)
+   Compiling driver-block v0.1.0 (/work/redox-m2-clean/recipes/core/base/source/drivers/storage/driver-block)
+   Compiling ramfs v0.1.0 (/work/redox-m2-clean/recipes/core/base/source/ramfs)
+warning: type `ring::PartitionTable` is more private than the item `RingDiskWrapper::pt`
+  --> drivers/storage/driver-block/src/ring.rs:76:5
+   |
+76 |     pub pt: Option<PartitionTable>,
+   |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ field `RingDiskWrapper::pt` is reachable at visibility `pub`
+   |
+note: but type `ring::PartitionTable` is only usable at visibility `pub(self)`
+  --> drivers/storage/driver-block/src/ring.rs:68:1
+   |
+68 | struct PartitionTable {
+   | ^^^^^^^^^^^^^^^^^^^^^
+   = note: `#[warn(private_interfaces)]` on by default
+
+warning: field `kind` is never read
+  --> drivers/storage/driver-block/src/ring.rs:70:5
+   |
+68 | struct PartitionTable {
+   |        -------------- field in this struct
+69 |     partitions: Vec<Rc<partitionlib::Partition>>,
+70 |     kind: partitionlib::PartitionTableKind,
+   |     ^^^^
+   |
+   = note: `PartitionTable` has a derived impl for the trait `Clone`, but this is intentionally ignored during dead code analysis
+   = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+
+warning: use of `async fn` in public traits is discouraged as auto trait bounds cannot be specified
+  --> drivers/storage/driver-block/src/lib.rs:90:5
+   |
+90 |     async fn read(&mut self, block: u64, buffer: &mut [u8]) -> syscall::Result<usize>;
+   |     ^^^^^
+   |
+   = note: you can suppress this lint if you plan to use the trait only in your own code, or do not care about auto traits like `Send` on the `Future`
+   = note: `#[warn(async_fn_in_trait)]` on by default
+help: you can alternatively desugar to a normal `fn` that returns `impl Future` and add any desired bounds such as `Send`, but these cannot be relaxed without a breaking API change
+   |
+90 -     async fn read(&mut self, block: u64, buffer: &mut [u8]) -> syscall::Result<usize>;
+90 +     fn read(&mut self, block: u64, buffer: &mut [u8]) -> impl std::future::Future<Output = syscall::Result<usize>> + Send;
+   |
+
+warning: use of `async fn` in public traits is discouraged as auto trait bounds cannot be specified
+  --> drivers/storage/driver-block/src/lib.rs:91:5
+   |
+91 |     async fn write(&mut self, block: u64, buffer: &[u8]) -> syscall::Result<usize>;
+   |     ^^^^^
+   |
+   = note: you can suppress this lint if you plan to use the trait only in your own code, or do not care about auto traits like `Send` on the `Future`
+help: you can alternatively desugar to a normal `fn` that returns `impl Future` and add any desired bounds such as `Send`, but these cannot be relaxed without a breaking API change
+   |
+91 -     async fn write(&mut self, block: u64, buffer: &[u8]) -> syscall::Result<usize>;
+91 +     fn write(&mut self, block: u64, buffer: &[u8]) -> impl std::future::Future<Output = syscall::Result<usize>> + Send;
+   |
+
+warning: use of `async fn` in public traits is discouraged as auto trait bounds cannot be specified
+   --> drivers/storage/driver-block/src/lib.rs:94:5
+    |
+ 94 |     async unsafe fn read_dma(
+    |     ^^^^^
+    |
+    = note: you can suppress this lint if you plan to use the trait only in your own code, or do not care about auto traits like `Send` on the `Future`
+help: you can alternatively desugar to a normal `fn` that returns `impl Future` and add any desired bounds such as `Send`, but these cannot be relaxed without a breaking API change
+    |
+ 94 ~     unsafe fn read_dma(
+ 95 |         &mut self,
+...
+ 98 |         num_sectors: u32,
+ 99 ~     ) -> impl std::future::Future<Output = syscall::Result<()>> + Send {async {
+100 |         Err(Error::new(EOPNOTSUPP))
+101 ~     } }
+    |
+
+warning: use of `async fn` in public traits is discouraged as auto trait bounds cannot be specified
+   --> drivers/storage/driver-block/src/lib.rs:104:5
+    |
+104 |     async unsafe fn write_dma(
+    |     ^^^^^
+    |
+    = note: you can suppress this lint if you plan to use the trait only in your own code, or do not care about auto traits like `Send` on the `Future`
+help: you can alternatively desugar to a normal `fn` that returns `impl Future` and add any desired bounds such as `Send`, but these cannot be relaxed without a breaking API change
+    |
+104 ~     unsafe fn write_dma(
+105 |         &mut self,
+...
+108 |         num_sectors: u32,
+109 ~     ) -> impl std::future::Future<Output = syscall::Result<()>> + Send {async {
+110 |         Err(Error::new(EOPNOTSUPP))
+111 ~     } }
+    |
+
+warning: use of `async fn` in public traits is discouraged as auto trait bounds cannot be specified
+   --> drivers/storage/driver-block/src/lib.rs:398:5
+    |
+398 |     async fn next(self: Pin<&mut Self>);
+    |     ^^^^^
+    |
+    = note: you can suppress this lint if you plan to use the trait only in your own code, or do not care about auto traits like `Send` on the `Future`
+help: you can alternatively desugar to a normal `fn` that returns `impl Future` and add any desired bounds such as `Send`, but these cannot be relaxed without a breaking API change
+    |
+398 -     async fn next(self: Pin<&mut Self>);
+398 +     fn next(self: Pin<&mut Self>) -> impl std::future::Future<Output = ()> + Send;
+    |
+
+warning: unused variable: `payload`
+    --> ramfs/src/scheme.rs:1569:9
+     |
+1569 |         payload: &mut [u8],
+     |         ^^^^^^^ help: if this is intentional, prefix it with an underscore: `_payload`
+     |
+     = note: `#[warn(unused_variables)]` (part of `#[warn(unused)]`) on by default
+
+warning: `driver-block` (lib) generated 7 warnings
+   Compiling nvmed v0.1.0 (/work/redox-m2-clean/recipes/core/base/source/drivers/storage/nvmed)
+   Compiling bcm2835-sdhcid v0.1.0 (/work/redox-m2-clean/recipes/core/base/source/drivers/storage/bcm2835-sdhcid)
+   Compiling virtio-blkd v0.1.0 (/work/redox-m2-clean/recipes/core/base/source/drivers/storage/virtio-blkd)
+   Compiling lived v0.1.0 (/work/redox-m2-clean/recipes/core/base/source/drivers/storage/lived)
+warning: unused import: `std::thread`
+ --> drivers/storage/bcm2835-sdhcid/src/sd/mod.rs:2:5
+  |
+2 | use std::thread;
+  |     ^^^^^^^^^^^
+  |
+  = note: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default
+
+warning: unused import: `std::time::Duration`
+ --> drivers/storage/bcm2835-sdhcid/src/sd/mod.rs:3:5
+  |
+3 | use std::time::Duration;
+  |     ^^^^^^^^^^^^^^^^^^^
+
+warning: variable does not need to be mutable
+  --> drivers/storage/bcm2835-sdhcid/src/sd/mod.rs:28:32
+   |
+28 | pub(crate) unsafe fn wait_msec(mut n: usize) {
+   |                                ----^
+   |                                |
+   |                                help: remove this `mut`
+   |
+   = note: `#[warn(unused_mut)]` (part of `#[warn(unused)]`) on by default
+
+warning: value assigned to `x` is never read
+   --> drivers/storage/bcm2835-sdhcid/src/sd/mod.rs:437:17
+    |
+437 |                 x <<= 1;
+    |                 ^^^^^^^
+    |
+    = help: maybe it is overwritten before being read?
+    = note: `#[warn(unused_assignments)]` (part of `#[warn(unused)]`) on by default
+
+warning: function `wait_cycles` is never used
+  --> drivers/storage/bcm2835-sdhcid/src/sd/mod.rs:11:22
+   |
+11 | pub(crate) unsafe fn wait_cycles(mut n: usize) {
+   |                      ^^^^^^^^^^^
+   |
+   = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+
+warning: constant `C0_SPI_MODE_EN` is never used
+  --> drivers/storage/bcm2835-sdhcid/src/sd/mod.rs:88:7
+   |
+88 | const C0_SPI_MODE_EN: u32 = 0x0010_0000;
+   |       ^^^^^^^^^^^^^^
+
+warning: constant `C0_HCTL_HS_EN` is never used
+  --> drivers/storage/bcm2835-sdhcid/src/sd/mod.rs:89:7
+   |
+89 | const C0_HCTL_HS_EN: u32 = 0x0000_0004;
+   |       ^^^^^^^^^^^^^
+
+warning: constant `C1_SRST_DATA` is never used
+  --> drivers/storage/bcm2835-sdhcid/src/sd/mod.rs:92:7
+   |
+92 | const C1_SRST_DATA: u32 = 0x0400_0000;
+   |       ^^^^^^^^^^^^
+
+warning: constant `C1_SRST_CMD` is never used
+  --> drivers/storage/bcm2835-sdhcid/src/sd/mod.rs:93:7
+   |
+93 | const C1_SRST_CMD: u32 = 0x0200_0000;
+   |       ^^^^^^^^^^^
+
+warning: constant `C1_TOUNIT_DIS` is never used
+  --> drivers/storage/bcm2835-sdhcid/src/sd/mod.rs:95:7
+   |
+95 | const C1_TOUNIT_DIS: u32 = 0x000f_0000;
+   |       ^^^^^^^^^^^^^
+
+warning: constant `C1_CLK_GENSEL` is never used
+  --> drivers/storage/bcm2835-sdhcid/src/sd/mod.rs:97:7
+   |
+97 | const C1_CLK_GENSEL: u32 = 0x0000_0020;
+   |       ^^^^^^^^^^^^^
+
+warning: constant `HOST_SPEC_V3` is never used
+   --> drivers/storage/bcm2835-sdhcid/src/sd/mod.rs:113:7
+    |
+113 | const HOST_SPEC_V3: u32 = 2;
+    |       ^^^^^^^^^^^^
+
+warning: constant `HOST_SPEC_V1` is never used
+   --> drivers/storage/bcm2835-sdhcid/src/sd/mod.rs:115:7
+    |
+115 | const HOST_SPEC_V1: u32 = 0;
+    |       ^^^^^^^^^^^^
+
+warning: unused variable: `comp`
+   --> drivers/storage/nvmed/src/nvme/mod.rs:357:13
+    |
+357 |         let comp = self
+    |             ^^^^ help: if this is intentional, prefix it with an underscore: `_comp`
+    |
+    = note: `#[warn(unused_variables)]` (part of `#[warn(unused)]`) on by default
+
+warning: unused variable: `comp`
+   --> drivers/storage/nvmed/src/nvme/mod.rs:388:13
+    |
+388 |         let comp = self
+    |             ^^^^ help: if this is intentional, prefix it with an underscore: `_comp`
+
+warning: type alias `AtomicCmdId` is never used
+  --> drivers/storage/nvmed/src/nvme/mod.rs:69:10
+   |
+69 | pub type AtomicCmdId = AtomicU16;
+   |          ^^^^^^^^^^^
+   |
+   = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+
+warning: fields `pcid_interface`, `next_sqid`, and `next_cqid` are never read
+  --> drivers/storage/nvmed/src/nvme/mod.rs:82:5
+   |
+80 | pub struct Nvme {
+   |            ---- fields in this struct
+81 |     interrupt_vector: Mutex<InterruptVector>,
+82 |     pcid_interface: Mutex<PciFunctionHandle>,
+   |     ^^^^^^^^^^^^^^
+...
+91 |     next_sqid: AtomicSqId,
+   |     ^^^^^^^^^
+92 |     next_cqid: AtomicCqId,
+   |     ^^^^^^^^^
+
+warning: enum `FullSqHandling` is never used
+   --> drivers/storage/nvmed/src/nvme/mod.rs:139:10
+    |
+139 | pub enum FullSqHandling {
+    |          ^^^^^^^^^^^^^^
+
+warning: associated function `get_features` is never used
+   --> drivers/storage/nvmed/src/nvme/cmd.rs:119:12
+    |
+  3 | impl NvmeCmd {
+    | ------------ associated function in this implementation
+...
+119 |     pub fn get_features(_cid: u16, ptr: usize, fid: u8) -> Self {
+    |            ^^^^^^^^^^^^
+
+warning: method `has_metadata_after_data` is never used
+  --> drivers/storage/nvmed/src/nvme/identify.rs:93:12
+   |
+79 | impl IdentifyNamespaceData {
+   | -------------------------- method in this implementation
+...
+93 |     pub fn has_metadata_after_data(&self) -> bool {
+   |            ^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: enum `RelativePerformance` is never used
+   --> drivers/storage/nvmed/src/nvme/identify.rs:104:10
+    |
+104 | pub enum RelativePerformance {
+    |          ^^^^^^^^^^^^^^^^^^^
+
+warning: methods `relative_performance`, `is_available`, and `metadata_size` are never used
+   --> drivers/storage/nvmed/src/nvme/identify.rs:123:12
+    |
+122 | impl LbaFormat {
+    | -------------- methods in this implementation
+123 |     pub fn relative_performance(&self) -> RelativePerformance {
+    |            ^^^^^^^^^^^^^^^^^^^^
+...
+132 |     pub fn is_available(&self) -> bool {
+    |            ^^^^^^^^^^^^
+...
+147 |     pub fn metadata_size(&self) -> u16 {
+    |            ^^^^^^^^^^^^^
+
+warning: method `complete_spin` is never used
+  --> drivers/storage/nvmed/src/nvme/queues.rs:89:12
+   |
+62 | impl NvmeCompQueue {
+   | ------------------ method in this implementation
+...
+89 |     pub fn complete_spin(&mut self) -> NvmeComp {
+   |            ^^^^^^^^^^^^^
+
+warning: method `is_empty` is never used
+   --> drivers/storage/nvmed/src/nvme/queues.rs:130:12
+    |
+119 | impl NvmeCmdQueue {
+    | ----------------- method in this implementation
+...
+130 |     pub fn is_empty(&self) -> bool {
+    |            ^^^^^^^^
+
+warning: enum `Status` is never used
+   --> drivers/storage/nvmed/src/nvme/queues.rs:151:10
+    |
+151 | pub enum Status {
+    |          ^^^^^^
+
+warning: associated function `parse` is never used
+   --> drivers/storage/nvmed/src/nvme/queues.rs:160:12
+    |
+159 | impl Status {
+    | ----------- associated function in this implementation
+160 |     pub fn parse(raw: u16) -> Self {
+    |            ^^^^^
+
+warning: `ramfs` (bin "ramfs") generated 1 warning (run `cargo fix --bin "ramfs" -p ramfs` to apply 1 suggestion)
+warning: `bcm2835-sdhcid` (bin "bcm2835-sdhcid") generated 13 warnings (run `cargo fix --bin "bcm2835-sdhcid" -p bcm2835-sdhcid` to apply 3 suggestions)
+   Compiling fbbootlogd v0.1.0 (/work/redox-m2-clean/recipes/core/base/source/drivers/graphics/fbbootlogd)
+warning: `nvmed` (bin "nvmed") generated 13 warnings (run `cargo fix --bin "nvmed" -p nvmed` to apply 2 suggestions)
+    Finished `release` profile [optimized] target(s) in 19.10s
+cd "/work/redox-m2-clean/recipes/core/base/source/bootstrap" && RUSTFLAGS= /work/redox-m2-clean/target/release/cookbook_redoxer rustc --release --target-dir /work/redox-m2-clean/recipes/core/base/target/aarch64-unknown-redox/build \
+	-- -Ctarget-feature=+crt-static -Clinker="aarch64-unknown-redox-ld"
+   Compiling compiler_builtins v0.1.160 (/work/redox-m2-clean/prefix/aarch64-unknown-redox/sysroot/lib/rustlib/src/rust/library/compiler-builtins/compiler-builtins)
+   Compiling core v0.0.0 (/work/redox-m2-clean/prefix/aarch64-unknown-redox/sysroot/lib/rustlib/src/rust/library/core)
+   Compiling proc-macro2 v1.0.107
+   Compiling unicode-ident v1.0.27
+   Compiling quote v1.0.47
+   Compiling libc v0.2.191
+   Compiling object v0.36.7 (https://gitlab.redox-os.org/andypython/object?branch=new#da781336)
+   Compiling bootstrap v0.0.0 (/work/redox-m2-clean/recipes/core/base/source/bootstrap)
+   Compiling syn v3.0.10
+   Compiling scroll_derive v0.13.2
+   Compiling alloc v0.0.0 (/work/redox-m2-clean/prefix/aarch64-unknown-redox/sysroot/lib/rustlib/src/rust/library/alloc)
+   Compiling plain v0.2.3
+   Compiling bitflags v2.13.2
+   Compiling scopeguard v1.2.0
+   Compiling log v0.4.35
+   Compiling scroll v0.13.0
+   Compiling ioslice v0.6.0
+   Compiling memchr v2.8.3
+   Compiling foldhash v0.2.0
+   Compiling redox-path v0.4.1
+   Compiling generic-rt v0.1.0 (https://gitlab.redox-os.org/redox-os/relibc.git#fa338783)
+   Compiling arrayvec v0.7.8
+   Compiling slab v0.4.12
+   Compiling lock_api v0.4.14
+   Compiling redox-initfs v0.2.0 (/work/redox-m2-clean/recipes/core/base/source/initfs)
+   Compiling hashbrown v0.17.1
+   Compiling redox_syscall v0.10.0
+   Compiling goblin v0.10.7
+   Compiling spinning_top v0.2.5
+   Compiling linked_list_allocator v0.10.6
+   Compiling libredox v0.2.2
+   Compiling redox-rt v0.1.0 (https://gitlab.redox-os.org/redox-os/relibc.git#fa338783)
+   Compiling redox-scheme v0.13.1
+warning: unused import: `ProgramHeader as _`
+  --> src/procmgr/crashdump.rs:11:49
+   |
+11 | use object::read::elf::{Dyn as _, GnuHashTable, ProgramHeader as _, Sym as _};
+   |                                                 ^^^^^^^^^^^^^^^^^^
+   |
+   = note: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default
+
+warning: unused variable: `caller_pid`
+    --> src/procmgr.rs:2985:30
+     |
+2985 |     fn on_getprocprio(&self, caller_pid: ProcessId, target_pid: ProcessId) -> Result<u32> {
+     |                              ^^^^^^^^^^ help: if this is intentional, prefix it with an underscore: `_caller_pid`
+     |
+     = note: `#[warn(unused_variables)]` (part of `#[warn(unused)]`) on by default
+
+warning: methods `ancestors` and `debug` are never used
+    --> src/procmgr.rs:1996:8
+     |
+ 588 | impl<'a> ProcScheme<'a> {
+     | ----------------------- methods in this implementation
+...
+1996 |     fn ancestors(&self, pid: ProcessId) -> impl Iterator<Item = ProcessId> + '_ {
+     |        ^^^^^^^^^
+...
+2244 |     fn debug(&self) {
+     |        ^^^^^
+     |
+     = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+
+warning: linker stderr: aarch64-unknown-redox-ld: /work/redox-m2-clean/recipes/core/base/target/aarch64-unknown-redox/build/aarch64-unknown-redox/release/deps/bootstrap-a011e4c4123602e5 has a LOAD segment with RWX permissions
+  |
+  = note: `#[warn(linker_messages)]` on by default
+
+warning: `bootstrap` (bin "bootstrap") generated 4 warnings (run `cargo fix --bin "bootstrap" -p bootstrap` to apply 2 suggestions)
+    Finished `release` profile [optimized] target(s) in 31.92s
+mkdir: created directory '/work/redox-m2-clean/recipes/core/base/target/aarch64-unknown-redox/stage.tmp/usr'
+mkdir: created directory '/work/redox-m2-clean/recipes/core/base/target/aarch64-unknown-redox/stage.tmp/usr/bin'
+mkdir: created directory '/work/redox-m2-clean/recipes/core/base/target/aarch64-unknown-redox/stage.tmp/usr/lib'
+mkdir: created directory '/work/redox-m2-clean/recipes/core/base/target/aarch64-unknown-redox/stage.tmp/usr/lib/drivers'
+'/work/redox-m2-clean/recipes/core/base/target/aarch64-unknown-redox/build/aarch64-unknown-redox/release/fbcond' -> '/work/redox-m2-clean/recipes/core/base/target/aarch64-unknown-redox/stage.tmp/usr/bin/fbcond'
+'/work/redox-m2-clean/recipes/core/base/target/aarch64-unknown-redox/build/aarch64-unknown-redox/release/getty' -> '/work/redox-m2-clean/recipes/core/base/target/aarch64-unknown-redox/stage.tmp/usr/bin/getty'
+'/work/redox-m2-clean/recipes/core/base/target/aarch64-unknown-redox/build/aarch64-unknown-redox/release/inputd' -> '/work/redox-m2-clean/recipes/core/base/target/aarch64-unknown-redox/stage.tmp/usr/bin/inputd'
+'/work/redox-m2-clean/recipes/core/base/target/aarch64-unknown-redox/build/aarch64-unknown-redox/release/pcid' -> '/work/redox-m2-clean/recipes/core/base/target/aarch64-unknown-redox/stage.tmp/usr/bin/pcid'
+'/work/redox-m2-clean/recipes/core/base/target/aarch64-unknown-redox/build/aarch64-unknown-redox/release/pcid-spawner' -> '/work/redox-m2-clean/recipes/core/base/target/aarch64-unknown-redox/stage.tmp/usr/bin/pcid-spawner'
+'/work/redox-m2-clean/recipes/core/base/target/aarch64-unknown-redox/build/aarch64-unknown-redox/release/redoxerd' -> '/work/redox-m2-clean/recipes/core/base/target/aarch64-unknown-redox/stage.tmp/usr/bin/redoxerd'
+'/work/redox-m2-clean/recipes/core/base/target/aarch64-unknown-redox/build/aarch64-unknown-redox/release/audiod' -> '/work/redox-m2-clean/recipes/core/base/target/aarch64-unknown-redox/stage.tmp/usr/bin/audiod'
+'/work/redox-m2-clean/recipes/core/base/target/aarch64-unknown-redox/build/aarch64-unknown-redox/release/dhcpd' -> '/work/redox-m2-clean/recipes/core/base/target/aarch64-unknown-redox/stage.tmp/usr/bin/dhcpd'
+'/work/redox-m2-clean/recipes/core/base/target/aarch64-unknown-redox/build/aarch64-unknown-redox/release/ptyd' -> '/work/redox-m2-clean/recipes/core/base/target/aarch64-unknown-redox/stage.tmp/usr/bin/ptyd'
+'/work/redox-m2-clean/recipes/core/base/target/aarch64-unknown-redox/build/aarch64-unknown-redox/release/netstack' -> '/work/redox-m2-clean/recipes/core/base/target/aarch64-unknown-redox/stage.tmp/usr/bin/netstack'
+'/work/redox-m2-clean/recipes/core/base/target/aarch64-unknown-redox/build/aarch64-unknown-redox/release/nbdd' -> '/work/redox-m2-clean/recipes/core/base/target/aarch64-unknown-redox/stage.tmp/usr/bin/nbdd'
+'/work/redox-m2-clean/recipes/core/base/target/aarch64-unknown-redox/build/aarch64-unknown-redox/release/usbctl' -> '/work/redox-m2-clean/recipes/core/base/target/aarch64-unknown-redox/stage.tmp/usr/bin/usbctl'
+'/work/redox-m2-clean/recipes/core/base/target/aarch64-unknown-redox/build/aarch64-unknown-redox/release/e1000d' -> '/work/redox-m2-clean/recipes/core/base/target/aarch64-unknown-redox/stage.tmp/usr/lib/drivers/e1000d'
+'/work/redox-m2-clean/recipes/core/base/target/aarch64-unknown-redox/build/aarch64-unknown-redox/release/ihdad' -> '/work/redox-m2-clean/recipes/core/base/target/aarch64-unknown-redox/stage.tmp/usr/lib/drivers/ihdad'
+'/work/redox-m2-clean/recipes/core/base/target/aarch64-unknown-redox/build/aarch64-unknown-redox/release/ihdgd' -> '/work/redox-m2-clean/recipes/core/base/target/aarch64-unknown-redox/stage.tmp/usr/lib/drivers/ihdgd'
+'/work/redox-m2-clean/recipes/core/base/target/aarch64-unknown-redox/build/aarch64-unknown-redox/release/ixgbed' -> '/work/redox-m2-clean/recipes/core/base/target/aarch64-unknown-redox/stage.tmp/usr/lib/drivers/ixgbed'
+'/work/redox-m2-clean/recipes/core/base/target/aarch64-unknown-redox/build/aarch64-unknown-redox/release/rtl8139d' -> '/work/redox-m2-clean/recipes/core/base/target/aarch64-unknown-redox/stage.tmp/usr/lib/drivers/rtl8139d'
+'/work/redox-m2-clean/recipes/core/base/target/aarch64-unknown-redox/build/aarch64-unknown-redox/release/rtl8168d' -> '/work/redox-m2-clean/recipes/core/base/target/aarch64-unknown-redox/stage.tmp/usr/lib/drivers/rtl8168d'
+'/work/redox-m2-clean/recipes/core/base/target/aarch64-unknown-redox/build/aarch64-unknown-redox/release/usbhidd' -> '/work/redox-m2-clean/recipes/core/base/target/aarch64-unknown-redox/stage.tmp/usr/lib/drivers/usbhidd'
+'/work/redox-m2-clean/recipes/core/base/target/aarch64-unknown-redox/build/aarch64-unknown-redox/release/usbhubd' -> '/work/redox-m2-clean/recipes/core/base/target/aarch64-unknown-redox/stage.tmp/usr/lib/drivers/usbhubd'
+'/work/redox-m2-clean/recipes/core/base/target/aarch64-unknown-redox/build/aarch64-unknown-redox/release/usbscsid' -> '/work/redox-m2-clean/recipes/core/base/target/aarch64-unknown-redox/stage.tmp/usr/lib/drivers/usbscsid'
+'/work/redox-m2-clean/recipes/core/base/target/aarch64-unknown-redox/build/aarch64-unknown-redox/release/virtio-netd' -> '/work/redox-m2-clean/recipes/core/base/target/aarch64-unknown-redox/stage.tmp/usr/lib/drivers/virtio-netd'
+'/work/redox-m2-clean/recipes/core/base/target/aarch64-unknown-redox/build/aarch64-unknown-redox/release/xhcid' -> '/work/redox-m2-clean/recipes/core/base/target/aarch64-unknown-redox/stage.tmp/usr/lib/drivers/xhcid'
+'/work/redox-m2-clean/recipes/core/base/target/aarch64-unknown-redox/build/aarch64-unknown-redox/release/virtio-fsd' -> '/work/redox-m2-clean/recipes/core/base/target/aarch64-unknown-redox/stage.tmp/usr/lib/drivers/virtio-fsd'
+mkdir: created directory '/work/redox-m2-clean/recipes/core/base/target/aarch64-unknown-redox/stage.tmp/usr/lib/init.d/'
+mkdir: created directory '/work/redox-m2-clean/recipes/core/base/target/aarch64-unknown-redox/stage.tmp/usr/lib/pcid.d/'
+mkdir: created directory '/work/redox-m2-clean/recipes/core/base/target/aarch64-unknown-redox/stage.tmp/usr/lib/xhcid.d/'
+'/work/redox-m2-clean/recipes/core/base/source/init.d/00_base.target' -> '/work/redox-m2-clean/recipes/core/base/target/aarch64-unknown-redox/stage.tmp/usr/lib/init.d/00_base.target'
+'/work/redox-m2-clean/recipes/core/base/source/init.d/00_pcid-spawner.service' -> '/work/redox-m2-clean/recipes/core/base/target/aarch64-unknown-redox/stage.tmp/usr/lib/init.d/00_pcid-spawner.service'
+'/work/redox-m2-clean/recipes/core/base/source/init.d/00_ptyd.service' -> '/work/redox-m2-clean/recipes/core/base/target/aarch64-unknown-redox/stage.tmp/usr/lib/init.d/00_ptyd.service'
+'/work/redox-m2-clean/recipes/core/base/source/init.d/00_sudo.service' -> '/work/redox-m2-clean/recipes/core/base/target/aarch64-unknown-redox/stage.tmp/usr/lib/init.d/00_sudo.service'
+'/work/redox-m2-clean/recipes/core/base/source/init.d/00_tmp' -> '/work/redox-m2-clean/recipes/core/base/target/aarch64-unknown-redox/stage.tmp/usr/lib/init.d/00_tmp'
+'/work/redox-m2-clean/recipes/core/base/source/init.d/10_dhcpd.service' -> '/work/redox-m2-clean/recipes/core/base/target/aarch64-unknown-redox/stage.tmp/usr/lib/init.d/10_dhcpd.service'
+'/work/redox-m2-clean/recipes/core/base/source/init.d/10_net.target' -> '/work/redox-m2-clean/recipes/core/base/target/aarch64-unknown-redox/stage.tmp/usr/lib/init.d/10_net.target'
+'/work/redox-m2-clean/recipes/core/base/source/init.d/10_smolnetd.service' -> '/work/redox-m2-clean/recipes/core/base/target/aarch64-unknown-redox/stage.tmp/usr/lib/init.d/10_smolnetd.service'
+'/work/redox-m2-clean/recipes/core/base/source/init.d/20_audiod.service' -> '/work/redox-m2-clean/recipes/core/base/target/aarch64-unknown-redox/stage.tmp/usr/lib/init.d/20_audiod.service'
+'/work/redox-m2-clean/recipes/core/base/source/init.d/30_console.target' -> '/work/redox-m2-clean/recipes/core/base/target/aarch64-unknown-redox/stage.tmp/usr/lib/init.d/30_console.target'
+'/work/redox-m2-clean/recipes/core/base/source/init.d/30_getty_debug.service' -> '/work/redox-m2-clean/recipes/core/base/target/aarch64-unknown-redox/stage.tmp/usr/lib/init.d/30_getty_debug.service'
+'/work/redox-m2-clean/recipes/core/base/source/init.d/fbcond@.service' -> '/work/redox-m2-clean/recipes/core/base/target/aarch64-unknown-redox/stage.tmp/usr/lib/init.d/fbcond@.service'
+'/work/redox-m2-clean/recipes/core/base/source/init.d/getty@.service' -> '/work/redox-m2-clean/recipes/core/base/target/aarch64-unknown-redox/stage.tmp/usr/lib/init.d/getty@.service'
+'/work/redox-m2-clean/recipes/core/base/source/drivers/vboxd/config.toml' -> '/work/redox-m2-clean/recipes/core/base/target/aarch64-unknown-redox/stage.tmp/usr/lib/pcid.d/vboxd.toml'
+'/work/redox-m2-clean/recipes/core/base/source/drivers/usb/xhcid/config.toml' -> '/work/redox-m2-clean/recipes/core/base/target/aarch64-unknown-redox/stage.tmp/usr/lib/pcid.d/xhcid.toml'
+'/work/redox-m2-clean/recipes/core/base/source/drivers/net/rtl8139d/config.toml' -> '/work/redox-m2-clean/recipes/core/base/target/aarch64-unknown-redox/stage.tmp/usr/lib/pcid.d/rtl8139d.toml'
+'/work/redox-m2-clean/recipes/core/base/source/drivers/net/rtl8168d/config.toml' -> '/work/redox-m2-clean/recipes/core/base/target/aarch64-unknown-redox/stage.tmp/usr/lib/pcid.d/rtl8168d.toml'
+'/work/redox-m2-clean/recipes/core/base/source/drivers/net/virtio-netd/config.toml' -> '/work/redox-m2-clean/recipes/core/base/target/aarch64-unknown-redox/stage.tmp/usr/lib/pcid.d/virtio-netd.toml'
+'/work/redox-m2-clean/recipes/core/base/source/drivers/net/ixgbed/config.toml' -> '/work/redox-m2-clean/recipes/core/base/target/aarch64-unknown-redox/stage.tmp/usr/lib/pcid.d/ixgbed.toml'
+'/work/redox-m2-clean/recipes/core/base/source/drivers/net/e1000d/config.toml' -> '/work/redox-m2-clean/recipes/core/base/target/aarch64-unknown-redox/stage.tmp/usr/lib/pcid.d/e1000d.toml'
+'/work/redox-m2-clean/recipes/core/base/source/drivers/audio/ac97d/config.toml' -> '/work/redox-m2-clean/recipes/core/base/target/aarch64-unknown-redox/stage.tmp/usr/lib/pcid.d/ac97d.toml'
+'/work/redox-m2-clean/recipes/core/base/source/drivers/audio/ihdad/config.toml' -> '/work/redox-m2-clean/recipes/core/base/target/aarch64-unknown-redox/stage.tmp/usr/lib/pcid.d/ihdad.toml'
+'/work/redox-m2-clean/recipes/core/base/source/drivers/storage/virtio-fsd/config.toml' -> '/work/redox-m2-clean/recipes/core/base/target/aarch64-unknown-redox/stage.tmp/usr/lib/pcid.d/virtio-fsd.toml'
+'/work/redox-m2-clean/recipes/core/base/source/drivers/graphics/ihdgd/config.toml' -> '/work/redox-m2-clean/recipes/core/base/target/aarch64-unknown-redox/stage.tmp/usr/lib/pcid.d/ihdgd.toml'
+'/work/redox-m2-clean/recipes/core/base/source/drivers/usb/xhcid/drivers.toml' -> '/work/redox-m2-clean/recipes/core/base/target/aarch64-unknown-redox/stage.tmp/usr/lib/xhcid.d/drivers.toml'
+rm -rf "/work/redox-m2-clean/recipes/core/base/target/aarch64-unknown-redox/build/initfs"
+mkdir: created directory '/work/redox-m2-clean/recipes/core/base/target/aarch64-unknown-redox/build/initfs'
+mkdir: created directory '/work/redox-m2-clean/recipes/core/base/target/aarch64-unknown-redox/build/initfs/bin'
+mkdir: created directory '/work/redox-m2-clean/recipes/core/base/target/aarch64-unknown-redox/build/initfs/lib'
+mkdir: created directory '/work/redox-m2-clean/recipes/core/base/target/aarch64-unknown-redox/build/initfs/lib/drivers'
+for bin in ipcd init logd ramfs randd udsd zerod acpid fbbootlogd hwd inputd lived pcid pcid-spawner rtcd vesad bcm2835-sdhcid; do \
+	cp -v "/work/redox-m2-clean/recipes/core/base/target/aarch64-unknown-redox/build/aarch64-unknown-redox/release/$bin" "/work/redox-m2-clean/recipes/core/base/target/aarch64-unknown-redox/build/initfs/bin"; \
+done
+'/work/redox-m2-clean/recipes/core/base/target/aarch64-unknown-redox/build/aarch64-unknown-redox/release/ipcd' -> '/work/redox-m2-clean/recipes/core/base/target/aarch64-unknown-redox/build/initfs/bin/ipcd'
+'/work/redox-m2-clean/recipes/core/base/target/aarch64-unknown-redox/build/aarch64-unknown-redox/release/init' -> '/work/redox-m2-clean/recipes/core/base/target/aarch64-unknown-redox/build/initfs/bin/init'
+'/work/redox-m2-clean/recipes/core/base/target/aarch64-unknown-redox/build/aarch64-unknown-redox/release/logd' -> '/work/redox-m2-clean/recipes/core/base/target/aarch64-unknown-redox/build/initfs/bin/logd'
+'/work/redox-m2-clean/recipes/core/base/target/aarch64-unknown-redox/build/aarch64-unknown-redox/release/ramfs' -> '/work/redox-m2-clean/recipes/core/base/target/aarch64-unknown-redox/build/initfs/bin/ramfs'
+'/work/redox-m2-clean/recipes/core/base/target/aarch64-unknown-redox/build/aarch64-unknown-redox/release/randd' -> '/work/redox-m2-clean/recipes/core/base/target/aarch64-unknown-redox/build/initfs/bin/randd'
+'/work/redox-m2-clean/recipes/core/base/target/aarch64-unknown-redox/build/aarch64-unknown-redox/release/udsd' -> '/work/redox-m2-clean/recipes/core/base/target/aarch64-unknown-redox/build/initfs/bin/udsd'
+'/work/redox-m2-clean/recipes/core/base/target/aarch64-unknown-redox/build/aarch64-unknown-redox/release/zerod' -> '/work/redox-m2-clean/recipes/core/base/target/aarch64-unknown-redox/build/initfs/bin/zerod'
+'/work/redox-m2-clean/recipes/core/base/target/aarch64-unknown-redox/build/aarch64-unknown-redox/release/acpid' -> '/work/redox-m2-clean/recipes/core/base/target/aarch64-unknown-redox/build/initfs/bin/acpid'
+'/work/redox-m2-clean/recipes/core/base/target/aarch64-unknown-redox/build/aarch64-unknown-redox/release/fbbootlogd' -> '/work/redox-m2-clean/recipes/core/base/target/aarch64-unknown-redox/build/initfs/bin/fbbootlogd'
+'/work/redox-m2-clean/recipes/core/base/target/aarch64-unknown-redox/build/aarch64-unknown-redox/release/hwd' -> '/work/redox-m2-clean/recipes/core/base/target/aarch64-unknown-redox/build/initfs/bin/hwd'
+'/work/redox-m2-clean/recipes/core/base/target/aarch64-unknown-redox/build/aarch64-unknown-redox/release/inputd' -> '/work/redox-m2-clean/recipes/core/base/target/aarch64-unknown-redox/build/initfs/bin/inputd'
+'/work/redox-m2-clean/recipes/core/base/target/aarch64-unknown-redox/build/aarch64-unknown-redox/release/lived' -> '/work/redox-m2-clean/recipes/core/base/target/aarch64-unknown-redox/build/initfs/bin/lived'
+'/work/redox-m2-clean/recipes/core/base/target/aarch64-unknown-redox/build/aarch64-unknown-redox/release/pcid' -> '/work/redox-m2-clean/recipes/core/base/target/aarch64-unknown-redox/build/initfs/bin/pcid'
+'/work/redox-m2-clean/recipes/core/base/target/aarch64-unknown-redox/build/aarch64-unknown-redox/release/pcid-spawner' -> '/work/redox-m2-clean/recipes/core/base/target/aarch64-unknown-redox/build/initfs/bin/pcid-spawner'
+'/work/redox-m2-clean/recipes/core/base/target/aarch64-unknown-redox/build/aarch64-unknown-redox/release/rtcd' -> '/work/redox-m2-clean/recipes/core/base/target/aarch64-unknown-redox/build/initfs/bin/rtcd'
+'/work/redox-m2-clean/recipes/core/base/target/aarch64-unknown-redox/build/aarch64-unknown-redox/release/vesad' -> '/work/redox-m2-clean/recipes/core/base/target/aarch64-unknown-redox/build/initfs/bin/vesad'
+'/work/redox-m2-clean/recipes/core/base/target/aarch64-unknown-redox/build/aarch64-unknown-redox/release/bcm2835-sdhcid' -> '/work/redox-m2-clean/recipes/core/base/target/aarch64-unknown-redox/build/initfs/bin/bcm2835-sdhcid'
+for bin in nvmed virtio-blkd virtio-gpud; do \
+	cp -v "/work/redox-m2-clean/recipes/core/base/target/aarch64-unknown-redox/build/aarch64-unknown-redox/release/$bin" "/work/redox-m2-clean/recipes/core/base/target/aarch64-unknown-redox/build/initfs/lib/drivers"; \
+done
+'/work/redox-m2-clean/recipes/core/base/target/aarch64-unknown-redox/build/aarch64-unknown-redox/release/nvmed' -> '/work/redox-m2-clean/recipes/core/base/target/aarch64-unknown-redox/build/initfs/lib/drivers/nvmed'
+'/work/redox-m2-clean/recipes/core/base/target/aarch64-unknown-redox/build/aarch64-unknown-redox/release/virtio-blkd' -> '/work/redox-m2-clean/recipes/core/base/target/aarch64-unknown-redox/build/initfs/lib/drivers/virtio-blkd'
+'/work/redox-m2-clean/recipes/core/base/target/aarch64-unknown-redox/build/aarch64-unknown-redox/release/virtio-gpud' -> '/work/redox-m2-clean/recipes/core/base/target/aarch64-unknown-redox/build/initfs/lib/drivers/virtio-gpud'
+cp "/work/redox-m2-clean/recipes/core/base/target/aarch64-unknown-redox/sysroot/bin/redoxfs" "/work/redox-m2-clean/recipes/core/base/target/aarch64-unknown-redox/build/initfs/bin"
+cp "/work/redox-m2-clean/recipes/core/base/source/init.initfs.d"/* "/work/redox-m2-clean/recipes/core/base/target/aarch64-unknown-redox/build/initfs/lib/init.d/"
+cp "/work/redox-m2-clean/recipes/core/base/source/drivers/initfs.toml" "/work/redox-m2-clean/recipes/core/base/target/aarch64-unknown-redox/build/initfs/lib/pcid.d/initfs.toml"
+env -u CARGO -u RUSTFLAGS cargo run --manifest-path "/work/redox-m2-clean/recipes/core/base/source/initfs/tools/Cargo.toml" --bin redox-initfs-ar -- \
+	"/work/redox-m2-clean/recipes/core/base/target/aarch64-unknown-redox/build/initfs" "/work/redox-m2-clean/recipes/core/base/target/aarch64-unknown-redox/build/aarch64-unknown-redox/release/bootstrap" -o "/work/redox-m2-clean/recipes/core/base/target/aarch64-unknown-redox/build/initfs.img"
+   Compiling libc v0.2.191
+   Compiling memchr v2.8.3
+   Compiling utf8parse v0.2.2
+   Compiling colorchoice v1.0.5
+   Compiling regex-syntax v0.8.12
+   Compiling cfg-if v1.0.5
+   Compiling rand_core v0.10.1
+   Compiling is_terminal_polyfill v1.70.2
+   Compiling getrandom v0.4.3
+   Compiling anstyle-query v1.1.5
+   Compiling anstyle v1.0.14
+   Compiling cpufeatures v0.3.1
+   Compiling strsim v0.11.1
+   Compiling clap_lex v1.1.2
+   Compiling log v0.4.35
+   Compiling jiff-core v1.0.1
+   Compiling anyhow v1.0.104
+   Compiling plain v0.2.3
+   Compiling pathdiff v0.2.3
+   Compiling anstyle-parse v1.0.0
+   Compiling redox-initfs v0.2.0 (/work/redox-m2-clean/recipes/core/base/source/initfs)
+   Compiling chacha20 v0.10.2
+   Compiling anstream v1.0.0
+   Compiling clap_builder v4.6.7
+   Compiling aho-corasick v1.1.5
+   Compiling jiff v1.0.2
+   Compiling regex-automata v0.4.19
+   Compiling rand v0.10.4
+   Compiling twox-hash v2.1.5
+   Compiling clap v4.6.9
+   Compiling regex v1.13.2
+   Compiling env_filter v2.1.0
+   Compiling env_logger v0.11.12
+   Compiling redox-initfs-tools v0.2.0 (/work/redox-m2-clean/recipes/core/base/source/initfs/tools)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 7.35s
+     Running `/work/redox-m2-clean/recipes/core/base/target/aarch64-unknown-redox/build/target/debug/redox-initfs-ar /work/redox-m2-clean/recipes/core/base/target/aarch64-unknown-redox/build/initfs /work/redox-m2-clean/recipes/core/base/target/aarch64-unknown-redox/build/aarch64-unknown-redox/release/bootstrap -o /work/redox-m2-clean/recipes/core/base/target/aarch64-unknown-redox/build/initfs.img`
+mkdir: created directory '/work/redox-m2-clean/recipes/core/base/target/aarch64-unknown-redox/stage.tmp/usr/lib/boot'
+cp -v "/work/redox-m2-clean/recipes/core/base/target/aarch64-unknown-redox/build/initfs.img" "/work/redox-m2-clean/recipes/core/base/target/aarch64-unknown-redox/stage.tmp/usr/lib/boot/initfs"
+'/work/redox-m2-clean/recipes/core/base/target/aarch64-unknown-redox/build/initfs.img' -> '/work/redox-m2-clean/recipes/core/base/target/aarch64-unknown-redox/stage.tmp/usr/lib/boot/initfs'
+mkdir: created directory '/work/redox-m2-clean/recipes/core/base/target/aarch64-unknown-redox/stage.tmp/dev'
+ln -sf /scheme/null /work/redox-m2-clean/recipes/core/base/target/aarch64-unknown-redox/stage.tmp/dev/null
+ln -sf /scheme/pty/ptmx /work/redox-m2-clean/recipes/core/base/target/aarch64-unknown-redox/stage.tmp/dev/ptmx
+ln -sf /scheme/rand /work/redox-m2-clean/recipes/core/base/target/aarch64-unknown-redox/stage.tmp/dev/random
+ln -sf /scheme/rand /work/redox-m2-clean/recipes/core/base/target/aarch64-unknown-redox/stage.tmp/dev/urandom
+ln -sf /scheme/zero /work/redox-m2-clean/recipes/core/base/target/aarch64-unknown-redox/stage.tmp/dev/zero
+ln -sf /scheme/libc/tty /work/redox-m2-clean/recipes/core/base/target/aarch64-unknown-redox/stage.tmp/dev/tty
+ln -sf /scheme/libc/stdin /work/redox-m2-clean/recipes/core/base/target/aarch64-unknown-redox/stage.tmp/dev/stdin
+ln -sf /scheme/libc/stdout /work/redox-m2-clean/recipes/core/base/target/aarch64-unknown-redox/stage.tmp/dev/stdout
+ln -sf /scheme/libc/stderr /work/redox-m2-clean/recipes/core/base/target/aarch64-unknown-redox/stage.tmp/dev/stderr
+DEBUG: stripping binaries and libraries
+[1m[38;5;46mcook base - successful[39m[m
+[01;38;5;155mrepo - publishing base[0m
+[01;38;5;155mrepo - generating repo.toml[0m
+COOK_EXIT:0
+=== end 2026-12-25T21:10:08Z ===
