@@ -11,6 +11,10 @@ and checks the markers printed by it:
   while another service process is still Running.
 - RESTART_PASS: the supervisor tick starts a new process with a new pid.
 - STOP_PASS: a planned stop kills a live process and marks it Stopped.
+- PER_SERVICE_POLICY_PASS: a service with its own policy (limit 1, 50 ms
+  delay) restarts once and then becomes Degraded.
+- NO_POLICY_PASS: a service without a policy stays Failed with zero attempts
+  and is never restarted.
 - RUNNER_SELFTEST_PASS: all checks passed inside the Redox guest.
 
 The guest shell command runs, in order: `base64 -d` into the guest binary,
@@ -56,6 +60,8 @@ EXPECTED_MARKERS = [
     "CRASH_ISOLATION_PASS",
     "RESTART_PASS",
     "STOP_PASS",
+    "PER_SERVICE_POLICY_PASS",
+    "NO_POLICY_PASS",
     "RUNNER_SELFTEST_PASS",
 ]
 FAIL_MARKER = "RUNNER_SELFTEST_FAIL"

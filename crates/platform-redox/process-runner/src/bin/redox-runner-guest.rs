@@ -19,6 +19,8 @@ use service_supervisor::Supervisor;
 use service_supervisor::restart::{RestartDecision, RestartPolicy};
 
 const CRASH_LOG: &str = "/tmp/redox-runner-crash.log";
+const ONCE_LOG: &str = "/tmp/redox-runner-once.log";
+const PLAIN_LOG: &str = "/tmp/redox-runner-plain.log";
 const STEP_TIMEOUT: Duration = Duration::from_secs(5);
 
 fn main() {
@@ -112,6 +114,27 @@ fn wait_for_state(
     }
 }
 
+fn tick_until_restarted(
+    supervisor: &mut Supervisor<RedoxProcessRunner>,
+    id: &ServiceId,
+    origin: Instant,
+) -> Result<(), String> {
+    let deadline = Instant::now() + STEP_TIMEOUT;
+    loop {
+        let report = supervisor.tick(now_ms(origin));
+        if report.restarted.contains(id) {
+            return Ok(());
+        }
+        if report.restart_failed.contains(id) {
+            return Err(format!("restart of {id} failed"));
+        }
+        if Instant::now() >= deadline {
+            return Err(format!("{id} was not restarted in time"));
+        }
+        thread::sleep(Duration::from_millis(25));
+    }
+}
+
 fn read_pids(path: &str) -> Result<Vec<String>, String> {
     let text = fs::read_to_string(path).map_err(|error| format!("read {path}: {error}"))?;
     Ok(text
@@ -125,6 +148,8 @@ fn read_pids(path: &str) -> Result<Vec<String>, String> {
 fn run_selftest() -> Result<(), String> {
     println!("RUNNER_SELFTEST_BEGIN");
     let _ = fs::remove_file(CRASH_LOG);
+    let _ = fs::remove_file(ONCE_LOG);
+    let _ = fs::remove_file(PLAIN_LOG);
     let program = env::current_exe()
         .map_err(|error| format!("current_exe failed: {error}"))?
         .to_string_lossy()
@@ -135,6 +160,8 @@ fn run_selftest() -> Result<(), String> {
     let sleeper = ServiceId::new("sleeper");
     let exiter = ServiceId::new("exiter");
     let stopper = ServiceId::new("stopper");
+    let once = ServiceId::new("once");
+    let plain = ServiceId::new("plain");
 
     let mut runner = RedoxProcessRunner::new();
     runner
@@ -149,22 +176,48 @@ fn run_selftest() -> Result<(), String> {
     runner
         .register_command(stopper.clone(), command(&program, "stop", None))
         .map_err(|error| format!("register stopper: {error}"))?;
+    runner
+        .register_command(once.clone(), command(&program, "crash", Some(ONCE_LOG)))
+        .map_err(|error| format!("register once: {error}"))?;
+    runner
+        .register_command(plain.clone(), command(&program, "crash", Some(PLAIN_LOG)))
+        .map_err(|error| format!("register plain: {error}"))?;
 
-    let policy =
+    let crash_policy =
         RestartPolicy::new(2, 100, 400).map_err(|error| format!("invalid policy: {error}"))?;
-    let mut supervisor = Supervisor::with_restart_policy(runner, policy);
+    let once_policy =
+        RestartPolicy::new(1, 50, 50).map_err(|error| format!("invalid once policy: {error}"))?;
+    let mut supervisor = Supervisor::new(runner);
     let origin = Instant::now();
-    for id in [&crasher, &sleeper, &exiter, &stopper] {
+    let policy_for = |id: &ServiceId| -> Option<RestartPolicy> {
+        match id {
+            _ if id == &crasher => Some(crash_policy),
+            _ if id == &exiter => Some(crash_policy),
+            _ if id == &once => Some(once_policy),
+            _ => None,
+        }
+    };
+    for id in [&crasher, &sleeper, &exiter, &stopper, &once, &plain] {
         supervisor
-            .register(id.clone())
+            .register_with_policy(id.clone(), policy_for(id))
             .map_err(|error| format!("register {id}: {error}"))?;
+    }
+    if supervisor.restart_policy(&crasher) != Ok(Some(crash_policy))
+        || supervisor.restart_policy(&once) != Ok(Some(once_policy))
+        || supervisor.restart_policy(&plain) != Ok(None)
+        || supervisor.restart_policy(&sleeper) != Ok(None)
+    {
+        return Err("per-service restart policy was not stored".to_string());
+    }
+    for id in [&crasher, &sleeper, &exiter, &stopper] {
         supervisor
             .start(id)
             .map_err(|error| format!("start {id}: {error}"))?;
     }
     println!("RUNNER_STARTED");
 
-    // A process that exits with code 0 is a normal exit, not a crash.
+    // A process that exits with code 0 is a normal exit, not a crash, even
+    // when its policy allows restarts.
     wait_for_state(&mut supervisor, &exiter, ServiceState::Stopped, origin)?;
     if supervisor
         .restart_decision(&exiter)
@@ -212,20 +265,7 @@ fn run_selftest() -> Result<(), String> {
 
     // Real restart: the supervisor tick starts a new process when the
     // backoff delay is due. The new process crashes again with a new pid.
-    let deadline = Instant::now() + STEP_TIMEOUT;
-    loop {
-        let report = supervisor.tick(now_ms(origin));
-        if report.restarted.contains(&crasher) {
-            break;
-        }
-        if report.restart_failed.contains(&crasher) {
-            return Err("restart of crasher failed".to_string());
-        }
-        if Instant::now() >= deadline {
-            return Err("crasher was not restarted in time".to_string());
-        }
-        thread::sleep(Duration::from_millis(25));
-    }
+    tick_until_restarted(&mut supervisor, &crasher, origin)?;
     wait_for_state(&mut supervisor, &crasher, ServiceState::Failed, origin)?;
     let second_pids = read_pids(CRASH_LOG)?;
     if second_pids.len() != 2 {
@@ -251,7 +291,8 @@ fn run_selftest() -> Result<(), String> {
         second_pids[0], second_pids[1]
     );
 
-    // Planned stop ends a live process and marks the service Stopped.
+    // Planned stop ends live processes; a service without a policy is stop
+    // capable too.
     let stopper_state = supervisor
         .refresh(&stopper, now_ms(origin))
         .map_err(|error| format!("refresh stopper: {error}"))?;
@@ -275,5 +316,106 @@ fn run_selftest() -> Result<(), String> {
         .stop(&sleeper)
         .map_err(|error| format!("stop sleeper: {error}"))?;
     println!("STOP_PASS");
+
+    // Per-service policies: start `once` (own policy, limit 1, 50 ms delay)
+    // and `plain` (no policy) in the same supervisor.
+    for id in [&once, &plain] {
+        supervisor
+            .start(id)
+            .map_err(|error| format!("start {id}: {error}"))?;
+    }
+    wait_for_state(&mut supervisor, &once, ServiceState::Failed, origin)?;
+    let once_decision = supervisor
+        .restart_decision(&once)
+        .map_err(|error| format!("decision once: {error}"))?;
+    match once_decision {
+        Some(RestartDecision::RestartAfter {
+            attempt: 1,
+            delay_ms: 50,
+            ..
+        }) => {}
+        other => return Err(format!("unexpected once decision: {other:?}")),
+    }
+    wait_for_state(&mut supervisor, &plain, ServiceState::Failed, origin)?;
+    let plain_health = supervisor
+        .health(&plain)
+        .map_err(|error| format!("health plain: {error}"))?
+        .clone();
+    if plain_health.state != ServiceState::Failed || plain_health.restart_attempts != 0 {
+        return Err(format!(
+            "plain health is {:?} with {} attempts, expected Failed with 0",
+            plain_health.state, plain_health.restart_attempts
+        ));
+    }
+    if supervisor
+        .restart_decision(&plain)
+        .map_err(|error| format!("decision plain: {error}"))?
+        .is_some()
+    {
+        return Err("service without policy got a restart decision".to_string());
+    }
+
+    tick_until_restarted(&mut supervisor, &once, origin)?;
+    wait_for_state(&mut supervisor, &once, ServiceState::Degraded, origin)?;
+    let once_health = supervisor
+        .health(&once)
+        .map_err(|error| format!("health once: {error}"))?
+        .clone();
+    if once_health.state != ServiceState::Degraded || once_health.restart_attempts != 1 {
+        return Err(format!(
+            "once health is {:?} with {} attempts, expected Degraded with 1",
+            once_health.state, once_health.restart_attempts
+        ));
+    }
+    let once_decision = supervisor
+        .restart_decision(&once)
+        .map_err(|error| format!("decision once: {error}"))?;
+    if !matches!(
+        once_decision,
+        Some(RestartDecision::Degraded { failures: 2 })
+    ) {
+        return Err(format!(
+            "unexpected once degraded decision: {once_decision:?}"
+        ));
+    }
+    let once_pids = read_pids(ONCE_LOG)?;
+    if once_pids.len() != 2 || once_pids[0] == once_pids[1] {
+        return Err(format!("once crash pids are unexpected: {once_pids:?}"));
+    }
+    println!(
+        "PER_SERVICE_POLICY_PASS once_pids={}->{} once_attempts=1 once_degraded=true",
+        once_pids[0], once_pids[1]
+    );
+
+    // Advance logical time far ahead while refreshing `plain`: it must stay
+    // Failed with zero attempts and one process in its log (never restarted).
+    let _ = supervisor.tick(now_ms(origin) + 1000);
+    let plain_health = supervisor
+        .health(&plain)
+        .map_err(|error| format!("health plain: {error}"))?
+        .clone();
+    let plain_pids = read_pids(PLAIN_LOG)?;
+    if plain_health.state != ServiceState::Failed
+        || plain_health.restart_attempts != 0
+        || plain_pids.len() != 1
+    {
+        return Err(format!(
+            "plain changed without policy: state {:?}, attempts {}, pids {}",
+            plain_health.state,
+            plain_health.restart_attempts,
+            plain_pids.len()
+        ));
+    }
+    if supervisor
+        .restart_decision(&plain)
+        .map_err(|error| format!("decision plain: {error}"))?
+        .is_some()
+    {
+        return Err("service without policy got a restart decision after tick".to_string());
+    }
+    println!(
+        "NO_POLICY_PASS plain_pid={} plain_attempts=0 plain_restarts=0",
+        plain_pids[0]
+    );
     Ok(())
 }

@@ -12,8 +12,8 @@ Legend: `NOT STARTED`, `IN PROGRESS`, `PASS`, `FAIL`, `BLOCKED`, `NOT APPLICABLE
 | M0-06 | Recovery status determined per model | vendor evidence + reviewed procedure | PASS (all 3 models `RECOVERY_UNKNOWN`; Samsung FAQ Q8/Q9/Q10 + per-model support pages checked 2026-12-25; install not allowed on any model) |
 | M1-01 | CI build succeeds | CI run URL/log | PASS (run 51794204093, 2026-12-25, https://github.com/spacesarmat/RustTVOS/actions/runs/51794204093) |
 | M1-02 | IPC smoke test succeeds | automated test output | PASS (2026-12-25): host wire test `ipc_smoke.rs` (7 tests) and real Redox IPC smoke test `scripts/redox-ipc-smoke.py` (pipe + `/scheme/file/etc/hostname` read in QEMU, log `docs/operations/logs/redox-ipc-smoke-20261225T155310Z-3c9b9cd.log`) |
-| M2-01 | Service crash isolation | integration test | PASS on host mock runner and Redox QEMU (2026-12-25): host crash-isolation tests (2) plus real child process crash isolation in the Redox guest via `redox-process-runner` (`crates/platform-redox/process-runner`), two QEMU runs: existing image log `docs/operations/logs/redox-runner-qemu-20261225T190541Z-3c9b9cd.log`, fresh clean build log `docs/operations/logs/redox-runner-qemu-20261225T194158Z-3c9b9cd.log` |
-| M2-02 | Bounded restart/backoff | deterministic test | PASS on host logic and Redox QEMU (2026-12-25): restart tracker with logical time, supervisor health (`Degraded`, restart attempts, failure reason), controlled `tick` loop, stability-window reset, per-service restart policy (own policy or none), reusable host mock runner in `service_supervisor::mock`, 26 supervisor tests; real process restart and stop in QEMU (new pid 49 -> 53), two QEMU runs: existing image log `docs/operations/logs/redox-runner-qemu-20261225T190541Z-3c9b9cd.log`, fresh clean build log `docs/operations/logs/redox-runner-qemu-20261225T194158Z-3c9b9cd.log`; supervisor has no OS clock |
+| M2-01 | Service crash isolation | integration test | PASS on host mock runner and Redox QEMU (2026-12-25): host crash-isolation tests (2) plus real child process crash isolation in the Redox guest via `redox-process-runner` (`crates/platform-redox/process-runner`), three QEMU runs: existing image log `docs/operations/logs/redox-runner-qemu-20261225T190541Z-3c9b9cd.log`, fresh clean build log `docs/operations/logs/redox-runner-qemu-20261225T194158Z-3c9b9cd.log`, and per-service policy self-test log `docs/operations/logs/redox-runner-qemu-20261225T201213Z-3c9b9cd.log` |
+| M2-02 | Bounded restart/backoff | deterministic test | PASS on host logic and Redox QEMU (2026-12-25): restart tracker with logical time, supervisor health (`Degraded`, restart attempts, failure reason), controlled `tick` loop, stability-window reset, per-service restart policy (own policy or none), reusable host mock runner in `service_supervisor::mock`, 26 supervisor tests; real process restart and stop in QEMU (new pid 49 -> 53) and guest self-test with per-service policy (own policy limit 1, 50 ms delay: one restart then `Degraded`) and no-policy service (stays `Failed`, 0 attempts, never restarted); three QEMU runs: existing image log `docs/operations/logs/redox-runner-qemu-20261225T190541Z-3c9b9cd.log`, fresh clean build log `docs/operations/logs/redox-runner-qemu-20261225T194158Z-3c9b9cd.log`, per-service policy self-test log `docs/operations/logs/redox-runner-qemu-20261225T201213Z-3c9b9cd.log`; supervisor has no OS clock |
 | M3-01 | ARM64 reference boot | serial log + board details | NOT STARTED |
 | M3-02 | Display/input/network basic I/O | hardware test report | NOT STARTED |
 | M4-01 | Compositor proof | video/measurement evidence | NOT STARTED |
@@ -51,7 +51,7 @@ Owner decision (2026-12-25) on «initial contract crates»:
 - The other contracts from `docs/specifications/module-contracts.md` (`DeviceRegistry`, `DisplayControl`, `AudioControl`, `InputEvents`, `StorageAccess`, `NetworkControl`, `MediaSession`, `AppLifecycle`, `UpdateControl`) are NOT created in M2. They are deferred until an M3 adapter or service is the first real consumer. Reason: the specification marks them as Proposed, and project rules forbid speculative abstractions.
 - Status of deliverables: initial contract crates — done within the scope above; lifecycle state machine — `Supervisor` states and transitions; health reporting and bounded restart — `ServiceHealth`, `RestartTracker`, `tick` loop, stability window; host-side mock backend — `service_supervisor::mock`.
 - Evidence for the exit gate: 41 host tests pass (`cargo test --locked --workspace`), including contract tests (`platform-contract`: 4 unit + 7 `ipc_smoke`), runner unit tests (`redox-process-runner`: 4) and crash/restart tests (`crash_isolation`: 2, `per_service_policy`: 2, `restart_backoff`: 3, `supervisor_loop`: 5, `service-supervisor` unit: 14). CI run 51822797255 for the earlier host checkpoint: success.
-- **M2 exit gate: CLOSED 2026-12-25.** Host logic tests and the real Redox QEMU test pass: 2 of 2 QEMU runs PASS, first on the existing image (log `docs/operations/logs/redox-runner-qemu-20261225T190541Z-3c9b9cd.log`) and second on a fresh clean build from a new clone (build log `docs/operations/logs/redox-build-20261225T192802Z-3c9b9cd.log`, QEMU log `docs/operations/logs/redox-runner-qemu-20261225T194158Z-3c9b9cd.log`). The Redox process runner appends the real process start, crash isolation, restart and stop evidence that the earlier host-only closure lacked. Limits: the fresh image build used cached binary packages (`REPO_BINARY=1`, 70 cooked + `relibc` cached); per-service restart policies are supported on the host; the supervisor has no OS clock (the caller supplies time).
+- **M2 exit gate: CLOSED 2026-12-25.** Host logic tests and the real Redox QEMU test pass: 3 of 3 QEMU runs PASS: first on the existing image (log `docs/operations/logs/redox-runner-qemu-20261225T190541Z-3c9b9cd.log`), second on a fresh clean build from a new clone (build log `docs/operations/logs/redox-build-20261225T192802Z-3c9b9cd.log`, QEMU log `docs/operations/logs/redox-runner-qemu-20261225T194158Z-3c9b9cd.log`), and third with the extended guest self-test on the fresh-build image (guest binary sha256 `2d0b5781...`, log `docs/operations/logs/redox-runner-qemu-20261225T201213Z-3c9b9cd.log`). A first attempt of the extended self-test failed in the guest because the test expected `Failed` after the limit-1 restart; the service correctly went to `Degraded`; the test was corrected and rerun (failed log `docs/operations/logs/redox-runner-qemu-20261225T200502Z-3c9b9cd-fail1.log`). The Redox process runner appends the real process start, crash isolation, restart, stop, per-service policy and no-policy evidence. Limits: the fresh image build used cached binary packages (`REPO_BINARY=1`, 70 cooked + `relibc` cached); the guest self-test used the already-built image (no new image build for the guest test change); the supervisor has no OS clock (the caller supplies time).
 
 Follow-up completed after the host gate closure (2026-12-25):
 
@@ -64,6 +64,40 @@ What remains for M3:
 - Other supervisor extensions, only when a real service needs them.
 - Additional contract crates from `module-contracts.md`, created together with the first real adapter or service.
 - M3-01 (ARM64 reference boot) and M3-02 (display/input/network basic I/O), still NOT STARTED.
+
+## M3 plan and evidence criteria
+
+M3 deliverables (`docs/roadmap/phase-plan.md`): ARM64 reference board boot; display/input/network/storage adapter prototypes; capability discovery; device profile.
+
+Exit gate: basic I/O verified on the reference board. This does not certify Samsung TV support.
+
+Plan recorded 2026-12-25 (ordered):
+
+1. M3-01 hardware boot: Raspberry Pi 3 Model B+ (`raspi3bp`), Redox `config/aarch64/raspi3bp/minimal.toml`. Owner action required before any hardware work: buy the board, microSD card (8 GB or larger), 5 V / 2.5 A power supply, 3.3 V USB-to-TTL serial adapter, USB keyboard and HDMI display, and a second card for recovery (list in `docs/operations/m0-04-reference-board.md` section 6). Until the board exists, M3-01 is blocked by hardware.
+2. Supporting pre-work for M3-01 while the board is unavailable: build the `aarch64` `raspi3bp` minimal image and boot it in `qemu-system-aarch64` (or QEMU ARM64 if upstream uses another firmware path). This checks the ARM64 build and boot path only. It is NOT M3-01 evidence.
+3. M3-02 basic I/O on the board, one adapter at a time: display, input, network, storage. For each adapter add only the contract or capability type that the real adapter consumes; create no speculative contract crates. Record capability discovery with explicit `Unsupported`/`Unknown` values.
+4. Device profile for the board per `docs/specifications/hardware-profile.md`; keep Samsung TV rows unchanged (`RESEARCH_ONLY`).
+
+Evidence criteria:
+
+- M3-01 requires: board details (model, hardware revision, serial/UART wiring), image and build metadata (Redox commit `3c9b9cd...`, build log, image sha256 before boot, `raspi3bp` config), boot medium method and firmware source/version (microSD; firmware license must be reviewed before use per ADR-012), raw serial log from the physical board showing boot stages to a login prompt or init stage, operator and UTC timestamps, and PASS/FAIL result. A QEMU `aarch64` boot log is supporting evidence only and cannot move M3-01 to PASS.
+- M3-02 requires a hardware test report on the reference board for each basic I/O item: exact commands, observed output, serial or photo evidence, capability discovery report with explicit unsupported items, and the device profile record. Code inspection or host tests alone cannot pass it.
+- Any failed or unavailable hardware test is marked `BLOCKED` or `NOT TESTED`, never `PASS`.
+
+Current M3 status (2026-12-25): M3-01 is `NOT STARTED` and blocked by hardware (board not ordered or received); M3-02 is `NOT STARTED` and depends on M3-01.
+
+ARM64 QEMU pre-check (supporting evidence only, 2026-12-25):
+
+- ARM64 build for `BOARD=raspi3bp CONFIG_NAME=minimal`: PASS (`MAKE_EXIT:0`, image sha256 `3f577ddf...`, build log `docs/operations/logs/redox-arm64-build-20261225T202032Z-3c9b9cd.log`).
+- `raspi3bp` QEMU target: BLOCKED. `make qemu ARCH=aarch64 BOARD=raspi3bp CONFIG_NAME=minimal live=no` stops when downloading the required U-Boot firmware from `gitlab.redox-os.org/Ivan/redox_firmware`: HTTP 403 Forbidden (log `docs/operations/logs/redox-arm64-qemu-raspi3bp-20261225T202125Z-3c9b9cd-firmware403.log`). Firmware source/license/maintenance are still unverified.
+- Generic `aarch64` QEMU `virt` with UEFI/AAVMF (`CONFIG_NAME=minimal live=no`): FAIL. UEFI loads `Redox OS Bootloader 1.0.0 on aarch64/UEFI`, the kernel starts and `init` starts, but the storage driver panics before the root filesystem mounts (`nvmed` panic at `drivers/storage/nvmed/src/main.rs:144` with QEMU NVMe; `virtio-blkd` panic at `drivers/pcid/src/driver_interface/irq_helpers.rs:313` with `disk=virtio`), then `redoxfs` cannot mount and boot does not reach login (logs `docs/operations/logs/redox-arm64-qemu-virt-nvme-20261225T202219Z-3c9b9cd.log`, `docs/operations/logs/redox-arm64-qemu-virt-virtio-20261225T202502Z-3c9b9cd.log`).
+- Conclusion: ARM64 image builds, but no working QEMU boot at the pinned revision on this container. No M3-01 evidence; board order remains the blocking owner action. Details: `docs/operations/m3-arm64-qemu-precheck.md`.
+
+Third QEMU run evidence (2026-12-25):
+
+- Work: extended guest self-test for per-service restart policy (own policy limit 1, base 50 ms, max 50 ms -> crash, one restart, second crash -> `Degraded`) and no-policy service (crash -> `Failed`, 0 attempts, no decision, never restarted), plus script expected markers.
+- Guest result: `PER_SERVICE_POLICY_PASS once_pids=54->57 once_attempts=1 once_degraded=true`; `NO_POLICY_PASS plain_pid=55 plain_attempts=0 plain_restarts=0`; `RUNNER_SELFTEST_PASS`; previous markers also PASS.
+- Log: `docs/operations/logs/redox-runner-qemu-20261225T201213Z-3c9b9cd.log`; image `/work/redox-m2-clean` (sha256 before run `be2384b3...`), QEMU TCG.
 
 ## Test evidence log
 

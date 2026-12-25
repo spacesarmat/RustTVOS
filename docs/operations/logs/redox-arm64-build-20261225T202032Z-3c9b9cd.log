@@ -1,0 +1,349 @@
+Script started on 2026-12-25 20:20:32+00:00 [COMMAND="cd /work/redox-m2-clean && stty rows 50 cols 200 && echo ARM64_START $(date -u +%Y-%m-%dT%H:%M:%SZ) && env PODMAN_BUILD=0 SKIP_CHECK_TOOLS=1 REPO_BINARY=1 FSTOOLS_NO_MOUNT=1 COOKBOOK_VERBOSE=false make ARCH=aarch64 BOARD=raspi3bp CONFIG_NAME=minimal; rc=$?; echo MAKE_EXIT:$rc; echo ARM64_HASHES $(date -u +%Y-%m-%dT%H:%M:%SZ); ls -la build/aarch64/minimal/; sha256sum build/aarch64/minimal/*.img build/aarch64/minimal/*.iso 2>/dev/null; echo ARM64_END $(date -u +%Y-%m-%dT%H:%M:%SZ); exit $rc" <not executed on terminal>]
+ARM64_START 2026-12-25T20:20:32Z
+sccache not found in PATH
+make cook
+make[1]: Entering directory '/work/redox-m2-clean'
+sccache not found in PATH
+mkdir -p build/aarch64/minimal
+export PATH="/work/redox-m2-clean/prefix/aarch64-unknown-redox/sysroot//bin:$PATH" && \
+export COOKBOOK_HOST_SYSROOT="/work/redox-m2-clean/prefix/aarch64-unknown-redox/sysroot/" && \
+./target/release/repo cook "--filesystem=config/aarch64/raspi3bp/minimal.toml" --repo-binary --with-package-deps
+[?1049h[2J[1;1H┌Fetch[1;8HQueue[1;14H[1]─────┐┌Cook[1;29HQueue[1;35H[2]──────┐┌[1;47HFetch[1;53HLog[1;57H───────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┐[2;1H│[2;4Hredoxfs[2;22H││[2;44H││No[2;49Hlogs[2;54Hyet[2;200H│[3;1H│[3;4Hbase[3;22H││[3;44H││[3;200H│[4;1H│[4;4Hbootloader[4;22H││[4;44H││[4;200H│[5;1H│[5;4Hca-certificates[5;22H││[5;44H││[5;200H│[6;1H│[6;4Hcoreutils[6;22H││[6;44H││[6;200H│[7;1H│[7;4Hxz[7;22H││[7;44H││[7;200H│[8;1H│[8;4Hbzip2[8;22H││[8;44H││[8;200H│[9;1H│[9;4Hextrautils[9;22H││[9;44H││[9;200H│[10;1H│[10;4Hion[10;22H││[10;44H││[10;200H│[11;1H│[11;4Hkernel[11;22H││[11;44H││[11;200H│[12;1H│[12;4Hkibi[12;22H││[12;44H││[12;200H│[13;1H│[13;4Hlibgcc[13;22H││[13;44H││[13;200H│[14;1H│[14;4Hlibstdcxx[14;22H││[14;44H││[14;200H│[15;1H│[15;4Hnetdb[15;22H││[15;44H││[15;200H│[16;1H│[16;4Hnetutils[16;22H││[16;44H││[16;200H│[17;1H│[17;4Hpkgutils[17;22H││[17;44H││[17;200H│[18;1H│[18;4Hrelibc[18;22H││[18;44H││[18;200H│[19;1H│[19;4Huserutils[19;22H││[19;44H││[19;200H│[20;1H│[20;4Hlibonig[20;22H││[20;44H││[20;200H│[21;1H│[21;4Huutils[21;22H││[21;44H││[21;200H│[22;1H│[22;4Huutils-grep[22;22H││[22;44H││[22;200H│[23;1H│[23;4Huutils-procps[23;22H││[23;44H││[23;200H│[24;1H│[24;22H││[24;44H││[24;200H│[25;1H│[25;22H││[25;44H││[25;200H│[26;1H│[26;22H││[26;44H││[26;200H│[27;1H│[27;22H││[27;44H││[27;200H│[28;1H│[28;22H││[28;44H││[28;200H│[29;1H│[29;22H││[29;44H││[29;200H│[30;1H│[30;22H││[30;44H││[30;200H│[31;1H│[31;22H││[31;44H││[31;200H│[32;1H│[32;22H││[32;44H││[32;200H│[33;1H│[33;22H││[33;44H││[33;200H│[34;1H│[34;22H││[34;44H││[34;200H│[35;1H│[35;22H││[35;44H││[35;200H│[36;1H│[36;22H││[36;44H││[36;200H│[37;1H│[37;22H││[37;44H││[37;200H│[38;1H│[38;22H││[38;44H││[38;200H│[39;1H│[39;22H││[39;44H││[39;200H│[40;1H│[40;22H││[40;44H││[40;200H│[41;1H│[41;22H││[41;44H││[41;200H│[42;1H│[42;22H││[42;44H││[42;200H│[43;1H│[43;22H││[43;44H││[43;200H│[44;1H│[44;22H││[44;44H││[44;200H│[45;1H│[45;22H││[45;44H││[45;200H│[46;1H│[46;22H││[46;44H││[46;200H│[47;1H│[47;22H││[47;44H││[47;200H│[48;1H│[48;22H││[48;44H││[48;200H│[49;1H│[49;22H││[49;44H││[49;200H│[50;1H└────────────────────┘└────────────────────┘└[50;47HKeys:[50;53H[c][50;57HStop[50;62H[PageUp/Down][50;76HScroll[50;83H[2][50;87HView[50;92HCook[50;97HLog[50;101H───────────────────────────────────────────────────────────────────────────────────────────────────┘[39m[49m[m[?25l[1;56H: redoxfs [2;2H[38;5;3m| redoxfs           [39m[49m[m[?25l[2;2H[38;5;3m/[39m[49m[m[?25l[2;2H[38;5;3m-[39m[49m[m[?25l[2;2H[38;5;3m\[39m[49m[m[?25l[2;2H[38;5;3m|[39m[49m[m[?25l[2;2H[38;5;3m/[39m[49m[m[?25l[2;2H[38;5;3m-[39m[49m[m[?25l[1;58Hextrautils [2;2H[38;5;3m\[2;4Hextrautils[2;24H\ redoxfs           [3;4H[39mion [3;26Hbase[4;4Hkernel    [4;26Hbootloader[5;4Hkibi           [5;26Hca-certificates[6;4Hlibgcc   [6;26Hcoreutils[7;4Hlibstdcxx[7;26Hxz[8;4Hnetdb[8;26Hbzip2[9;4Hne[9;7Hutils  [10;4Hpkgutils[11;4Hr[11;6Hlibc[12;4Huserutils[13;7Honig[14;4Huutils   [15;4Huu[15;7Hils-grep[16;4Huu[16;7Hils-procps[17;4H        [18;4H      [19;4H         [20;4H       [21;4H      [22;4H           [23;4H             [39m[49m[m[?25l[2;2H[38;5;3m|[2;24H|[39m[49m[m[?25l[2;2H[38;5;3m/[2;24H/[39m[49m[m[?25l[2;2H[38;5;3m-[2;24H-[39m[49m[m[?25l[2;2H[38;5;3m\[2;24H\[2;46H[39mD[2;48Hwnloading[2;58Hhttps://static.redox-os.org/pkg/aarch64-unknown-redox/extrautils.pkgar[39m[49m[m[?25l[2;2H[38;5;3m|[2;24H|[39m[49m[m[?25l[2;2H[38;5;3m/[2;24H/[39m[49m[m[?25l[2;2H[38;5;3m-[2;24H-[39m[49m[m[?25l[2;2H[38;5;3m\[2;24H[38;5;6m  redoxfs           [2;129H[39m[0.00[2;135HMB[2;138H/[2;140H1.14[2;145HMB][3;24H[38;5;6m  base              [4;24H  bootloader        [5;24H  ca-certificates   [6;24H  coreutils         [7;24H  xz                [8;24H[38;5;3m\ bzip2             [39m[49m[m[?25l[2;2H[38;5;3m|[2;133H[39m4[8;24H[38;5;3m|[39m[49m[m[?25l[2;2H[38;5;3m/[2;132H[39m11[8;24H[38;5;2m+ bzip2             [39m[49m[m[?25l[2;2H[38;5;3m-[2;132H[39m26[39m[49m[m[?25l[2;2H[38;5;3m\[2;132H[39m63[39m[49m[m[?25l[1;58Hion ───────[2;2H[38;5;3m|[2;4Hion       [2;46H[39mN[2;48H logs yet[2;58H                                                                      [2;129H     [2;135H  [2;138H [2;140H    [2;145H   [3;4Hkernel[4;5Hibi  [5;4Hl[5;7Hgcc[6;7Hstdcxx[7;4Hnetdb    [8;7Hutils[9;4Hpkg[9;24H[38;5;3m| extrautils        [10;4H[39mrelibc  [11;4Huserutils[12;4Hlibonig  [13;4Huutils [14;10H-grep[15;11Hp[15;13Hocps[16;4H             [39m[49m[m[?25l[2;2H[38;5;3m/[9;24H/[39m[49m[m[?25l[2;2H[38;5;3m-[9;24H[38;5;2m+ extrautils        [39m[49m[m[?25l[2;2H[38;5;3m\[39m[49m[m[?25l[2;2H[38;5;3m|[2;46H[39mD[2;48Hwnloading[2;58Hhttps://static.redox-os.org/pkg/aarch64-unknown-redox/ion.pkgar[39m[49m[m[?25l[2;2H[38;5;3m/[39m[49m[m[?25l[2;2H[38;5;3m-[39m[49m[m[?25l[2;2H[38;5;3m\[39m[49m[m[?25l[2;2H[38;5;3m|[39m[49m[m[?25l[2;2H[38;5;3m/[2;122H[39m[0.00[2;128HMB[2;131H/[2;133H0.76[2;138HMB][39m[49m[m[?25l[2;2H[38;5;3m-[2;126H[39m3[39m[49m[m[?25l[2;2H[38;5;3m\[2;126H[39m6[39m[49m[m[?25l[2;2H[38;5;3m|[2;125H[39m13[39m[49m[m[?25l[2;2H[38;5;3m/[2;125H[39m27[39m[49m[m[?25l[2;2H[38;5;3m-[2;125H[39m56[39m[49m[m[?25l[1;58Hkernel [2;2H[38;5;3m\[2;4Hkernel[2;46H[39mN[2;48H logs yet[2;58H                                                               [2;122H     [2;128H  [2;131H [2;133H    [2;138H   [3;5Hibi  [4;4Hl[4;7Hgcc[5;7Hstdcxx[6;4Hnetdb    [7;7Hutils[8;4Hpkg[9;4Hrelibc  [10;4Huserutils[10;24H[38;5;3m\ ion               [11;4H[39mlibonig  [12;4Huutils [13;10H-grep[14;11Hp[14;13Hocps[15;4H             [39m[49m[m[?25l[2;2H[38;5;3m|[10;24H[38;5;2m+ ion               [39m[49m[m[?25l[2;2H[38;5;3m/[39m[49m[m[?25l[2;2H[38;5;3m-[39m[49m[m[?25l[2;2H[38;5;3m\[2;46H[39mD[2;48Hwnloading[2;58Hhttps://static.redox-os.org/pkg/aarch64-unknown-redox/kernel.dev.pkgar[39m[49m[m[?25l[2;2H[38;5;3m|[39m[49m[m[?25l[2;2H[38;5;3m/[39m[49m[m[?25l[2;2H[38;5;3m-[39m[49m[m[?25l[2;2H[38;5;3m\[39m[49m[m[?25l[2;2H[38;5;3m|[2;129H[39m[0.03[2;135HMB[2;138H/[2;140H7.00[2;145HMB][39m[49m[m[?25l[2;2H[38;5;3m/[2;133H[39m9[39m[49m[m[?25l[2;2H[38;5;3m-[2;132H[39m26[39m[49m[m[?25l[2;2H[38;5;3m\[2;132H[39m71[39m[49m[m[?25l[2;2H[38;5;3m|[2;130H[39m1[2;132H89[39m[49m[m[?25l[2;2H[38;5;3m/[2;130H[39m5[2;132H63[39m[49m[m[?25l[2;2H[38;5;3m-[2;46H[39mN[2;48H logs yet[2;58H                                                                      [2;129H     [2;135H  [2;138H [2;140H    [2;145H   [39m[49m[m[?25l[2;2H[38;5;3m\[39m[49m[m[?25l[2;2H[38;5;3m|[39m[49m[m[?25l[2;2H[38;5;3m/[39m[49m[m[?25l[2;2H[38;5;3m-[39m[49m[m[?25l[2;2H[38;5;3m\[2;46H[39mD[2;48Hwnloading[2;58Hhttps://static.redox-os.org/pkg/aarch64-unknown-redox/kernel.pkgar[39m[49m[m[?25l[2;2H[38;5;3m|[39m[49m[m[?25l[2;2H[38;5;3m/[39m[49m[m[?25l[2;2H[38;5;3m-[39m[49m[m[?25l[2;2H[38;5;3m\[2;125H[39m[0.00[2;131HMB[2;134H/[2;136H0.32[2;141HMB][39m[49m[m[?25l[2;2H[38;5;3m|[2;129H[39m4[39m[49m[m[?25l[2;2H[38;5;3m/[2;129H[39m7[39m[49m[m[?25l[2;2H[38;5;3m-[2;128H[39m15[39m[49m[m[?25l[2;2H[38;5;3m\[2;128H[39m31[39m[49m[m[?25l[1;59Hibi ──[2;2H[38;5;3m|[2;5Hibi  [2;46H[39mN[2;48H logs yet[2;58H                                                                  [2;125H     [2;131H  [2;134H [2;136H    [2;141H   [3;4Hl[3;7Hgcc[4;7Hstdcxx[5;4Hnetdb    [6;7Hutils[7;4Hpkg[8;4Hrelibc  [9;4Huserutils[10;4Hlibonig  [11;4Huutils [11;24H[38;5;3m| kernel            [12;10H[39m-grep[13;11Hp[13;13Hocps[14;4H             [39m[49m[m[?25l[2;2H[38;5;3m/[11;24H/[39m[49m[m[?25l[2;2H[38;5;3m-[11;24H-[39m[49m[m[?25l[2;2H[38;5;3m\[11;24H\[39m[49m[m[?25l[2;2H[38;5;3m|[11;24H[38;5;2m+ kernel            [39m[49m[m[?25l[2;2H[38;5;3m/[2;46H[39mD[2;48Hwnloading[2;58Hhttps://static.redox-os.org/pkg/aarch64-unknown-redox/kibi.pkgar[39m[49m[m[?25l[2;2H[38;5;3m-[39m[49m[m[?25l[2;2H[38;5;3m\[39m[49m[m[?25l[2;2H[38;5;3m|[39m[49m[m[?25l[2;2H[38;5;3m/[2;123H[39m[0.01[2;129HMB[2;132H/[2;134H0.12[2;139HMB][39m[49m[m[?25l[2;2H[38;5;3m-[2;127H[39m4[39m[49m[m[?25l[2;2H[38;5;3m\[2;126H[39m11[39m[49m[m[?25l[1;58Hl[1;61Hgcc [2;2H[38;5;3m|[2;4Hl[2;7Hgcc[2;46H[39mN[2;48H logs yet[2;58H                                                                [2;123H     [2;129H  [2;132H [2;134H    [2;139H   [3;7Hstdcxx[4;4Hnetdb    [5;7Hutils[6;4Hpkg[7;4Hrelibc  [8;4Huserutils[9;4Hlibonig  [10;4Huutils [11;10H-grep[12;11Hp[12;13Hocps[12;24H[38;5;3m| kibi              [13;4H[39m             [39m[49m[m[?25l[2;2H[38;5;3m/[12;24H/[39m[49m[m[?25l[2;2H[38;5;3m-[12;24H-[39m[49m[m[?25l[2;2H[38;5;3m\[12;24H\[39m[49m[m[?25l[2;2H[38;5;3m|[2;46H[39mD[2;48Hwnloading[2;58Hhttps://static.redox-os.org/pkg/aarch64-unknown-redox/libgcc.pkgar[12;24H[38;5;2m+ kibi              [39m[49m[m[?25l[2;2H[38;5;3m/[39m[49m[m[?25l[2;2H[38;5;3m-[39m[49m[m[?25l[2;2H[38;5;3m\[39m[49m[m[?25l[2;2H[38;5;3m|[39m[49m[m[?25l[2;2H[38;5;3m/[2;125H[39m[0.02[2;131HMB[2;134H/[2;136H0.04[2;141HMB][39m[49m[m[?25l[1;61Hstdcxx [2;2H[38;5;3m-[2;7Hstdcxx[2;46H[39mN[2;48H logs yet[2;58H                                                                  [2;125H     [2;131H  [2;134H [2;136H    [2;141H   [3;4Hnetdb    [4;7Hutils[5;4Hpkg[6;4Hrelibc  [7;4Huserutils[8;4Hlibonig  [9;4Huutils [10;10H-grep[11;11Hp[11;13Hocps[12;4H             [13;24H[38;5;3m- libgcc            [39m[49m[m[?25l[2;2H[38;5;3m\[13;24H[38;5;2m+ libgcc            [39m[49m[m[?25l[2;2H[38;5;3m|[39m[49m[m[?25l[2;2H[38;5;3m/[39m[49m[m[?25l[2;2H[38;5;3m-[39m[49m[m[?25l[2;2H[38;5;3m\[2;46H[39mD[2;48Hwnloading[2;58Hhttps://static.redox-os.org/pkg/aarch64-unknown-redox/libstdcxx.pkgar[39m[49m[m[?25l[2;2H[38;5;3m|[39m[49m[m[?25l[2;2H[38;5;3m/[39m[49m[m[?25l[2;2H[38;5;3m-[39m[49m[m[?25l[2;2H[38;5;3m\[2;128H[39m[0.00[2;134HMB[2;137H/[2;139H0.69[2;144HMB][39m[49m[m[?25l[2;2H[38;5;3m|[2;132H[39m3[39m[49m[m[?25l[2;2H[38;5;3m/[2;132H[39m6[39m[49m[m[?25l[2;2H[38;5;3m-[2;131H[39m13[39m[49m[m[?25l[2;2H[38;5;3m\[2;131H[39m27[39m[49m[m[?25l[2;2H[38;5;3m|[2;131H[39m55[39m[49m[m[?25l[1;58Hnetdb ────[2;2H[38;5;3m/[2;4Hnetdb    [2;46H[39mN[2;48H logs yet[2;58H                                                                     [2;128H     [2;134H  [2;137H [2;139H    [2;144H   [3;7Hutils[4;4Hpkg[5;4Hrelibc  [6;4Huserutils[7;4Hlibonig  [8;4Huutils [9;10H-grep[10;11Hp[10;13Hocps[11;4H             [14;24H[38;5;3m/ libstdcxx         [39m[49m[m[?25l[2;2H[38;5;3m-[14;24H[38;5;2m+ libstdcxx         [39m[49m[m[?25l[2;2H[38;5;3m\[39m[49m[m[?25l[2;2H[38;5;3m|[39m[49m[m[?25l[2;2H[38;5;3m/[2;46H[39mD[2;48Hwnloading[2;58Hhttps://static.redox-os.org/pkg/aarch64-unknown-redox/netdb.pkgar[39m[49m[m[?25l[2;2H[38;5;3m-[39m[49m[m[?25l[2;2H[38;5;3m\[39m[49m[m[?25l[2;2H[38;5;3m|[39m[49m[m[?25l[2;2H[38;5;3m/[39m[49m[m[?25l[2;2H[38;5;3m-[2;124H[39m[0.00[2;130HMB[2;133H/[2;135H0.05[2;140HMB][39m[49m[m[?25l[2;2H[38;5;3m\[2;128H[39m4[39m[49m[m[?25l[1;61Hutils [2;2H[38;5;3m|[2;7Hutils[2;46H[39mN[2;48H logs yet[2;58H                                                                 [2;124H     [2;130H  [2;133H [2;135H    [2;140H   [3;4Hpkg[4;4Hrelibc  [5;4Huserutils[6;4Hlibonig  [7;4Huutils [8;10H-grep[9;11Hp[9;13Hocps[10;4H             [15;24H[38;5;3m| netdb             [39m[49m[m[?25l[2;2H[38;5;3m/[15;24H[38;5;2m+ netdb             [39m[49m[m[?25l[2;2H[38;5;3m-[39m[49m[m[?25l[2;2H[38;5;3m\[39m[49m[m[?25l[2;2H[38;5;3m|[2;46H[39mD[2;48Hwnloading[2;58Hhttps://static.redox-os.org/pkg/aarch64-unknown-redox/netutils.pkgar[39m[49m[m[?25l[2;2H[38;5;3m/[39m[49m[m[?25l[2;2H[38;5;3m-[39m[49m[m[?25l[2;2H[38;5;3m\[39m[49m[m[?25l[2;2H[38;5;3m|[39m[49m[m[?25l[2;2H[38;5;3m/[2;127H[39m[0.00[2;133HMB[2;136H/[2;138H0.38[2;143HMB][39m[49m[m[?25l[2;2H[38;5;3m-[2;131H[39m3[39m[49m[m[?25l[2;2H[38;5;3m\[2;131H[39m6[39m[49m[m[?25l[2;2H[38;5;3m|[2;130H[39m13[39m[49m[m[?25l[2;2H[38;5;3m/[2;130H[39m27[39m[49m[m[?25l[1;58Hpkg[2;2H[38;5;3m-[2;4Hpkg[2;46H[39mN[2;48H logs yet[2;58H                                                                    [2;127H     [2;133H  [2;136H [2;138H    [2;143H   [3;4Hrelibc  [4;4Huserutils[5;4Hlibonig  [6;4Huutils [7;10H-grep[8;11Hp[8;13Hocps[9;4H             [16;24H[38;5;3m- netutils          [39m[49m[m[?25l[2;2H[38;5;3m\[16;24H[38;5;2m+ netutils          [39m[49m[m[?25l[2;2H[38;5;3m|[39m[49m[m[?25l[2;2H[38;5;3m/[39m[49m[m[?25l[2;2H[38;5;3m-[39m[49m[m[?25l[2;2H[38;5;3m\[2;46H[39mD[2;48Hwnloading[2;58Hhttps://static.redox-os.org/pkg/aarch64-unknown-redox/pkgutils.pkgar[39m[49m[m[?25l[2;2H[38;5;3m|[39m[49m[m[?25l[2;2H[38;5;3m/[39m[49m[m[?25l[2;2H[38;5;3m-[39m[49m[m[?25l[2;2H[38;5;3m\[2;127H[39m[0.00[2;133HMB[2;136H/[2;138H1.43[2;143HMB][39m[49m[m[?25l[2;2H[38;5;3m|[2;131H[39m4[39m[49m[m[?25l[2;2H[38;5;3m/[2;131H[39m8[39m[49m[m[?25l[2;2H[38;5;3m-[2;130H[39m16[39m[49m[m[?25l[2;2H[38;5;3m\[2;130H[39m32[39m[49m[m[?25l[2;2H[38;5;3m|[2;130H[39m68[39m[49m[m[?25l[2;2H[38;5;3m/[2;46H[39mN[2;48H logs yet[2;58H                                                                    [2;127H     [2;133H  [2;136H [2;138H    [2;143H   [39m[49m[m[?25l[1;58Huserutils [2;2H[38;5;3m-[2;4Huserutils[3;4H[39mlibonig[4;5Hutils   [5;4Huutils-grep[6;10H-procps[7;4H           [8;4H             [17;24H[38;5;3m- pkgutils          [18;26H[39mrelibc[39m[49m[m[?25l[2;2H[38;5;3m\[17;24H[38;5;2m+ pkgutils          [18;24H[38;5;6m  relibc            [39m[49m[m[?25l[2;2H[38;5;3m|[39m[49m[m[?25l[2;2H[38;5;3m/[39m[49m[m[?25l[2;2H[38;5;3m-[2;46H[39mD[2;48Hwnloading[2;58Hhttps://static.redox-os.org/pkg/aarch64-unknown-redox/userutils.pkgar[39m[49m[m[?25l[2;2H[38;5;3m\[39m[49m[m[?25l[2;2H[38;5;3m|[39m[49m[m[?25l[2;2H[38;5;3m/[39m[49m[m[?25l[2;2H[38;5;3m-[2;128H[39m[0.00[2;134HMB[2;137H/[2;139H1.86[2;144HMB][39m[49m[m[?25l[2;2H[38;5;3m\[2;132H[39m3[39m[49m[m[?25l[2;2H[38;5;3m|[2;132H[39m6[39m[49m[m[?25l[2;2H[38;5;3m/[2;131H[39m13[39m[49m[m[?25l[2;2H[38;5;3m-[2;131H[39m28[39m[49m[m[?25l[2;2H[38;5;3m\[2;131H[39m5[39m[49m[m[?25l[2;2H[38;5;3m|[2;129H[39m1[2;131H30[39m[49m[m[?25l[2;2H[38;5;3m/[2;46H[39mN[2;48H logs yet[2;58H                                                                     [2;128H     [2;134H  [2;137H [2;139H    [2;144H   [39m[49m[m[?25l[1;58Hlibonig ──[2;2H[38;5;3m-[2;4Hlibonig  [3;4H[39muutils [4;10H-grep[5;11Hp[5;13Hocps[6;4H             [19;24H[38;5;3m- userutils         [39m[49m[m[?25l[2;2H[38;5;3m\[19;24H\[39m[49m[m[?25l[2;2H[38;5;3m|[19;24H[38;5;2m+ userutils         [39m[49m[m[?25l[2;2H[38;5;3m/[39m[49m[m[?25l[2;2H[38;5;3m-[2;46H[39mD[2;48Hwnloading[2;58Hhttps://static.redox-os.org/pkg/aarch64-unknown-redox/libonig.pkgar[39m[49m[m[?25l[2;2H[38;5;3m\[39m[49m[m[?25l[2;2H[38;5;3m|[39m[49m[m[?25l[2;2H[38;5;3m/[39m[49m[m[?25l[2;2H[38;5;3m-[2;126H[39m[0.00[2;132HMB[2;135H/[2;137H0.14[2;142HMB][39m[49m[m[?25l[2;2H[38;5;3m\[2;130H[39m2[39m[49m[m[?25l[2;2H[38;5;3m|[2;130H[39m5[39m[49m[m[?25l[2;2H[38;5;3m/[2;129H[39m12[39m[49m[m[?25l[1;58Huutils ─[2;2H[38;5;3m-[2;4Huutils [2;46H[39mN[2;48H logs yet[2;58H                                                                   [2;126H     [2;132H  [2;135H [2;137H    [2;142H   [3;10H-grep[4;11Hp[4;13Hocps[5;4H             [20;24H[38;5;3m- libonig           [39m[49m[m[?25l[2;2H[38;5;3m\[20;24H[38;5;2m+ libonig           [39m[49m[m[?25l[2;2H[38;5;3m|[39m[49m[m[?25l[2;2H[38;5;3m/[39m[49m[m[?25l[2;2H[38;5;3m-[2;46H[39mD[2;48Hwnloading[2;58Hhttps://static.redox-os.org/pkg/aarch64-unknown-redox/uutils.pkgar[39m[49m[m[?25l[2;2H[38;5;3m\[39m[49m[m[?25l[2;2H[38;5;3m|[39m[49m[m[?25l[2;2H[38;5;3m/[39m[49m[m[?25l[2;2H[38;5;3m-[2;125H[39m[0.00[2;131HMB[2;134H/[2;136H3.18[2;141HMB][39m[49m[m[?25l[2;2H[38;5;3m\[2;129H[39m2[39m[49m[m[?25l[2;2H[38;5;3m|[2;129H[39m5[39m[49m[m[?25l[2;2H[38;5;3m/[2;128H[39m13[39m[49m[m[?25l[2;2H[38;5;3m-[2;128H[39m28[39m[49m[m[?25l[2;2H[38;5;3m\[2;128H[39m59[39m[49m[m[?25l[2;2H[38;5;3m|[2;126H[39m1[2;128H21[39m[49m[m[?25l[2;2H[38;5;3m/[2;126H[39m2[2;128H44[39m[49m[m[?25l[1;64H-grep [2;2H[38;5;3m-[2;10H-grep[2;46H[39mN[2;48H logs yet[2;58H                                                                  [2;125H     [2;131H  [2;134H [2;136H    [2;141H   [3;11Hp[3;13Hocps[4;4H             [21;24H[38;5;3m- uutils            [39m[49m[m[?25l[2;2H[38;5;3m\[21;24H\[39m[49m[m[?25l[2;2H[38;5;3m|[21;24H|[39m[49m[m[?25l[2;2H[38;5;3m/[21;24H/[39m[49m[m[?25l[2;2H[38;5;3m-[21;24H-[39m[49m[m[?25l[2;2H[38;5;3m\[2;46H[39mD[2;48Hwnloading[2;58Hhttps://static.redox-os.org/pkg/aarch64-unknown-redox/uutils-grep.pkgar[21;24H[38;5;3m\[39m[49m[m[?25l[2;2H[38;5;3m|[21;24H|[39m[49m[m[?25l[2;2H[38;5;3m/[21;24H[38;5;2m+ uutils            [39m[49m[m[?25l[2;2H[38;5;3m-[39m[49m[m[?25l[2;2H[38;5;3m\[2;130H[39m[0.02[2;136HMB[2;139H/[2;141H0.43[2;146HMB][39m[49m[m[?25l[2;2H[38;5;3m|[2;134H[39m7[39m[49m[m[?25l[2;2H[38;5;3m/[2;133H[39m24[39m[49m[m[?25l[1;65Hp[1;67Hocps [2;2H[38;5;3m-[2;11Hp[2;13Hocps[2;46H[39mN[2;48H logs yet[2;58H                                                                       [2;130H     [2;136H  [2;139H [2;141H    [2;146H   [3;4H             [22;24H[38;5;3m- uutils-grep       [39m[49m[m[?25l[2;2H[38;5;3m\[22;24H[38;5;2m+ uutils-grep       [39m[49m[m[?25l[2;2H[38;5;3m|[39m[49m[m[?25l[2;2H[38;5;3m/[39m[49m[m[?25l[2;2H[38;5;3m-[39m[49m[m[?25l[2;2H[38;5;3m\[2;46H[39mD[2;48Hwnloading[2;58Hhttps://static.redox-os.org/pkg/aarch64-unknown-redox/uutils-procps.pkgar[39m[49m[m[?25l[2;2H[38;5;3m|[39m[49m[m[?25l[2;2H[38;5;3m/[39m[49m[m[?25l[2;2H[38;5;3m-[39m[49m[m[?25l[2;2H[38;5;3m\[2;132H[39m[0.02[2;138HMB[2;141H/[2;143H0.92[2;148HMB][39m[49m[m[?25l[2;2H[38;5;3m|[2;136H[39m6[39m[49m[m[?25l[2;2H[38;5;3m/[2;135H[39m17[39m[49m[m[?25l[2;2H[38;5;3m-[2;135H[39m43[39m[49m[m[?25l[1;2HCook Queue [2]─[1;24H C[1;27Hok Log:[1;35Huutils-procps ───────────────────────[2;2H[38;5;6m  redoxfs           [2;24H[39mNo logs yet                      [2;58H                                                                         [2;132H     [2;138H  [2;141H [2;143H    [2;148H   [3;2H[38;5;6m  base              [3;24H[39m                      [4;2H[38;5;6m  bootloader        [4;24H[39m                      [5;2H[38;5;6m  ca-certificates   [5;24H[39m                      [6;2H[38;5;6m  coreutils         [6;24H[39m                      [7;2H[38;5;6m  xz                [7;24H[39m                      [8;2H[38;5;2m+ bzip2             [8;24H[39m                      [9;2H[38;5;2m+ extrautils        [9;24H[39m                      [10;2H[38;5;2m+ ion               [10;24H[39m                      [11;2H[38;5;2m+ kernel            [11;24H[39m                      [12;2H[38;5;2m+ kibi              [12;24H[39m                      [13;2H[38;5;2m+ libgcc            [13;24H[39m                      [14;2H[38;5;2m+ libstdcxx         [14;24H[39m                      [15;2H[38;5;2m+ netdb             [15;24H[39m                      [16;2H[38;5;2m+ netutils          [16;24H[39m                      [17;2H[38;5;2m+ pkgutils          [17;24H[39m                      [18;2H[38;5;6m  relibc            [18;24H[39m                      [19;2H[38;5;2m+ userutils         [19;24H[39m                      [20;2H[38;5;2m+ libonig           [20;24H[39m                      [21;2H[38;5;2m+ uutils            [21;24H[39m                      [22;2H[38;5;2m+ uutils-grep       [22;24H[39m                      [23;2H[38;5;3m\ uutils-procps     [23;44H[39m  [24;44H  [25;44H  [26;44H  [27;44H  [28;44H  [29;44H  [30;44H  [31;44H  [32;44H  [33;44H  [34;44H  [35;44H  [36;44H  [37;44H  [38;44H  [39;44H  [40;44H  [41;44H  [42;44H  [43;44H  [44;44H  [45;44H  [46;44H  [47;44H  [48;44H  [49;44H  [50;24H Keys: [c] Stop [PageUp/Down] Scroll ────────────────────────────────────────[39m[49m[m[?25l[23;2H[38;5;3m|[39m[49m[m[?25l[23;2H[38;5;3m/[39m[49m[m[?25l[?1049l[?25h[1m[38;5;45mcook redoxfs - cached[39m[m
+[1m[38;5;45mcook base - cached[39m[m
+[1m[38;5;45mcook bootloader - cached[39m[m
+[1m[38;5;45mcook ca-certificates - cached[39m[m
+[1m[38;5;45mcook coreutils - cached[39m[m
+[1m[38;5;45mcook xz - cached[39m[m
+[1m[38;5;46mcook bzip2 - successful[39m[m
+[1m[38;5;46mcook extrautils - successful[39m[m
+[1m[38;5;46mcook ion - successful[39m[m
+[1m[38;5;46mcook kernel - successful[39m[m
+[1m[38;5;46mcook kibi - successful[39m[m
+[1m[38;5;46mcook libgcc - successful[39m[m
+[1m[38;5;46mcook libstdcxx - successful[39m[m
+[1m[38;5;46mcook netdb - successful[39m[m
+[1m[38;5;46mcook netutils - successful[39m[m
+[1m[38;5;46mcook pkgutils - successful[39m[m
+[1m[38;5;45mcook relibc - cached[39m[m
+[1m[38;5;46mcook userutils - successful[39m[m
+[1m[38;5;46mcook libonig - successful[39m[m
+[1m[38;5;46mcook uutils - successful[39m[m
+[1m[38;5;46mcook uutils-grep - successful[39m[m
+[1m[38;5;46mcook uutils-procps - successful[39m[m
+[01;38;5;155mrepo - publishing redoxfs[0m
+[01;38;5;155mrepo - publishing base[0m
+[01;38;5;155mrepo - publishing bootloader[0m
+[01;38;5;155mrepo - publishing ca-certificates[0m
+[01;38;5;155mrepo - publishing coreutils[0m
+[01;38;5;155mrepo - publishing xz[0m
+[01;38;5;155mrepo - publishing bzip2[0m
+[01;38;5;155mrepo - publishing extrautils[0m
+[01;38;5;155mrepo - publishing ion[0m
+[01;38;5;155mrepo - publishing kernel.dev[0m
+[01;38;5;155mrepo - publishing kernel[0m
+[01;38;5;155mrepo - publishing kibi[0m
+[01;38;5;155mrepo - publishing libgcc[0m
+[01;38;5;155mrepo - publishing libstdcxx[0m
+[01;38;5;155mrepo - publishing netdb[0m
+[01;38;5;155mrepo - publishing netutils[0m
+[01;38;5;155mrepo - publishing pkgutils[0m
+[01;38;5;155mrepo - publishing userutils[0m
+[01;38;5;155mrepo - publishing libonig[0m
+[01;38;5;155mrepo - publishing uutils[0m
+[01;38;5;155mrepo - publishing uutils-grep[0m
+[01;38;5;155mrepo - publishing uutils-procps[0m
+[01;38;5;155mrepo - generating repo.toml[0m
+touch build/aarch64/minimal/repo.tag
+make[1]: Leaving directory '/work/redox-m2-clean'
+mkdir -p build/aarch64/minimal
+fusermount3 -u build/aarch64/minimal/filesystem || true
+fusermount3: failed to unmount /work/redox-m2-clean/build/aarch64/minimal/filesystem: Operation not permitted
+fusermount3 -u /tmp/redox_installer || true
+fusermount3: failed to unmount /tmp/redox_installer: Operation not permitted
+rm -rf build/aarch64/minimal/harddrive.img  build/aarch64/minimal/harddrive.img.partial build/aarch64/minimal/filesystem
+FILESYSTEM_SIZE= && \
+if [ -z "$FILESYSTEM_SIZE" ] ; then \
+FILESYSTEM_SIZE=256; \
+fi && \
+truncate -s "$FILESYSTEM_SIZE"m build/aarch64/minimal/harddrive.img.partial
+umask 022 && build/fstools/bin/redox_installer --cookbook=. --config-name=minimal --repo-binary --no-mount -c config/aarch64/raspi3bp/minimal.toml build/aarch64/minimal/harddrive.img.partial
+Installing to build/aarch64/minimal/harddrive.img.partial:
+files:
+- /etc/login_schemes.toml size=462 B
+- /etc/hostname size=5 B
+- /etc/net/dns size=8 B
+- /etc/net/ip size=10 B
+- /etc/net/ip_router size=9 B
+- /etc/net/ip_subnet size=14 B
+- /usr/lib/os-release size=221 B
+- /etc/os-release -> ../usr/lib/os-release
+- /etc/pkg.d/50_redox size=31 B
+- /usr type=dir mode=755
+- /usr/bin type=dir mode=755
+- /bin -> usr/bin
+- /usr/include type=dir mode=755
+- /include -> usr/include
+- /usr/lib type=dir mode=755
+- /lib -> usr/lib
+- /usr/libexec type=dir mode=755
+- /usr/share type=dir mode=755
+- /share -> usr/share
+- /var type=dir mode=755
+- /var/cache type=dir mode=755
+- /var/empty type=dir mode=755
+- /var/lib type=dir mode=755
+- /var/lock type=dir mode=1777
+- /var/log type=dir mode=755
+- /var/run type=dir mode=755
+- /var/tmp type=dir mode=1777
+- /usr/lib/init.d/30_console_switch size=44 B
+- /usr/lib/init.d/40_pkg_trigger size=44 B
+- filesystem.toml size=5.20 KB
+- /usr/lib/os-release size=70 B append=yes
+users:
+- nobody: uid=65534 gid=65534 home=/nonexistent shell=/usr/bin/false
+- root: uid=0 gid=0 shell=/usr/bin/ion password=yes
+- user: shell=/usr/bin/ion
+packages:  base bootloader ca-certificates coreutils extrautils ion kernel kibi libgcc libstdcxx netdb netutils pkgutils relibc userutils uutils uutils-grep uutils-procps
+
+Overwriting build/aarch64/minimal/harddrive.img.partial with size 256 MB
+ bootloader[2KFetching: [1/1][2KFetch complete.
+
+Packages to install:
+  + bootloader
+
+  Download size:  320 KB
+  Install size:   320 KB
+
+[2KExtracting bootloader[2KExtracting bootloader [2/2]
+Committing changes...
+[2KCommitting: [2/2]
+Commit done.
+Opening disk build/aarch64/minimal/harddrive.img.partial
+Write bootloader with size 0x0
+Writing protective MBR with disk blocks 0x7ffff
+Writing GPT tables: {
+    1: Partition {
+        part_type_guid: Type {
+            guid: "21686148-6449-6E6F-744E-656564454649",
+            os: None,
+        },
+        part_guid: 757f7d11-2244-4ca8-8a06-0a069260cf0d,
+        first_lba: 34,
+        last_lba: 2047,
+        flags: 0,
+        name: "BIOS",
+    },
+    2: Partition {
+        part_type_guid: Type {
+            guid: "C12A7328-F81F-11D2-BA4B-00A0C93EC93B",
+            os: None,
+        },
+        part_guid: 77d172bf-5a24-4700-b40b-d25f8c5203b6,
+        first_lba: 2048,
+        last_lba: 264191,
+        flags: 0,
+        name: "EFI",
+    },
+    3: Partition {
+        part_type_guid: Type {
+            guid: "0FC63DAF-8483-4772-8E79-3D69D8477DE4",
+            os: Linux,
+        },
+        part_guid: 4a911400-414c-4b13-b0a5-70fb4b549122,
+        first_lba: 264192,
+        last_lba: 522239,
+        flags: 0,
+        name: "REDOX",
+    },
+}
+Formatting EFI partition...
+Opening EFI partition
+Creating EFI directory
+Creating EFI/BOOT directory
+Writing EFI/BOOT/BOOTAA64.EFI file with size 0x27c00
+Installing to RedoxFS partition with size 0x7dffe00
+Create file parent /tmp/redox_installer_62368/etc
+Create file /tmp/redox_installer_62368/etc/login_schemes.toml
+Create file parent /tmp/redox_installer_62368/etc
+Create file /tmp/redox_installer_62368/etc/hostname
+Create file parent /tmp/redox_installer_62368/etc/net
+Create file /tmp/redox_installer_62368/etc/net/dns
+Create file parent /tmp/redox_installer_62368/etc/net
+Create file /tmp/redox_installer_62368/etc/net/ip
+Create file parent /tmp/redox_installer_62368/etc/net
+Create file /tmp/redox_installer_62368/etc/net/ip_router
+Create file parent /tmp/redox_installer_62368/etc/net
+Create file /tmp/redox_installer_62368/etc/net/ip_subnet
+Create file parent /tmp/redox_installer_62368/usr/lib
+Create file /tmp/redox_installer_62368/usr/lib/os-release
+Create file parent /tmp/redox_installer_62368/etc
+Create symlink /tmp/redox_installer_62368/etc/os-release to ../usr/lib/os-release
+Create file parent /tmp/redox_installer_62368/etc/pkg.d
+Create file /tmp/redox_installer_62368/etc/pkg.d/50_redox
+Create directory /tmp/redox_installer_62368/usr
+Create directory /tmp/redox_installer_62368/usr/bin
+Create file parent /tmp/redox_installer_62368
+Create symlink /tmp/redox_installer_62368/bin to usr/bin
+Create directory /tmp/redox_installer_62368/usr/include
+Create file parent /tmp/redox_installer_62368
+Create symlink /tmp/redox_installer_62368/include to usr/include
+Create directory /tmp/redox_installer_62368/usr/lib
+Create file parent /tmp/redox_installer_62368
+Create symlink /tmp/redox_installer_62368/lib to usr/lib
+Create directory /tmp/redox_installer_62368/usr/libexec
+Create directory /tmp/redox_installer_62368/usr/share
+Create file parent /tmp/redox_installer_62368
+Create symlink /tmp/redox_installer_62368/share to usr/share
+Create directory /tmp/redox_installer_62368/var
+Create directory /tmp/redox_installer_62368/var/cache
+Create directory /tmp/redox_installer_62368/var/empty
+Create directory /tmp/redox_installer_62368/var/lib
+Create directory /tmp/redox_installer_62368/var/lock
+Create directory /tmp/redox_installer_62368/var/log
+Create directory /tmp/redox_installer_62368/var/run
+Create directory /tmp/redox_installer_62368/var/tmp
+Create file parent /tmp/redox_installer_62368/usr/lib/init.d
+Create file /tmp/redox_installer_62368/usr/lib/init.d/30_console_switch
+Create file parent /tmp/redox_installer_62368/usr/lib/init.d
+Create file /tmp/redox_installer_62368/usr/lib/init.d/40_pkg_trigger
+Create file parent /tmp/redox_installer_62368
+Create file /tmp/redox_installer_62368/filesystem.toml
+Create file parent /tmp/redox_installer_62368/usr/lib
+Append file /tmp/redox_installer_62368/usr/lib/os-release
+Create file parent /tmp/redox_installer_62368/etc/pkg
+Create file /tmp/redox_installer_62368/etc/pkg/id_ed25519.pub.toml
+ base bootloader ca-certificates coreutils extrautils ion kernel kibi libgcc libstdcxx netdb netutils pkgutils relibc userutils uutils uutils-grep uutils-procps[2KFetching: [18/18] bzip2 xz[2KFetching: [21/21][2KFetch complete.
+
+Packages to install:
+  + base
+  + bootloader
+  + bzip2
+  + ca-certificates
+  + coreutils
+  + extrautils
+  + ion
+  + kernel
+  + kibi
+  + libgcc
+  + libstdcxx
+  + netdb
+  + netutils
+  + pkgutils
+  + relibc
+  + userutils
+  + uutils
+  + uutils-grep
+  + uutils-procps
+  + xz
+
+  Download size:  110 MB
+  Install size:   110 MB
+
+[2KExtracting base[2KExtracting base [59/59]
+[2KExtracting bootloader[2KExtracting bootloader [1/2][2KExtracting bootloader [2/2]
+[2KExtracting bzip2[2KExtracting bzip2 [26/26]
+[2KExtracting ca-certificates[2KExtracting ca-certificates [52/509][2KExtracting ca-certificates [340/509][2KExtracting ca-certificates [509/509]
+[2KExtracting coreutils[2KExtracting coreutils [10/10]
+[2KExtracting extrautils[2KExtracting extrautils [16/16]
+[2KExtracting ion[2KExtracting ion [1/1]
+[2KExtracting kernel[2KExtracting kernel [1/1]
+[2KExtracting kibi[2KExtracting kibi [53/53]
+[2KExtracting libgcc[2KExtracting libgcc [2/2]
+[2KExtracting libstdcxx[2KExtracting libstdcxx [4/4]
+[2KExtracting netdb[2KExtracting netdb [4/4]
+[2KExtracting netutils[2KExtracting netutils [4/4]
+[2KExtracting pkgutils[2KExtracting pkgutils [1/1]
+[2KExtracting relibc[2KExtracting relibc [203/203]
+[2KExtracting userutils[2KExtracting userutils [14/14]
+[2KExtracting uutils[2KExtracting uutils [93/93]
+[2KExtracting uutils-grep[2KExtracting uutils-grep [1/1]
+[2KExtracting uutils-procps[2KExtracting uutils-procps [14/14]
+[2KExtracting xz[2KExtracting xz [65/65]
+Committing changes...
+[2KCommitting: [1082/1082]
+Commit done.
+Adding user nobody:
+	Password: unset
+	UID: 65534
+	GID: 65534
+	Name: nobody
+	Home: /nonexistent
+	Shell: /usr/bin/false
+Create directory /tmp/redox_installer_62368/nonexistent
+Create directory /tmp/redox_installer_62368/nonexistent/Desktop
+Create directory /tmp/redox_installer_62368/nonexistent/Documents
+Create directory /tmp/redox_installer_62368/nonexistent/Downloads
+Create directory /tmp/redox_installer_62368/nonexistent/Music
+Create directory /tmp/redox_installer_62368/nonexistent/Pictures
+Create directory /tmp/redox_installer_62368/nonexistent/Public
+Create directory /tmp/redox_installer_62368/nonexistent/Templates
+Create directory /tmp/redox_installer_62368/nonexistent/Videos
+Create directory /tmp/redox_installer_62368/nonexistent/.config
+Create directory /tmp/redox_installer_62368/nonexistent/.local
+Create directory /tmp/redox_installer_62368/nonexistent/.local/share
+Create directory /tmp/redox_installer_62368/nonexistent/.local/share/Trash
+Create directory /tmp/redox_installer_62368/nonexistent/.local/share/Trash/info
+Create file parent /tmp/redox_installer_62368/nonexistent/.config
+Create file /tmp/redox_installer_62368/nonexistent/.config/user-dirs.dirs
+Adding user root:
+	Password: set
+	UID: 0
+	GID: 0
+	Name: root
+	Home: /home/root
+	Shell: /usr/bin/ion
+Create directory /tmp/redox_installer_62368/home/root
+Adding user user:
+	Password: unset
+	UID: 65535
+	GID: 65535
+	Name: user
+	Home: /home/user
+	Shell: /usr/bin/ion
+Create directory /tmp/redox_installer_62368/home/user
+Create directory /tmp/redox_installer_62368/home/user/Desktop
+Create directory /tmp/redox_installer_62368/home/user/Documents
+Create directory /tmp/redox_installer_62368/home/user/Downloads
+Create directory /tmp/redox_installer_62368/home/user/Music
+Create directory /tmp/redox_installer_62368/home/user/Pictures
+Create directory /tmp/redox_installer_62368/home/user/Public
+Create directory /tmp/redox_installer_62368/home/user/Templates
+Create directory /tmp/redox_installer_62368/home/user/Videos
+Create directory /tmp/redox_installer_62368/home/user/.config
+Create directory /tmp/redox_installer_62368/home/user/.local
+Create directory /tmp/redox_installer_62368/home/user/.local/share
+Create directory /tmp/redox_installer_62368/home/user/.local/share/Trash
+Create directory /tmp/redox_installer_62368/home/user/.local/share/Trash/info
+Create file parent /tmp/redox_installer_62368/home/user/.config
+Create file /tmp/redox_installer_62368/home/user/.config/user-dirs.dirs
+Create file parent /tmp/redox_installer_62368/etc
+Create file /tmp/redox_installer_62368/etc/passwd
+Create file parent /tmp/redox_installer_62368/etc
+Create file /tmp/redox_installer_62368/etc/shadow
+Adding group nobody:
+	GID: 65534
+	Members: nobody
+Adding group root:
+	GID: 0
+	Members: root
+Adding group user:
+	GID: 65535
+	Members: user
+Adding group sudo:
+	GID: 1
+	Members: user
+Create file parent /tmp/redox_installer_62368/etc
+Create file /tmp/redox_installer_62368/etc/group
+mv build/aarch64/minimal/harddrive.img.partial build/aarch64/minimal/harddrive.img
+MAKE_EXIT:0
+ARM64_HASHES 2026-12-25T20:20:56Z
+total 89372
+drwxr-xr-x 2 root root      4096 Dec 25 20:20 .
+drwxr-xr-x 3 root root      4096 Dec 25 20:18 ..
+-rw-r--r-- 1 root root 268435456 Dec 25 20:20 harddrive.img
+-rw-r--r-- 1 root root         0 Dec 25 20:20 repo.tag
+3f577ddf1efa0970b1fb49eafb991f75ea41a26466af5ded915f305a1f9f2419  build/aarch64/minimal/harddrive.img
+ARM64_END 2026-12-25T20:20:56Z
+
+Script done on 2026-12-25 20:20:56+00:00 [COMMAND_EXIT_CODE="0"]

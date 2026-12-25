@@ -1,0 +1,16 @@
+=== ARM64 QEMU start 2026-12-25T20:21:25Z ===
+sccache not found in PATH
+env -u RUSTUP_TOOLCHAIN -u CC -u TARGET cargo build --manifest-path Cargo.toml --release --locked 
+    Finished `release` profile [optimized] target(s) in 0.45s
+mkdir -p build
+touch build/fstools.tag
+wget -O build/aarch64/minimal/raspi3bp_uboot.rom https://gitlab.redox-os.org/Ivan/redox_firmware/-/raw/main/platform/raspberry_pi/rpi3/u-boot-rpi-3-b-plus.bin
+--2026-12-25 20:21:26--  https://gitlab.redox-os.org/Ivan/redox_firmware/-/raw/main/platform/raspberry_pi/rpi3/u-boot-rpi-3-b-plus.bin
+Resolving gitlab.redox-os.org (gitlab.redox-os.org)... 104.21.47.114, 172.67.147.123
+Connecting to gitlab.redox-os.org (gitlab.redox-os.org)|104.21.47.114|:443... connected.
+HTTP request sent, awaiting response... 403 Forbidden
+2026-12-25 20:21:26 ERROR 403: Forbidden.
+
+make: *** [mk/qemu.mk:393: build/aarch64/minimal/raspi3bp_uboot.rom] Error 8
+QEMU_MAKE_EXIT:2
+=== end 2026-12-25T20:21:26Z ===

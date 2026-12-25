@@ -98,6 +98,12 @@ Unresolved assumptions (decision log):
 - Availability and price of Raspberry Pi 3 Model B+ in the target region are
   not checked.
 - Whether the `raspi3bp` QEMU target and `make qemu_raspi` work at the pinned
-  commit on our build container is NOT TESTED.
+  commit on our build container is NOT TESTED. (2026-12-25 pre-check: the
+  target is now `make qemu BOARD=raspi3bp`, not `make qemu_raspi`; it is
+  blocked by HTTP 403 on the external U-Boot firmware URL. Generic ARM64 QEMU
+  `virt` fails in the storage drivers before login. See
+  `docs/operations/m3-arm64-qemu-precheck.md`.)
 - Whether the external firmware repository is current and compatible with the
-  pinned commit is NOT TESTED.
+  pinned commit is NOT TESTED. (2026-12-25: `gitlab.redox-os.org/Ivan/redox_firmware`
+  returned HTTP 403 Forbidden for the `raspi3bp` U-Boot file; license and
+  maintenance remain unverified and ADR-012 review is still required.)
