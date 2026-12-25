@@ -13,7 +13,7 @@ Legend: `NOT STARTED`, `IN PROGRESS`, `PASS`, `FAIL`, `BLOCKED`, `NOT APPLICABLE
 | M1-01 | CI build succeeds | CI run URL/log | PASS (run 51794204093, 2026-12-25, https://github.com/spacesarmat/RustTVOS/actions/runs/51794204093) |
 | M1-02 | IPC smoke test succeeds | automated test output | PASS (2026-12-25): host wire test `ipc_smoke.rs` (7 tests) and real Redox IPC smoke test `scripts/redox-ipc-smoke.py` (pipe + `/scheme/file/etc/hostname` read in QEMU, log `docs/operations/logs/redox-ipc-smoke-20261225T155310Z-3c9b9cd.log`) |
 | M2-01 | Service crash isolation | integration test | PASS on host mock runner (2026-12-25): `service-supervisor` crash-isolation test, 4 tests; real Redox process isolation NOT TESTED |
-| M2-02 | Bounded restart/backoff | deterministic test | NOT STARTED |
+| M2-02 | Bounded restart/backoff | deterministic test | PASS on host logic (2026-12-25): pure restart tracker with logical time + crash/restart mock test, 10 supervisor tests; Redox process restart NOT TESTED |
 | M3-01 | ARM64 reference boot | serial log + board details | NOT STARTED |
 | M3-02 | Display/input/network basic I/O | hardware test report | NOT STARTED |
 | M4-01 | Compositor proof | video/measurement evidence | NOT STARTED |
@@ -212,3 +212,18 @@ Result: M0-02 PASS, M0-03 PASS. Environment deviation from `redox-build-environm
 - Result: 14 tests passed (3 `platform-contract` unit, 7 `ipc_smoke`, 2 `service-supervisor` unit, 2 `crash_isolation` integration), 0 failed; clippy exit 0; fmt exit 0.
 - Scope limit: this is a model test of supervisor logic with host threads. It does not prove OS-level process isolation in Redox. A Redox process runner adapter and a QEMU test are NOT TESTED and remain required for full M2-01 evidence. Restart policy and backoff are not implemented (M2-02).
 - Result: M2-01 moves to PASS on the host mock runner only, with the caveat above. CI run for commit `4b93e6b`: https://github.com/spacesarmat/RustTVOS/actions/runs/51817236067 (success).
+
+### 2026-12-25 — Bounded restart/backoff policy (M2-02, host)
+
+- Added `crates/core/service-supervisor/src/restart.rs` (module `restart`) with pure logic and no external dependencies:
+  - `RestartPolicy::new(max_restart_attempts, base_delay_ms, max_delay_ms)`: rejects zero attempts and max delay below base delay. `delay_ms(attempt)` doubles the base delay per 1-based attempt and caps at `max_delay_ms`; large attempt numbers saturate without overflow.
+  - `RestartTracker`: `record_failure(now_ms)` returns `RestartAfter { attempt, delay_ms, restart_at_ms }` up to the limit, then `Degraded { failures }`. `record_success()` resets the counter. `RestartDecision::is_due(now_ms)` checks the planned time; `Degraded` is never due.
+  - Time is supplied by the caller in milliseconds; there is no clock, thread or sleep inside the logic.
+- Mock runner moved to `crates/core/service-supervisor/tests/common/mod.rs` and now queues one task per start, so tests can model crash then successful restart. `crash_isolation.rs` uses the shared mock.
+- Integration test `crates/core/service-supervisor/tests/restart_backoff.rs`: service crashes at logical time 1000, decision is attempt 1 with 100 ms delay at 1100 ms (not due at 1099 ms, due at 1100 ms), restart starts and stays `Running`, `record_success()` resets the counter, service stops normally. Second test: with limit 2, decisions are 100 ms, 200 ms, then `Degraded` and no further retry.
+- Unit tests in `restart.rs` cover invalid policies, doubling and cap, overflow safety, bounded failures to degraded, reset on success, and due-time check.
+- Commands on host: `cargo test --locked --workspace`, `cargo clippy --locked --workspace --all-targets -- -D warnings`, `cargo fmt --all -- --check`.
+- Environment: Windows host (`x86_64-pc-windows-msvc`), `cargo 1.100.1`, `rustc 1.100.1`. Hardware/VM: desktop host, not QEMU, not Redox.
+- Result: 22 tests passed (3 `platform-contract` unit, 7 `ipc_smoke`, 8 `service-supervisor` unit, 2 `crash_isolation`, 2 `restart_backoff`), 0 failed; clippy exit 0; fmt exit 0.
+- Scope limit: the supervisor has no background timer loop yet. The caller (later a service or Redox adapter) must supply time and trigger the restart at `restart_at_ms`. Real process restart in Redox is NOT TESTED. Health reporting beyond `ServiceHealth` is not implemented.
+- Result: M2-02 moves to PASS for the deterministic host logic, with the caveat above.

@@ -3,101 +3,15 @@
 //! Uses a host-side mock runner built on `std::thread`. This is a model test
 //! of supervisor logic. It does not prove OS-level process isolation on Redox.
 
-use std::collections::BTreeMap;
-use std::panic::{AssertUnwindSafe, catch_unwind};
-use std::sync::atomic::{AtomicBool, Ordering};
-use std::sync::{Arc, Mutex};
-use std::thread::{self, JoinHandle};
+mod common;
+
+use std::sync::atomic::Ordering;
+use std::thread;
 use std::time::{Duration, Instant};
 
+use common::MockRunner;
 use platform_contract::service::{ServiceId, ServiceState};
-use service_supervisor::{RunnerError, RunnerStatus, ServiceRunner, Supervisor, SupervisorError};
-
-type Task = Box<dyn FnOnce(Arc<AtomicBool>) + Send + 'static>;
-
-struct SharedState {
-    status: Mutex<RunnerStatus>,
-    stop: Arc<AtomicBool>,
-}
-
-struct MockHandle {
-    shared: Arc<SharedState>,
-    join: Option<JoinHandle<()>>,
-}
-
-/// Host-side mock runner. One task runs on one thread.
-struct MockRunner {
-    tasks: BTreeMap<ServiceId, Task>,
-}
-
-impl MockRunner {
-    fn new() -> Self {
-        Self {
-            tasks: BTreeMap::new(),
-        }
-    }
-
-    fn add_task(&mut self, id: ServiceId, task: impl FnOnce(Arc<AtomicBool>) + Send + 'static) {
-        self.tasks.insert(id, Box::new(task));
-    }
-}
-
-impl ServiceRunner for MockRunner {
-    type Handle = MockHandle;
-
-    fn start(&mut self, id: &ServiceId) -> Result<Self::Handle, RunnerError> {
-        let Some(task) = self.tasks.remove(id) else {
-            return Err(RunnerError::new("no mock task registered"));
-        };
-        let shared = Arc::new(SharedState {
-            status: Mutex::new(RunnerStatus::Running),
-            stop: Arc::new(AtomicBool::new(false)),
-        });
-        let thread_shared = Arc::clone(&shared);
-        let thread_stop = Arc::clone(&shared.stop);
-        let join = thread::Builder::new()
-            .name(format!("mock-{id}"))
-            .spawn(move || {
-                let outcome = catch_unwind(AssertUnwindSafe(|| task(thread_stop)));
-                let mut status = match thread_shared.status.lock() {
-                    Ok(guard) => guard,
-                    Err(poisoned) => poisoned.into_inner(),
-                };
-                match outcome {
-                    Ok(()) => {
-                        if *status == RunnerStatus::Running {
-                            *status = RunnerStatus::Exited;
-                        }
-                    }
-                    Err(_) => {
-                        *status = RunnerStatus::Crashed("service task panicked".to_string());
-                    }
-                }
-            })
-            .map_err(|error| RunnerError::new(error.to_string()))?;
-        Ok(MockHandle {
-            shared,
-            join: Some(join),
-        })
-    }
-
-    fn status(&mut self, _id: &ServiceId, handle: &Self::Handle) -> RunnerStatus {
-        match handle.shared.status.lock() {
-            Ok(status) => status.clone(),
-            Err(poisoned) => poisoned.into_inner().clone(),
-        }
-    }
-
-    fn stop(&mut self, _id: &ServiceId, handle: Self::Handle) -> Result<(), RunnerError> {
-        handle.shared.stop.store(true, Ordering::SeqCst);
-        let mut handle = handle;
-        if let Some(join) = handle.join.take() {
-            join.join()
-                .map_err(|_| RunnerError::new("mock service thread panicked"))?;
-        }
-        Ok(())
-    }
-}
+use service_supervisor::{Supervisor, SupervisorError};
 
 fn health_state(
     supervisor: &Supervisor<MockRunner>,

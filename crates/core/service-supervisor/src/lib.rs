@@ -5,7 +5,10 @@
 //! contains no OS-specific calls. A platform adapter (host mock or Redox
 //! process runner) implements `ServiceRunner`.
 //!
-//! Restart policy and backoff are not part of this crate yet (M2-02).
+//! Restart policy and backoff are pure logic in the `restart` module; the
+//! supervisor does not run a timer loop yet.
+
+pub mod restart;
 
 use std::collections::BTreeMap;
 use std::fmt;
