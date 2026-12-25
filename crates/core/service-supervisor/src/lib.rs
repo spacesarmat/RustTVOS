@@ -1,12 +1,13 @@
 //! Platform-independent service supervisor.
 //!
-//! The supervisor keeps lifecycle state for a set of services. It starts and
-//! stops them through the `ServiceRunner` boundary and records failures. It
-//! contains no OS-specific calls. A platform adapter (host mock or Redox
+//! The supervisor keeps lifecycle state and health for a set of services. It
+//! starts and stops them through the `ServiceRunner` boundary, records
+//! failures and applies the bounded restart/backoff policy from `restart`.
+//! It contains no OS-specific calls. A platform adapter (host mock or Redox
 //! process runner) implements `ServiceRunner`.
 //!
-//! Restart policy and backoff are pure logic in the `restart` module; the
-//! supervisor does not run a timer loop yet.
+//! The supervisor has no timer loop. The caller supplies time in milliseconds
+//! to `refresh` and starts the service again when `restart_decision` is due.
 
 pub mod restart;
 
@@ -14,6 +15,7 @@ use std::collections::BTreeMap;
 use std::fmt;
 
 use platform_contract::service::{ServiceHealth, ServiceId, ServiceState};
+use restart::{RestartDecision, RestartPolicy, RestartTracker};
 
 /// Outcome of one status check of a running service.
 #[derive(Debug, Clone, PartialEq, Eq)]
@@ -87,19 +89,44 @@ impl std::error::Error for SupervisorError {}
 struct ServiceRecord<H> {
     handle: Option<H>,
     health: ServiceHealth,
+    restart_tracker: Option<RestartTracker>,
+    restart_decision: Option<RestartDecision>,
 }
 
-/// Supervisor of service lifecycle state.
+impl<H> ServiceRecord<H> {
+    fn attempts_used(&self) -> u32 {
+        self.restart_tracker
+            .as_ref()
+            .map(RestartTracker::attempts_used)
+            .unwrap_or(0)
+    }
+}
+
+/// Supervisor of service lifecycle state and health.
 pub struct Supervisor<R: ServiceRunner> {
     runner: R,
     services: BTreeMap<ServiceId, ServiceRecord<R::Handle>>,
+    restart_policy: Option<RestartPolicy>,
 }
 
 impl<R: ServiceRunner> Supervisor<R> {
+    /// Create a supervisor without a restart policy.
+    ///
+    /// Failures are recorded as `Failed` with zero restart attempts.
     pub fn new(runner: R) -> Self {
         Self {
             runner,
             services: BTreeMap::new(),
+            restart_policy: None,
+        }
+    }
+
+    /// Create a supervisor that applies `policy` to every registered service.
+    pub fn with_restart_policy(runner: R, policy: RestartPolicy) -> Self {
+        Self {
+            runner,
+            services: BTreeMap::new(),
+            restart_policy: Some(policy),
         }
     }
 
@@ -112,6 +139,8 @@ impl<R: ServiceRunner> Supervisor<R> {
             ServiceRecord {
                 handle: None,
                 health: ServiceHealth::stopped(),
+                restart_tracker: self.restart_policy.map(RestartTracker::new),
+                restart_decision: None,
             },
         );
         Ok(())
@@ -126,13 +155,18 @@ impl<R: ServiceRunner> Supervisor<R> {
         match self.runner.start(id) {
             Ok(handle) => {
                 record.handle = Some(handle);
+                // A start clears the pending restart action but keeps the
+                // failure sequence. The sequence resets on a normal exit, on
+                // stop, or through `reset_failures`.
+                record.restart_decision = None;
                 record.health = ServiceHealth::running();
                 Ok(())
             }
             Err(error) => {
                 let reason = error.to_string();
+                let attempts = record.attempts_used();
                 record.handle = None;
-                record.health = ServiceHealth::failed(reason.clone());
+                record.health = ServiceHealth::failed(reason.clone(), attempts);
                 Err(SupervisorError::StartFailed {
                     id: id.clone(),
                     reason,
@@ -142,7 +176,15 @@ impl<R: ServiceRunner> Supervisor<R> {
     }
 
     /// Check one service and update its health record.
-    pub fn refresh(&mut self, id: &ServiceId) -> Result<ServiceState, SupervisorError> {
+    ///
+    /// `now_ms` is the caller-supplied logical time. A crash advances the
+    /// restart tracker and sets `restart_decision`; when the policy limit is
+    /// reached the service health becomes `Degraded`.
+    pub fn refresh(
+        &mut self,
+        id: &ServiceId,
+        now_ms: u64,
+    ) -> Result<ServiceState, SupervisorError> {
         let record = self
             .services
             .get_mut(id)
@@ -156,11 +198,27 @@ impl<R: ServiceRunner> Supervisor<R> {
             }
             RunnerStatus::Exited => {
                 record.handle = None;
+                record.restart_decision = None;
                 record.health = ServiceHealth::stopped();
             }
             RunnerStatus::Crashed(reason) => {
                 record.handle = None;
-                record.health = ServiceHealth::failed(reason);
+                if let Some(tracker) = record.restart_tracker.as_mut() {
+                    let decision = tracker.record_failure(now_ms);
+                    let attempts = tracker.attempts_used();
+                    record.restart_decision = Some(decision);
+                    record.health = match decision {
+                        RestartDecision::RestartAfter { .. } => {
+                            ServiceHealth::failed(reason, attempts)
+                        }
+                        RestartDecision::Degraded { .. } => {
+                            ServiceHealth::degraded(reason, attempts)
+                        }
+                    };
+                } else {
+                    record.restart_decision = None;
+                    record.health = ServiceHealth::failed(reason, 0);
+                }
             }
         }
         Ok(record.health.state)
@@ -173,23 +231,59 @@ impl<R: ServiceRunner> Supervisor<R> {
             .ok_or_else(|| SupervisorError::UnknownService(id.clone()))
     }
 
+    /// Reset the failure sequence of a service.
+    ///
+    /// Call this after the service has been observed healthy for long enough.
+    /// Health state is not changed; it updates on the next `refresh`.
+    pub fn reset_failures(&mut self, id: &ServiceId) -> Result<(), SupervisorError> {
+        let record = self
+            .services
+            .get_mut(id)
+            .ok_or_else(|| SupervisorError::UnknownService(id.clone()))?;
+        if let Some(tracker) = record.restart_tracker.as_mut() {
+            tracker.record_success();
+        }
+        record.restart_decision = None;
+        Ok(())
+    }
+
+    /// Planned restart action for a service, if any.
+    ///
+    /// Set after a crash when a restart policy is configured. Cleared on a
+    /// successful start, on stop and on normal exit.
+    pub fn restart_decision(
+        &self,
+        id: &ServiceId,
+    ) -> Result<Option<RestartDecision>, SupervisorError> {
+        self.services
+            .get(id)
+            .map(|record| record.restart_decision)
+            .ok_or_else(|| SupervisorError::UnknownService(id.clone()))
+    }
+
     pub fn stop(&mut self, id: &ServiceId) -> Result<(), SupervisorError> {
         let record = self
             .services
             .get_mut(id)
             .ok_or_else(|| SupervisorError::UnknownService(id.clone()))?;
         let Some(handle) = record.handle.take() else {
+            record.restart_decision = None;
             record.health = ServiceHealth::stopped();
             return Ok(());
         };
         match self.runner.stop(id, handle) {
             Ok(()) => {
+                if let Some(tracker) = record.restart_tracker.as_mut() {
+                    tracker.record_success();
+                }
+                record.restart_decision = None;
                 record.health = ServiceHealth::stopped();
                 Ok(())
             }
             Err(error) => {
                 let reason = error.to_string();
-                record.health = ServiceHealth::failed(reason.clone());
+                let attempts = record.attempts_used();
+                record.health = ServiceHealth::failed(reason.clone(), attempts);
                 Err(SupervisorError::StopFailed {
                     id: id.clone(),
                     reason,
@@ -233,6 +327,10 @@ mod tests {
             supervisor.health(&id),
             Err(SupervisorError::UnknownService(_))
         ));
+        assert!(matches!(
+            supervisor.restart_decision(&id),
+            Err(SupervisorError::UnknownService(_))
+        ));
     }
 
     #[test]
@@ -250,5 +348,28 @@ mod tests {
         };
         assert_eq!(health.state, ServiceState::Failed);
         assert_eq!(health.last_failure.as_deref(), Some("spawn failed"));
+        assert_eq!(health.restart_attempts, 0);
+        assert_eq!(supervisor.restart_decision(&id), Ok(None));
+    }
+
+    #[test]
+    fn start_failure_keeps_attempts_used() {
+        let policy = match RestartPolicy::new(3, 100, 500) {
+            Ok(policy) => policy,
+            Err(error) => panic!("valid policy rejected: {error}"),
+        };
+        let mut supervisor = Supervisor::with_restart_policy(FailingRunner, policy);
+        let id = ServiceId::new("broken");
+        assert!(supervisor.register(id.clone()).is_ok());
+        assert!(matches!(
+            supervisor.start(&id),
+            Err(SupervisorError::StartFailed { .. })
+        ));
+        let health = match supervisor.health(&id) {
+            Ok(health) => health,
+            Err(error) => panic!("health query failed: {error}"),
+        };
+        assert_eq!(health.state, ServiceState::Failed);
+        assert_eq!(health.restart_attempts, 0);
     }
 }

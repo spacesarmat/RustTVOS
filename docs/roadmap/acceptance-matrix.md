@@ -13,7 +13,7 @@ Legend: `NOT STARTED`, `IN PROGRESS`, `PASS`, `FAIL`, `BLOCKED`, `NOT APPLICABLE
 | M1-01 | CI build succeeds | CI run URL/log | PASS (run 51794204093, 2026-12-25, https://github.com/spacesarmat/RustTVOS/actions/runs/51794204093) |
 | M1-02 | IPC smoke test succeeds | automated test output | PASS (2026-12-25): host wire test `ipc_smoke.rs` (7 tests) and real Redox IPC smoke test `scripts/redox-ipc-smoke.py` (pipe + `/scheme/file/etc/hostname` read in QEMU, log `docs/operations/logs/redox-ipc-smoke-20261225T155310Z-3c9b9cd.log`) |
 | M2-01 | Service crash isolation | integration test | PASS on host mock runner (2026-12-25): `service-supervisor` crash-isolation test, 4 tests; real Redox process isolation NOT TESTED |
-| M2-02 | Bounded restart/backoff | deterministic test | PASS on host logic (2026-12-25): pure restart tracker with logical time + crash/restart mock test, 10 supervisor tests; Redox process restart NOT TESTED |
+| M2-02 | Bounded restart/backoff | deterministic test | PASS on host logic (2026-12-25): restart tracker with logical time, supervisor health (`Degraded`, restart attempts, failure reason), 12 supervisor tests; Redox process restart NOT TESTED |
 | M3-01 | ARM64 reference boot | serial log + board details | NOT STARTED |
 | M3-02 | Display/input/network basic I/O | hardware test report | NOT STARTED |
 | M4-01 | Compositor proof | video/measurement evidence | NOT STARTED |
@@ -227,3 +227,17 @@ Result: M0-02 PASS, M0-03 PASS. Environment deviation from `redox-build-environm
 - Result: 22 tests passed (3 `platform-contract` unit, 7 `ipc_smoke`, 8 `service-supervisor` unit, 2 `crash_isolation`, 2 `restart_backoff`), 0 failed; clippy exit 0; fmt exit 0.
 - Scope limit: the supervisor has no background timer loop yet. The caller (later a service or Redox adapter) must supply time and trigger the restart at `restart_at_ms`. Real process restart in Redox is NOT TESTED. Health reporting beyond `ServiceHealth` is not implemented.
 - Result: M2-02 moves to PASS for the deterministic host logic, with the caveat above.
+
+### 2026-12-25 — Health reporting linked to supervisor
+
+- `ServiceState` in `platform-contract` now has `Degraded`. `ServiceHealth` now has `restart_attempts: u32` next to `state` and `last_failure`; constructors `failed(reason, restart_attempts)` and `degraded(reason, restart_attempts)` added. Contract unit tests updated for failure reason, attempts and degraded state.
+- Supervisor integration (`crates/core/service-supervisor/src/lib.rs`):
+  - `Supervisor::with_restart_policy(runner, policy)` gives every registered service a `RestartTracker`; `Supervisor::new(runner)` stays without a policy.
+  - `refresh(id, now_ms)` now takes caller-supplied time. On a crash it records the failure in the tracker and sets `restart_decision`: health becomes `Failed` with the failure reason and attempts used, or `Degraded` with reason and attempts when the limit is reached. Normal exit clears the decision and resets the failure sequence.
+  - `start` clears the pending restart decision and keeps the failure sequence; the sequence resets on normal exit, manual `stop`, or `Supervisor::reset_failures(id)` (caller observed the service healthy).
+  - `restart_decision(id)` returns the planned `RestartAfter` or `Degraded` decision for the caller to act on.
+- Tests: `restart_backoff.rs` rewritten for integrated supervisor health and decision checks: one crash shows `Failed` with reason and 1 attempt, restart at due time shows `Running`, stop shows `Stopped`; repeated crashes with limit 2 give attempts 1, 2, then `Degraded` with reason, 2 attempts and `Degraded { failures: 3 }`; a reset test proves the next crash starts again from attempt 1. `crash_isolation.rs` updated for the new `refresh` signature and asserts 0 restart attempts without a policy. Total 25 tests.
+- Commands on host: `cargo test --locked --workspace`, `cargo clippy --locked --workspace --all-targets -- -D warnings`, `cargo fmt --all -- --check`.
+- Environment: Windows host (`x86_64-pc-windows-msvc`), `cargo 1.100.1`, `rustc 1.100.1`. Hardware/VM: desktop host, not QEMU, not Redox.
+- Result: 25 tests passed (4 `platform-contract` unit, 7 `ipc_smoke`, 9 `service-supervisor` unit, 2 `crash_isolation`, 3 `restart_backoff`), 0 failed; clippy passed; fmt passed.
+- Scope limit: still no timer loop and no Redox process runner. The failure sequence resets only on normal exit, manual stop, or explicit `reset_failures`; automatic reset after a stability window is NOT implemented.

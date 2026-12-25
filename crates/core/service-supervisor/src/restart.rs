@@ -133,6 +133,13 @@ impl RestartTracker {
     pub fn consecutive_failures(&self) -> u32 {
         self.consecutive_failures
     }
+
+    /// Restart attempts used in the current failure sequence, capped at the
+    /// policy limit. Zero means no active failure sequence.
+    pub fn attempts_used(&self) -> u32 {
+        self.consecutive_failures
+            .min(self.policy.max_restart_attempts)
+    }
 }
 
 #[cfg(test)]
@@ -191,9 +198,11 @@ mod tests {
                 }
             );
         }
+        assert_eq!(tracker.attempts_used(), 5);
         let decision = tracker.record_failure(1000);
         assert_eq!(decision, RestartDecision::Degraded { failures: 6 });
         assert_eq!(tracker.consecutive_failures(), 6);
+        assert_eq!(tracker.attempts_used(), 5);
     }
 
     #[test]

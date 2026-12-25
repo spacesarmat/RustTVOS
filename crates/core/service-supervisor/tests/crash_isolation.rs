@@ -54,7 +54,7 @@ fn crash_of_one_service_does_not_affect_other_services() {
 
     let deadline = Instant::now() + Duration::from_secs(5);
     loop {
-        let state = match supervisor.refresh(&crashing) {
+        let state = match supervisor.refresh(&crashing, 0) {
             Ok(state) => state,
             Err(error) => panic!("refresh failed: {error}"),
         };
@@ -70,8 +70,12 @@ fn crash_of_one_service_does_not_affect_other_services() {
     let (crashing_state, crashing_failure) = health_state(&supervisor, &crashing);
     assert_eq!(crashing_state, ServiceState::Failed);
     assert_eq!(crashing_failure.as_deref(), Some("service task panicked"));
+    assert_eq!(
+        supervisor.health(&crashing).map(|h| h.restart_attempts),
+        Ok(0)
+    );
 
-    let healthy_state = match supervisor.refresh(&healthy) {
+    let healthy_state = match supervisor.refresh(&healthy, 0) {
         Ok(state) => state,
         Err(error) => panic!("refresh failed for healthy service: {error}"),
     };
@@ -91,7 +95,7 @@ fn crash_of_one_service_does_not_affect_other_services() {
     }
     let deadline = Instant::now() + Duration::from_secs(5);
     loop {
-        let state = match supervisor.refresh(&later) {
+        let state = match supervisor.refresh(&later, 0) {
             Ok(state) => state,
             Err(error) => panic!("refresh failed for later service: {error}"),
         };
