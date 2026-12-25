@@ -11,7 +11,7 @@
 3. `docs/knowledge/AGENTS.md`
 4. `docs/architecture/overview.md`
 5. `docs/architecture/platform-boundaries.md`
-6. ADR-001 through ADR-012 as relevant
+6. ADR-001 through ADR-013 as relevant
 7. `docs/specifications/` relevant specification
 8. `docs/roadmap/phase-plan.md`
 9. `docs/roadmap/acceptance-matrix.md`
@@ -33,7 +33,7 @@ Create a verifiable Redox-based Smart TV reference platform, then evaluate wheth
 | Area | State |
 |---|---|
 | Architecture concept | Drafted |
-| ADR baseline | Drafted; requires owner review |
+| ADR baseline | ADR-000 to ADR-012 PROPOSED; ADR-013 ACCEPTED 2026-12-25 |
 | Rust workspace | Scaffold only; `cargo test` passes on host (8 tests, 2026-12-25) |
 | CI | GitHub Actions workflow active; first run passed 2026-12-25 (M1-01) |
 | Redox build | Built 2026-12-25 from commit `3c9b9cd` in upstream CI container (M0-02 PASS) |
@@ -46,4 +46,4 @@ Create a verifiable Redox-based Smart TV reference platform, then evaluate wheth
 
 ## First milestone
 
-M0: architecture and feasibility. Deliver a Redox QEMU build/boot proof, a candidate ARM64 board, and a per-model Samsung TV feasibility dossier before any TV flashing work.
+M0: architecture and feasibility. **Exit gate closed 2026-12-25**: Redox QEMU build/boot proof (M0-02, M0-03), candidate ARM64 board (M0-04), per-model Samsung TV feasibility dossier (M0-05, M0-06) and no open architecture contradiction (ADR-013). Next phase: M1.

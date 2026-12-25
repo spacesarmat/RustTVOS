@@ -155,3 +155,12 @@ Result: M0-02 PASS, M0-03 PASS. Environment deviation from `redox-build-environm
 - CI run: https://github.com/spacesarmat/RustTVOS/actions/runs/51806474475 — success (`ubuntu-latest`: `cargo test --locked --workspace`, clippy, fmt).
 - Scope limit: this test exercises the serialized contract boundary on the host. It does not open a Redox Scheme, socket or process channel. A real Redox IPC smoke test stays NOT TESTED and must be added before M1 can be called complete.
 - Result: M1-02 moves to PASS for the contract wire-boundary test only, with the caveat above.
+
+### 2026-12-25 — ADR-013 accepted; M0 exit gate closed
+
+- Added `docs/adr/ADR-013-redox-build-container.md` (Status ACCEPTED, decision date 2026-12-25, owner @spacesarmat).
+- Pinned build image by digest: `docker.io/redoxos/redox-base-x86_64@sha256:2c5df10bb52f2163e5647e7f0f514aa191a2662cb4c43b7c199e6b1fda041469`.
+- Two paths recorded for the same image: rootless Podman on Linux (upstream-recommended, NOT TESTED by this project) and Docker Desktop on Windows/WSL2 (verified, used for M0-02/M0-03 evidence). Build tree must live on a Linux filesystem; Windows bind mount forbidden for recorded evidence.
+- Updated `docs/operations/redox-build-environment.md`: status ACCEPTED, pinned digest, section 6a container commands (Docker/Podman), section 6b native Podman path, section 8 host state, section 10 recorded run. `docs/knowledge/README_FIRST.md` updated (M0 exit gate closed, ADR-013 in reading list).
+- M0 exit gate check: Redox QEMU boot evidence (M0-03), ARM64 board choice (M0-04), model-specific risk register (M0-05, M0-06), no unresolved architecture contradiction (paths fixed in `AGENTS.md`; build procedure mismatch resolved by ADR-013). **M0 exit gate: CLOSED 2026-12-25.**
+- Next phase: M1.
