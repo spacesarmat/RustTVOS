@@ -10,7 +10,7 @@ Legend: `NOT STARTED`, `IN PROGRESS`, `PASS`, `FAIL`, `BLOCKED`, `NOT APPLICABLE
 | M0-04 | ARM64 reference board selected | board datasheet + support analysis | NOT STARTED |
 | M0-05 | Three Samsung models profiled | completed hardware profiles | NOT STARTED |
 | M0-06 | Recovery status determined per model | vendor evidence + reviewed procedure | NOT STARTED |
-| M1-01 | CI build succeeds | CI run URL/log | IN PROGRESS (local `cargo test` passed 2026-12-25; workflow `.github/workflows/ci.yml` added, no CI run yet) |
+| M1-01 | CI build succeeds | CI run URL/log | PASS (run 51794204093, 2026-12-25, https://github.com/spacesarmat/RustTVOS/actions/runs/51794204093) |
 | M1-02 | IPC smoke test succeeds | automated test output | NOT STARTED |
 | M2-01 | Service crash isolation | integration test | NOT STARTED |
 | M2-02 | Bounded restart/backoff | deterministic test | NOT STARTED |
@@ -48,3 +48,12 @@ A criterion requiring runtime or hardware evidence cannot pass by code inspectio
 - `Cargo.lock` is kept in the repository for reproducible dependency resolution.
 - CI workflow added at `.github/workflows/ci.yml` (GitHub Actions, `ubuntu-latest`): `cargo test --locked --workspace`, `cargo clippy --locked --workspace --all-targets -- -D warnings`, `cargo fmt --all -- --check`.
 - No CI run has happened: the folder is not a Git repository and has no remote. M1-01 cannot pass until a run URL exists.
+
+### 2026-12-25 — First CI run (GitHub Actions, ubuntu-latest)
+
+- Push: branch `main` pushed to `https://github.com/spacesarmat/RustTVOS` (commits `5653312`, `5795c57`).
+- Run: https://github.com/spacesarmat/RustTVOS/actions/runs/51794204093 — status PASS, job `test` finished in 20s.
+- Steps that passed: `actions/checkout@v4`, `dtolnay/rust-toolchain` (Rust 1.100.1), `cargo test --locked --workspace`, `cargo clippy --locked --workspace --all-targets -- -D warnings`, `cargo fmt --all -- --check`.
+- Target triple of the runner: Linux x86_64 (`ubuntu-latest`). This is not Redox and not QEMU.
+- Result: M1-01 moves to PASS. M0-03 (Redox boots in QEMU) stays NOT STARTED.
+- Note: runner shows one warning — `actions/checkout@v4` targets Node.js 20, which is deprecated; the run still passes.

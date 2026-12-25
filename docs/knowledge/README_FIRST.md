@@ -35,7 +35,7 @@ Create a verifiable Redox-based Smart TV reference platform, then evaluate wheth
 | Architecture concept | Drafted |
 | ADR baseline | Drafted; requires owner review |
 | Rust workspace | Scaffold only; `cargo test` passes on host (2026-12-25) |
-| CI | Workflow drafted (`.github/workflows/ci.yml`); not yet run |
+| CI | GitHub Actions workflow active; first run passed 2026-12-25 (M1-01) |
 | Redox build | Not performed |
 | QEMU boot | Not tested |
 | ARM64 board | Not selected |
