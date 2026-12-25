@@ -34,6 +34,34 @@ accessed 2026-12-25.
   is not supported; a reset does not change firmware. A factory reset is not a
   firmware rollback.
 
+## Recovery status (M0-06, 2026-12-25)
+
+All three models: `RECOVERY_UNKNOWN`. No third-party or vendor-authorized method
+to restore factory Tizen after replacing the OS is documented.
+
+Sources checked per model:
+
+| Model | Samsung support page | What it offers |
+|---|---|---|
+| UE55JU6400 | `samsung.com/ie/support/model/UE55JU6400KXXN` | USB upgrade file, `2015_TV_Firmware_Upgrade_Instruction_T-HKMDEUC.pdf` |
+| UE55NU8000 | `samsung.com/uk/support/model/UE55NU8000TXXU`, `samsung.com/ie/support/model/UE55NU8009TXZG` | USB upgrade file 1341.2 (2024-02-15), `2018_TV_Firmware_Upgrade_Instruction_T-KTM2DEUC.pdf` |
+| QE55Q80T | `samsung.com/uk/support/model/QE55Q80TATXXU` | User manual, reset and cold-boot articles |
+
+Common source: Samsung Developer Smart TV FAQ
+(https://developer.samsung.com/smarttv/develop/faq/device-information-and-firmware.html),
+accessed 2026-12-25:
+
+- Q8: forcing firmware updates is not supported.
+- Q9: firmware downgrade is not supported for security reasons.
+- Q10: factory reset restores settings and changes the DUID; it does not change firmware.
+
+Why `RECOVERY_UNKNOWN` and not `RECOVERY_UNAVAILABLE`: Samsung support offers
+only forward upgrade files. Samsung service centers likely have internal tools,
+but no public, model-specific procedure has been reviewed or tested. Per
+`recovery-and-rollback.md`, neither value permits installation on a retail TV.
+A model can change to a verified recovery state only after a documented,
+model-matched, witnessed test on a sacrificial device.
+
 ## Known gaps
 
 Low-level fields (SoC, RAM, storage, boot chain, Secure Boot, DRM, recovery)

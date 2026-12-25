@@ -42,7 +42,7 @@ Create a verifiable Redox-based Smart TV reference platform, then evaluate wheth
 | Tizen model matrix | 3 models profiled (RESEARCH_ONLY, 2026-12-25); low-level fields mostly UNKNOWN |
 | Tizen API conformance | Not implemented |
 | TV hardware port | Not started |
-| Rollback path | Unproven; per-model gate required |
+| Rollback path | Unproven; 3 profiled models `RECOVERY_UNKNOWN` (M0-06); install blocked |
 
 ## First milestone
 

@@ -9,7 +9,7 @@ Legend: `NOT STARTED`, `IN PROGRESS`, `PASS`, `FAIL`, `BLOCKED`, `NOT APPLICABLE
 | M0-03 | Redox boots in QEMU | boot log + test result | PASS (3 of 3 boots reached `redox login:`, 2026-12-25; logs `docs/operations/logs/redox-qemu-boot-*.log`; TCG in Docker container, not KVM) |
 | M0-04 | ARM64 reference board selected | board datasheet + support analysis | PASS (Raspberry Pi 3 Model B+, Redox board id `raspi3bp`; `docs/operations/m0-04-reference-board.md`, 2026-12-25; not booted yet) |
 | M0-05 | Three Samsung models profiled | completed hardware profiles | IN PROGRESS (3 models in `docs/compatibility/samsung-tv-matrix.csv`, status RESEARCH_ONLY, 2026-12-25; SoC, RAM, storage, boot chain, Secure Boot, DRM and recovery still UNKNOWN) |
-| M0-06 | Recovery status determined per model | vendor evidence + reviewed procedure | NOT STARTED |
+| M0-06 | Recovery status determined per model | vendor evidence + reviewed procedure | PASS (all 3 models `RECOVERY_UNKNOWN`; Samsung FAQ Q8/Q9/Q10 + per-model support pages checked 2026-12-25; install not allowed on any model) |
 | M1-01 | CI build succeeds | CI run URL/log | PASS (run 51794204093, 2026-12-25, https://github.com/spacesarmat/RustTVOS/actions/runs/51794204093) |
 | M1-02 | IPC smoke test succeeds | automated test output | NOT STARTED |
 | M2-01 | Service crash isolation | integration test | NOT STARTED |
@@ -118,3 +118,14 @@ Result: M0-02 PASS, M0-03 PASS. Environment deviation from `redox-build-environm
 - Samsung Developer FAQ checked (accessed 2026-12-25): firmware downgrade unsupported, forced update unsupported, reset does not change firmware. All three rows record `factory_recovery=UNKNOWN`.
 - Gaps: SoC (except UE55JU6400 third-party claim), CPU arch, GPU, RAM, storage, boot chain, Secure Boot, hardware decode, DRM, remote (models 1 and 3) and recovery stay UNKNOWN. No device was touched.
 - Result: M0-05 stays IN PROGRESS. It moves to PASS only when the owner accepts the gaps as documented research limits or orders deeper per-model research.
+
+### 2026-12-25 — Recovery status per Samsung model (M0-06)
+
+- Checked Samsung support pages for UE55JU6400K (IE), UE55NU8000T (UK) and UE55NU8009T (IE), and QE55Q80TAT (UK), plus the Samsung Developer Smart TV FAQ (Q8, Q9, Q10).
+- UE55JU6400 and UE55NU8000 support pages offer only USB firmware upgrade files and "Firmware Update User Manual" PDFs for newer firmware. QE55Q80T page offers user manuals and reset articles.
+- Samsung FAQ: forced firmware update unsupported (Q8), firmware downgrade unsupported (Q9), factory reset changes settings and DUID but does not change firmware (Q10).
+- Result per model: `factory_recovery=RECOVERY_UNKNOWN` for UE55JU6400, UE55NU8000 and QE55Q80T. No vendor-authorized restore-to-factory procedure is public or verified; service-center tools are not documented for third parties.
+- `docs/compatibility/samsung-tv-matrix.csv` updated: `factory_recovery` column, `recovery_evidence` with sources, notes.
+- `docs/compatibility/README.md`: added recovery section with sources and the reason for `RECOVERY_UNKNOWN` over `RECOVERY_UNAVAILABLE`.
+- No device was modified. Installation stays blocked on all three models.
+- Result: M0-06 moves to PASS (status determined). This is not a recovery capability.
