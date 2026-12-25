@@ -152,4 +152,6 @@ Result: M0-02 PASS, M0-03 PASS. Environment deviation from `redox-build-environm
 - Commands on host: `cargo test --locked --workspace`, `cargo clippy --locked --workspace --all-targets -- -D warnings`, `cargo fmt --all -- --check`.
 - Environment: Windows host (`x86_64-pc-windows-msvc`), `cargo 1.100.1`, `rustc 1.100.1`, workspace toolchain `1.100.1`.
 - Result: 8 tests passed (1 unit in `platform-contract`, 7 in `ipc_smoke`), 0 failed; clippy exit 0; fmt exit 0.
+- CI run: https://github.com/spacesarmat/RustTVOS/actions/runs/51806474475 — success (`ubuntu-latest`: `cargo test --locked --workspace`, clippy, fmt).
 - Scope limit: this test exercises the serialized contract boundary on the host. It does not open a Redox Scheme, socket or process channel. A real Redox IPC smoke test stays NOT TESTED and must be added before M1 can be called complete.
+- Result: M1-02 moves to PASS for the contract wire-boundary test only, with the caveat above.
