@@ -4,7 +4,7 @@ Legend: `NOT STARTED`, `IN PROGRESS`, `PASS`, `FAIL`, `BLOCKED`, `NOT APPLICABLE
 
 | ID | Requirement | Evidence required | Initial status |
 |---|---|---|---|
-| M0-01 | Redox source revision pinned | commit hash + license | NOT STARTED |
+| M0-01 | Redox source revision pinned | commit hash + license | PASS (redox-os/redox `3c9b9cd92e35d5f8ff71b3ae5ab0c4b97cd6687b`, MIT, accessed 2026-12-25) |
 | M0-02 | Reproducible build environment | setup doc + build log | NOT STARTED |
 | M0-03 | Redox boots in QEMU | boot log + test result | NOT STARTED |
 | M0-04 | ARM64 reference board selected | board datasheet + support analysis | NOT STARTED |
@@ -57,3 +57,11 @@ A criterion requiring runtime or hardware evidence cannot pass by code inspectio
 - Target triple of the runner: Linux x86_64 (`ubuntu-latest`). This is not Redox and not QEMU.
 - Result: M1-01 moves to PASS. M0-03 (Redox boots in QEMU) stays NOT STARTED.
 - Note: runner shows one warning — `actions/checkout@v4` targets Node.js 20, which is deprecated; the run still passes.
+
+### 2026-12-25 — Project licenses and Redox source pin (M0-01)
+
+- Added `LICENSE` (MIT) and `LICENSE-APACHE` (Apache License 2.0 text from https://www.apache.org/licenses/LICENSE-2.0.txt), matching `license = "MIT OR Apache-2.0"` in `Cargo.toml`.
+- Redox source pinned: repository `https://github.com/redox-os/redox`, branch `master`, commit `3c9b9cd92e35d5f8ff71b3ae5ab0c4b97cd6687b` (commit date 2026-12-24T11:53:51Z, subject `Merge branch 'nodejs' into 'master'`), accessed 2026-12-25 via `git ls-remote` and GitHub API.
+- Upstream license reported by GitHub API: `MIT`.
+- Scope: this pins only the top-level `redox-os/redox` repository. Downstream Redox repositories and dependencies are not pinned yet. No Redox source was cloned or built.
+- Result: M0-01 moves to PASS.
