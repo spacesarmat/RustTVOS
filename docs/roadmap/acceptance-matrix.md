@@ -8,7 +8,7 @@ Legend: `NOT STARTED`, `IN PROGRESS`, `PASS`, `FAIL`, `BLOCKED`, `NOT APPLICABLE
 | M0-02 | Reproducible build environment | setup doc + build log | PASS (doc `docs/operations/redox-build-environment.md`; build log `docs/operations/logs/redox-build-20261225T142200Z-3c9b9cd.log`, 70 recipes, exit 0, 2026-12-25) |
 | M0-03 | Redox boots in QEMU | boot log + test result | PASS (3 of 3 boots reached `redox login:`, 2026-12-25; logs `docs/operations/logs/redox-qemu-boot-*.log`; TCG in Docker container, not KVM) |
 | M0-04 | ARM64 reference board selected | board datasheet + support analysis | PASS (Raspberry Pi 3 Model B+, Redox board id `raspi3bp`; `docs/operations/m0-04-reference-board.md`, 2026-12-25; not booted yet) |
-| M0-05 | Three Samsung models profiled | completed hardware profiles | NOT STARTED |
+| M0-05 | Three Samsung models profiled | completed hardware profiles | IN PROGRESS (3 models in `docs/compatibility/samsung-tv-matrix.csv`, status RESEARCH_ONLY, 2026-12-25; SoC, RAM, storage, boot chain, Secure Boot, DRM and recovery still UNKNOWN) |
 | M0-06 | Recovery status determined per model | vendor evidence + reviewed procedure | NOT STARTED |
 | M1-01 | CI build succeeds | CI run URL/log | PASS (run 51794204093, 2026-12-25, https://github.com/spacesarmat/RustTVOS/actions/runs/51794204093) |
 | M1-02 | IPC smoke test succeeds | automated test output | NOT STARTED |
@@ -106,3 +106,15 @@ Result: M0-02 PASS, M0-03 PASS. Environment deviation from `redox-build-environm
 - Scope: selection only. No board was ordered, flashed or booted. M3-01 stays NOT STARTED.
 - Risks recorded: Redox ARM64 support is limited; external firmware repo `Ivan/redox_firmware` is unverified for license and maintenance; no Secure Boot/TPM on this board.
 - Result: M0-04 moves to PASS.
+
+### 2026-12-25 — Three Samsung TV models profiled (M0-05, partial)
+
+- Filled `docs/compatibility/samsung-tv-matrix.csv` with three models:
+  - UE55JU6400 — 2015, Tizen 2.3, 55 in 4K 60 Hz LCD; SoC reported as Samsung Hawk-M by displayspecifications.com (not confirmed by Samsung).
+  - UE55NU8000 — 2018, Tizen 4.0, 55 in 4K 120 Hz VA LCD, HDR10/HDR10+/HLG.
+  - QE55Q80T — 2020, Tizen 5.5, 55 in QLED 4K.
+- Added `docs/compatibility/README.md` with model choice, sources and field rules.
+- Tizen version per model year cross-checked with Samsung Developer "General Specifications" and "Web Engine Specifications" (accessed 2026-12-25).
+- Samsung Developer FAQ checked (accessed 2026-12-25): firmware downgrade unsupported, forced update unsupported, reset does not change firmware. All three rows record `factory_recovery=UNKNOWN`.
+- Gaps: SoC (except UE55JU6400 third-party claim), CPU arch, GPU, RAM, storage, boot chain, Secure Boot, hardware decode, DRM, remote (models 1 and 3) and recovery stay UNKNOWN. No device was touched.
+- Result: M0-05 stays IN PROGRESS. It moves to PASS only when the owner accepts the gaps as documented research limits or orders deeper per-model research.
