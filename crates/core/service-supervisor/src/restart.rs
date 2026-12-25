@@ -6,11 +6,16 @@
 use std::fmt;
 
 /// Restart policy for one supervised service.
+///
+/// `stability_window_ms` is the time a service must stay continuously
+/// `Running` before its failure sequence resets. Zero disables the automatic
+/// reset.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub struct RestartPolicy {
     max_restart_attempts: u32,
     base_delay_ms: u64,
     max_delay_ms: u64,
+    stability_window_ms: u64,
 }
 
 /// Error for an invalid restart policy.
@@ -50,11 +55,23 @@ impl RestartPolicy {
             max_restart_attempts,
             base_delay_ms,
             max_delay_ms,
+            stability_window_ms: 0,
         })
+    }
+
+    /// Set the time a service must stay continuously `Running` before its
+    /// failure sequence resets. Zero disables the automatic reset.
+    pub fn with_stability_window(mut self, stability_window_ms: u64) -> Self {
+        self.stability_window_ms = stability_window_ms;
+        self
     }
 
     pub fn max_restart_attempts(&self) -> u32 {
         self.max_restart_attempts
+    }
+
+    pub fn stability_window_ms(&self) -> u64 {
+        self.stability_window_ms
     }
 
     /// Delay before one restart attempt. `attempt` starts at 1.
@@ -99,6 +116,7 @@ impl RestartDecision {
 pub struct RestartTracker {
     policy: RestartPolicy,
     consecutive_failures: u32,
+    running_since_ms: Option<u64>,
 }
 
 impl RestartTracker {
@@ -106,11 +124,40 @@ impl RestartTracker {
         Self {
             policy,
             consecutive_failures: 0,
+            running_since_ms: None,
+        }
+    }
+
+    /// Report that the service is observed `Running` at `now_ms`.
+    ///
+    /// With a stability window and an active failure sequence, the first call
+    /// starts the window and a later call at or after
+    /// `stability_window_ms` resets the sequence. Returns true when the
+    /// sequence was reset by this call.
+    pub fn observe_running(&mut self, now_ms: u64) -> bool {
+        if self.policy.stability_window_ms == 0 || self.consecutive_failures == 0 {
+            return false;
+        }
+        match self.running_since_ms {
+            None => {
+                self.running_since_ms = Some(now_ms);
+                false
+            }
+            Some(since) => {
+                if now_ms.saturating_sub(since) >= self.policy.stability_window_ms {
+                    self.consecutive_failures = 0;
+                    self.running_since_ms = None;
+                    true
+                } else {
+                    false
+                }
+            }
         }
     }
 
     /// Record one failure at `now_ms` and decide the next action.
     pub fn record_failure(&mut self, now_ms: u64) -> RestartDecision {
+        self.running_since_ms = None;
         self.consecutive_failures = self.consecutive_failures.saturating_add(1);
         if self.consecutive_failures > self.policy.max_restart_attempts {
             return RestartDecision::Degraded {
@@ -125,9 +172,11 @@ impl RestartTracker {
         }
     }
 
-    /// Record a successful start. This resets the failure counter.
+    /// Record a successful start or a normal stop. This resets the failure
+    /// counter and the stability window.
     pub fn record_success(&mut self) {
         self.consecutive_failures = 0;
+        self.running_since_ms = None;
     }
 
     pub fn consecutive_failures(&self) -> u32 {
@@ -222,6 +271,52 @@ mod tests {
                 restart_at_ms: 3100,
             }
         );
+    }
+
+    #[test]
+    fn stability_window_resets_sequence_only_at_boundary() {
+        let policy = policy().with_stability_window(300);
+        assert_eq!(policy.stability_window_ms(), 300);
+        let mut tracker = RestartTracker::new(policy);
+        let _ = tracker.record_failure(1000);
+        assert!(!tracker.observe_running(1200));
+        assert_eq!(tracker.consecutive_failures(), 1);
+        assert!(!tracker.observe_running(1499));
+        assert_eq!(tracker.consecutive_failures(), 1);
+        assert!(tracker.observe_running(1500));
+        assert_eq!(tracker.consecutive_failures(), 0);
+        assert_eq!(tracker.attempts_used(), 0);
+        // A new failure after the reset starts from attempt 1.
+        let decision = tracker.record_failure(1600);
+        assert_eq!(
+            decision,
+            RestartDecision::RestartAfter {
+                attempt: 1,
+                delay_ms: 100,
+                restart_at_ms: 1700,
+            }
+        );
+    }
+
+    #[test]
+    fn stability_window_zero_never_resets() {
+        let mut tracker = RestartTracker::new(policy());
+        let _ = tracker.record_failure(1000);
+        assert!(!tracker.observe_running(0));
+        assert!(!tracker.observe_running(u64::MAX));
+        assert_eq!(tracker.consecutive_failures(), 1);
+    }
+
+    #[test]
+    fn failure_restarts_stability_window() {
+        let mut tracker = RestartTracker::new(policy().with_stability_window(300));
+        let _ = tracker.record_failure(1000);
+        assert!(!tracker.observe_running(1100));
+        let _ = tracker.record_failure(1150);
+        assert!(!tracker.observe_running(1200));
+        // Window restarted at 1200, so 1499 is still too early.
+        assert!(!tracker.observe_running(1499));
+        assert!(tracker.observe_running(1500));
     }
 
     #[test]

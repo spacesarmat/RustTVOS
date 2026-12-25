@@ -13,7 +13,7 @@ Legend: `NOT STARTED`, `IN PROGRESS`, `PASS`, `FAIL`, `BLOCKED`, `NOT APPLICABLE
 | M1-01 | CI build succeeds | CI run URL/log | PASS (run 51794204093, 2026-12-25, https://github.com/spacesarmat/RustTVOS/actions/runs/51794204093) |
 | M1-02 | IPC smoke test succeeds | automated test output | PASS (2026-12-25): host wire test `ipc_smoke.rs` (7 tests) and real Redox IPC smoke test `scripts/redox-ipc-smoke.py` (pipe + `/scheme/file/etc/hostname` read in QEMU, log `docs/operations/logs/redox-ipc-smoke-20261225T155310Z-3c9b9cd.log`) |
 | M2-01 | Service crash isolation | integration test | PASS on host mock runner (2026-12-25): `service-supervisor` crash-isolation test, 4 tests; real Redox process isolation NOT TESTED |
-| M2-02 | Bounded restart/backoff | deterministic test | PASS on host logic (2026-12-25): restart tracker with logical time, supervisor health (`Degraded`, restart attempts, failure reason), controlled `tick` loop with restart on due time, 16 supervisor tests; Redox process restart NOT TESTED |
+| M2-02 | Bounded restart/backoff | deterministic test | PASS on host logic (2026-12-25): restart tracker with logical time, supervisor health (`Degraded`, restart attempts, failure reason), controlled `tick` loop, stability-window reset, 20 supervisor tests; Redox process restart NOT TESTED |
 | M3-01 | ARM64 reference boot | serial log + board details | NOT STARTED |
 | M3-02 | Display/input/network basic I/O | hardware test report | NOT STARTED |
 | M4-01 | Compositor proof | video/measurement evidence | NOT STARTED |
@@ -255,3 +255,14 @@ Result: M0-02 PASS, M0-03 PASS. Environment deviation from `redox-build-environm
 - Environment: Windows host (`x86_64-pc-windows-msvc`), `cargo 1.100.1`, `rustc 1.100.1`. Hardware/VM: desktop host, not QEMU, not Redox.
 - Result: 29 tests passed (4 `platform-contract` unit, 7 `ipc_smoke`, 9 `service-supervisor` unit, 2 `crash_isolation`, 3 `restart_backoff`, 4 `supervisor_loop`), 0 failed; clippy passed; fmt passed.
 - Scope limit: the loop is caller-driven (`tick(now_ms)`), with no thread, sleep or OS clock inside the supervisor. A Redox runner and real process restart in QEMU are NOT TESTED.
+
+### 2026-12-25 — Stability-window reset of failure sequence
+
+- `RestartPolicy` in `crates/core/service-supervisor/src/restart.rs` has a new `stability_window_ms` field. `RestartPolicy::new(...)` sets it to 0 (automatic reset disabled). Builder `with_stability_window(ms)` enables it; `stability_window_ms()` reads it.
+- `RestartTracker::observe_running(now_ms) -> bool`: with a non-zero window and an active failure sequence, the first observation starts the window; an observation at or after `stability_window_ms` resets the sequence and returns true. A failure clears the running start time, so the window starts again after the next restart. `record_success()` also clears it. Time is supplied by the caller, no clock inside.
+- `Supervisor::refresh(id, now_ms)` calls `observe_running(now_ms)` when the runner reports `Running`. The controlled `tick` loop therefore resets a recovered service automatically, so a later rare crash starts again from attempt 1.
+- Tests: 3 new unit tests in `restart.rs` (reset only at the exact boundary, zero window never resets, a new failure restarts the window). New integration test `stable_service_resets_failure_sequence_after_window` in `supervisor_loop.rs`: crash 1 at 1000 ms, restart at 1100 ms, Running observed at 1200 ms, tick at 1399 ms does not reset, tick at 1500 ms resets, crash at 1600 ms is attempt 1 with restart at 1700 ms.
+- Commands on host: `cargo test --locked --workspace`, `cargo clippy --locked --workspace --all-targets -- -D warnings`, `cargo fmt --all -- --check`.
+- Environment: Windows host (`x86_64-pc-windows-msvc`), `cargo 1.100.1`, `rustc 1.100.1`. Hardware/VM: desktop host, not QEMU, not Redox.
+- Result: 33 tests passed (4 `platform-contract` unit, 7 `ipc_smoke`, 12 `service-supervisor` unit, 2 `crash_isolation`, 3 `restart_backoff`, 5 `supervisor_loop`), 0 failed; clippy passed; fmt passed.
+- Scope limit: host logic only. Real process restart in Redox is NOT TESTED.

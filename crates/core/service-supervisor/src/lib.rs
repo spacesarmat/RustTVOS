@@ -206,7 +206,9 @@ impl<R: ServiceRunner> Supervisor<R> {
     ///
     /// `now_ms` is the caller-supplied logical time. A crash advances the
     /// restart tracker and sets `restart_decision`; when the policy limit is
-    /// reached the service health becomes `Degraded`.
+    /// reached the service health becomes `Degraded`. When the service is
+    /// observed `Running` for the configured stability window, its failure
+    /// sequence resets.
     pub fn refresh(
         &mut self,
         id: &ServiceId,
@@ -221,6 +223,9 @@ impl<R: ServiceRunner> Supervisor<R> {
         };
         match self.runner.status(id, handle) {
             RunnerStatus::Running => {
+                if let Some(tracker) = record.restart_tracker.as_mut() {
+                    let _ = tracker.observe_running(now_ms);
+                }
                 record.health = ServiceHealth::running();
             }
             RunnerStatus::Exited => {
