@@ -12,7 +12,7 @@ Legend: `NOT STARTED`, `IN PROGRESS`, `PASS`, `FAIL`, `BLOCKED`, `NOT APPLICABLE
 | M0-06 | Recovery status determined per model | vendor evidence + reviewed procedure | PASS (all 3 models `RECOVERY_UNKNOWN`; Samsung FAQ Q8/Q9/Q10 + per-model support pages checked 2026-12-25; install not allowed on any model) |
 | M1-01 | CI build succeeds | CI run URL/log | PASS (run 51794204093, 2026-12-25, https://github.com/spacesarmat/RustTVOS/actions/runs/51794204093) |
 | M1-02 | IPC smoke test succeeds | automated test output | PASS (2026-12-25): host wire test `ipc_smoke.rs` (7 tests) and real Redox IPC smoke test `scripts/redox-ipc-smoke.py` (pipe + `/scheme/file/etc/hostname` read in QEMU, log `docs/operations/logs/redox-ipc-smoke-20261225T155310Z-3c9b9cd.log`) |
-| M2-01 | Service crash isolation | integration test | NOT STARTED |
+| M2-01 | Service crash isolation | integration test | PASS on host mock runner (2026-12-25): `service-supervisor` crash-isolation test, 4 tests; real Redox process isolation NOT TESTED |
 | M2-02 | Bounded restart/backoff | deterministic test | NOT STARTED |
 | M3-01 | ARM64 reference boot | serial log + board details | NOT STARTED |
 | M3-02 | Display/input/network basic I/O | hardware test report | NOT STARTED |
@@ -200,3 +200,15 @@ Result: M0-02 PASS, M0-03 PASS. Environment deviation from `redox-build-environm
 - Boot logs: `docs/operations/logs/redox-boot-test-1-20261225T162930Z-3c9b9cd.log`, `...-2-20261225T162949Z-3c9b9cd.log`, `...-3-20261225T163006Z-3c9b9cd.log`.
 - Scope: the local Docker runner is the documented runner (ADR-013). GitHub Actions CI still runs only host build/tests/clippy/fmt; it does not build or boot Redox. No `/dev/kvm` was available, so all runs used TCG.
 - Result: M1 exit gate CLOSED 2026-12-25. Next phase: M2.
+
+### 2026-12-25 — Service crash isolation on host mock runner (M2-01, partial)
+
+- Added service lifecycle types to `platform-contract` (`crates/contracts/platform-contract/src/service.rs`): `ServiceId`, `ServiceState` (`Stopped`, `Starting`, `Running`, `Failed`), `ServiceHealth` (state + optional last failure reason). Types are plain data with serde derives; serialize them only across a process boundary. 2 unit tests added.
+- Added core crate `crates/core/service-supervisor` (workspace member). It has no OS-specific calls and no new external dependencies (depends only on `platform-contract`).
+- `ServiceRunner` trait is the backend boundary: `start`, non-blocking `status`, `stop`. `Supervisor` stores per-service health, starts and stops services, and records crashes as `Failed` with a reason. `SupervisorError` and `RunnerError` are module boundary errors. No `unsafe`, no `unwrap()`/`expect()` in production code. `Cargo.lock` updated with the new local crate only.
+- Integration test `crates/core/service-supervisor/tests/crash_isolation.rs` uses a host mock runner built on `std::thread`: service A panics (simulated crash), service B stays `Running` with no failure reason, the supervisor still starts a new service C, and B can then be stopped. Also checks that stopping an unknown service returns an error.
+- Commands on host: `cargo test --locked --workspace`, `cargo clippy --locked --workspace --all-targets -- -D warnings`, `cargo fmt --all -- --check`.
+- Environment: Windows host (`x86_64-pc-windows-msvc`), `cargo 1.100.1`, `rustc 1.100.1`. Hardware/VM: desktop host, not QEMU, not Redox.
+- Result: 14 tests passed (3 `platform-contract` unit, 7 `ipc_smoke`, 2 `service-supervisor` unit, 2 `crash_isolation` integration), 0 failed; clippy exit 0; fmt exit 0.
+- Scope limit: this is a model test of supervisor logic with host threads. It does not prove OS-level process isolation in Redox. A Redox process runner adapter and a QEMU test are NOT TESTED and remain required for full M2-01 evidence. Restart policy and backoff are not implemented (M2-02).
+- Result: M2-01 moves to PASS on the host mock runner only, with the caveat above.

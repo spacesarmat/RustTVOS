@@ -3,10 +3,12 @@ resolver = "2"
 members = [
     "crates/contracts/platform-contract",
     "crates/core/capability-model",
+    "crates/core/service-supervisor",
 ]
 default-members = [
     "crates/contracts/platform-contract",
     "crates/core/capability-model",
+    "crates/core/service-supervisor",
 ]
 
 [workspace.package]

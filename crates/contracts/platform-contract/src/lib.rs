@@ -3,6 +3,8 @@
 
 use serde::{Deserialize, Serialize};
 
+pub mod service;
+
 /// Contract major/minor version. Bump on any breaking wire change.
 pub const PLATFORM_CONTRACT_VERSION: &str = env!("CARGO_PKG_VERSION");
 
