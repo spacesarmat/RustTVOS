@@ -3,15 +3,13 @@
 //! Time is a logical millisecond value supplied by the test. The test does not
 //! sleep for backoff delays.
 
-mod common;
-
 use std::sync::atomic::Ordering;
 use std::thread;
 use std::time::{Duration, Instant};
 
-use common::MockRunner;
 use platform_contract::service::{ServiceHealth, ServiceId, ServiceState};
 use service_supervisor::Supervisor;
+use service_supervisor::mock::MockRunner;
 use service_supervisor::restart::{RestartDecision, RestartPolicy};
 
 fn wait_for_state(

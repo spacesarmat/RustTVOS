@@ -1,4 +1,9 @@
-//! Shared host-side mock runner for supervisor integration tests.
+//! Host-side mock runner for supervisor tests and local harnesses.
+//!
+//! One service task runs on one thread. Each `start` takes the next queued
+//! task for the service. A panic inside a task is caught and reported as
+//! `RunnerStatus::Crashed`. This is a model backend: it does not prove
+//! OS-level process isolation on Redox.
 
 use std::collections::{BTreeMap, VecDeque};
 use std::panic::{AssertUnwindSafe, catch_unwind};
@@ -7,7 +12,8 @@ use std::sync::{Arc, Mutex};
 use std::thread::{self, JoinHandle};
 
 use platform_contract::service::ServiceId;
-use service_supervisor::{RunnerError, RunnerStatus, ServiceRunner};
+
+use crate::{RunnerError, RunnerStatus, ServiceRunner};
 
 type Task = Box<dyn FnOnce(Arc<AtomicBool>) + Send + 'static>;
 
@@ -16,24 +22,28 @@ struct SharedState {
     stop: Arc<AtomicBool>,
 }
 
+/// Opaque handle of one running mock task.
 pub struct MockHandle {
     shared: Arc<SharedState>,
     join: Option<JoinHandle<()>>,
 }
 
 /// Host-side mock runner. One task runs on one thread.
-/// Each `start` takes the next queued task for the service.
+///
+/// Each `start` pops the next queued task for the service. The task receives
+/// a stop flag: `stop` sets it and joins the thread. A task that returns
+/// normally reports `Exited`; a task that panics reports `Crashed`.
+#[derive(Default)]
 pub struct MockRunner {
     tasks: BTreeMap<ServiceId, VecDeque<Task>>,
 }
 
 impl MockRunner {
     pub fn new() -> Self {
-        Self {
-            tasks: BTreeMap::new(),
-        }
+        Self::default()
     }
 
+    /// Queue one task for the next `start` of `id`.
     pub fn add_task(&mut self, id: ServiceId, task: impl FnOnce(Arc<AtomicBool>) + Send + 'static) {
         self.tasks.entry(id).or_default().push_back(Box::new(task));
     }
@@ -93,5 +103,24 @@ impl ServiceRunner for MockRunner {
                 .map_err(|_| RunnerError::new("mock service thread panicked"))?;
         }
         Ok(())
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn start_without_task_returns_error() {
+        let mut runner = MockRunner::new();
+        let id = ServiceId::new("missing-task");
+        assert!(runner.start(&id).is_err());
+    }
+
+    #[test]
+    fn default_runner_has_no_tasks() {
+        let mut runner = MockRunner::default();
+        let id = ServiceId::new("missing-task");
+        assert!(runner.start(&id).is_err());
     }
 }

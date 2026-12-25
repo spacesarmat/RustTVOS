@@ -13,7 +13,7 @@ Legend: `NOT STARTED`, `IN PROGRESS`, `PASS`, `FAIL`, `BLOCKED`, `NOT APPLICABLE
 | M1-01 | CI build succeeds | CI run URL/log | PASS (run 51794204093, 2026-12-25, https://github.com/spacesarmat/RustTVOS/actions/runs/51794204093) |
 | M1-02 | IPC smoke test succeeds | automated test output | PASS (2026-12-25): host wire test `ipc_smoke.rs` (7 tests) and real Redox IPC smoke test `scripts/redox-ipc-smoke.py` (pipe + `/scheme/file/etc/hostname` read in QEMU, log `docs/operations/logs/redox-ipc-smoke-20261225T155310Z-3c9b9cd.log`) |
 | M2-01 | Service crash isolation | integration test | PASS on host mock runner (2026-12-25): `service-supervisor` crash-isolation test, 4 tests; real Redox process isolation NOT TESTED |
-| M2-02 | Bounded restart/backoff | deterministic test | PASS on host logic (2026-12-25): restart tracker with logical time, supervisor health (`Degraded`, restart attempts, failure reason), controlled `tick` loop, stability-window reset, 20 supervisor tests; Redox process restart NOT TESTED |
+| M2-02 | Bounded restart/backoff | deterministic test | PASS on host logic (2026-12-25): restart tracker with logical time, supervisor health (`Degraded`, restart attempts, failure reason), controlled `tick` loop, stability-window reset, reusable host mock runner in `service_supervisor::mock`, 22 supervisor tests; Redox process restart NOT TESTED |
 | M3-01 | ARM64 reference boot | serial log + board details | NOT STARTED |
 | M3-02 | Display/input/network basic I/O | hardware test report | NOT STARTED |
 | M4-01 | Compositor proof | video/measurement evidence | NOT STARTED |
@@ -266,3 +266,12 @@ Result: M0-02 PASS, M0-03 PASS. Environment deviation from `redox-build-environm
 - Environment: Windows host (`x86_64-pc-windows-msvc`), `cargo 1.100.1`, `rustc 1.100.1`. Hardware/VM: desktop host, not QEMU, not Redox.
 - Result: 33 tests passed (4 `platform-contract` unit, 7 `ipc_smoke`, 12 `service-supervisor` unit, 2 `crash_isolation`, 3 `restart_backoff`, 5 `supervisor_loop`), 0 failed; clippy passed; fmt passed.
 - Scope limit: host logic only. Real process restart in Redox is NOT TESTED.
+
+### 2026-12-25 — Host-side mock runner moved into the crate
+
+- Added `crates/core/service-supervisor/src/mock.rs` (module `service_supervisor::mock`) with `MockRunner` and `MockHandle`. It is the same thread-based mock that lived in `tests/common/mod.rs`: queued tasks per service, one thread per running task, panic caught and reported as `RunnerStatus::Crashed`, stop flag sets and joins the thread. Uses only `std`.
+- `MockRunner` is public and implements `Default`; unit tests in the module check start without a task. `tests/common/mod.rs` is deleted and `crash_isolation.rs`, `restart_backoff.rs`, `supervisor_loop.rs` import `service_supervisor::mock::MockRunner`, so there is one copy of the mock.
+- Commands on host: `cargo test --locked --workspace`, `cargo clippy --locked --workspace --all-targets -- -D warnings`, `cargo fmt --all -- --check`.
+- Environment: Windows host (`x86_64-pc-windows-msvc`), `cargo 1.100.1`, `rustc 1.100.1`. Hardware/VM: desktop host, not QEMU, not Redox.
+- Result: 35 tests passed (4 `platform-contract` unit, 7 `ipc_smoke`, 14 `service-supervisor` unit, 2 `crash_isolation`, 3 `restart_backoff`, 5 `supervisor_loop`), 0 failed; clippy passed; fmt passed.
+- Scope limit: mock runner is a host model backend, not a Redox process runner. Real process isolation and restart in Redox are NOT TESTED.

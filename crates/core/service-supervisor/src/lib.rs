@@ -9,6 +9,7 @@
 //! The supervisor has no timer loop. The caller supplies time in milliseconds
 //! to `refresh` and starts the service again when `restart_decision` is due.
 
+pub mod mock;
 pub mod restart;
 
 use std::collections::BTreeMap;

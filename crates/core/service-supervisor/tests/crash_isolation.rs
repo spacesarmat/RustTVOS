@@ -3,14 +3,12 @@
 //! Uses a host-side mock runner built on `std::thread`. This is a model test
 //! of supervisor logic. It does not prove OS-level process isolation on Redox.
 
-mod common;
-
 use std::sync::atomic::Ordering;
 use std::thread;
 use std::time::{Duration, Instant};
 
-use common::MockRunner;
 use platform_contract::service::{ServiceId, ServiceState};
+use service_supervisor::mock::MockRunner;
 use service_supervisor::{Supervisor, SupervisorError};
 
 fn health_state(

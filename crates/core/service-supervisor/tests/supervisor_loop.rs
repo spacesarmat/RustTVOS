@@ -3,16 +3,14 @@
 //! The test drives `Supervisor::tick` with a logical millisecond value. It
 //! uses the host thread mock runner and does not sleep for backoff delays.
 
-mod common;
-
 use std::sync::Arc;
 use std::sync::atomic::{AtomicBool, Ordering};
 use std::thread;
 use std::time::{Duration, Instant};
 
-use common::MockRunner;
 use platform_contract::service::{ServiceId, ServiceState};
 use service_supervisor::Supervisor;
+use service_supervisor::mock::MockRunner;
 use service_supervisor::restart::{RestartDecision, RestartPolicy};
 
 fn valid_policy(max_attempts: u32, base_delay_ms: u64, max_delay_ms: u64) -> RestartPolicy {
