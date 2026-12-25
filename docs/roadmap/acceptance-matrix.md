@@ -73,7 +73,7 @@ Exit gate: basic I/O verified on the reference board. This does not certify Sams
 
 Plan recorded 2026-12-25 (ordered):
 
-1. M3-01 hardware boot: Raspberry Pi 3 Model B+ (`raspi3bp`), Redox `config/aarch64/raspi3bp/minimal.toml`. Owner action required before any hardware work: buy the board, microSD card (8 GB or larger), 5 V / 2.5 A power supply, 3.3 V USB-to-TTL serial adapter, USB keyboard and HDMI display, and a second card for recovery (list in `docs/operations/m0-04-reference-board.md` section 6). Until the board exists, M3-01 is blocked by hardware.
+1. M3-01 hardware boot: Raspberry Pi 3 Model B+ (`raspi3bp`), Redox `config/aarch64/raspi3bp/minimal.toml`. Owner action required before any hardware work: buy the board, microSD card (8 GB or larger), 5 V / 2.5 A power supply, 3.3 V USB-to-TTL serial adapter, USB keyboard and HDMI display, and a second card for recovery (list in `docs/operations/m0-04-reference-board.md` section 6). Until the board exists, M3-01 is blocked by hardware. Prepared while waiting (2026-12-25, NOT TESTED on hardware): boot procedure `docs/operations/m3-01-board-boot-procedure.md`, M3-01 report template `docs/operations/m3-01-boot-report-template.md`, M3-02 report template `docs/operations/m3-02-io-test-report-template.md`. Firmware gate from `Ivan/redox_firmware` is still HTTP 403 from this container and unverified for license (ADR-012).
 2. Supporting pre-work for M3-01 while the board is unavailable: build the `aarch64` `raspi3bp` minimal image and boot it in `qemu-system-aarch64` (or QEMU ARM64 if upstream uses another firmware path). This checks the ARM64 build and boot path only. It is NOT M3-01 evidence.
 3. M3-02 basic I/O on the board, one adapter at a time: display, input, network, storage. For each adapter add only the contract or capability type that the real adapter consumes; create no speculative contract crates. Record capability discovery with explicit `Unsupported`/`Unknown` values.
 4. Device profile for the board per `docs/specifications/hardware-profile.md`; keep Samsung TV rows unchanged (`RESEARCH_ONLY`).
@@ -84,7 +84,7 @@ Evidence criteria:
 - M3-02 requires a hardware test report on the reference board for each basic I/O item: exact commands, observed output, serial or photo evidence, capability discovery report with explicit unsupported items, and the device profile record. Code inspection or host tests alone cannot pass it.
 - Any failed or unavailable hardware test is marked `BLOCKED` or `NOT TESTED`, never `PASS`.
 
-Current M3 status (2026-12-25): M3-01 is `NOT STARTED` and blocked by hardware (board not ordered or received); M3-02 is `NOT STARTED` and depends on M3-01.
+Current M3 status (2026-12-25): M3-01 is `NOT STARTED` and blocked by hardware (board not ordered or received); M3-02 is `NOT STARTED` and depends on M3-01. Board workflow documents (procedure and report templates) are prepared and NOT TESTED on hardware.
 
 ARM64 QEMU pre-check (supporting evidence only, 2026-12-25):
 

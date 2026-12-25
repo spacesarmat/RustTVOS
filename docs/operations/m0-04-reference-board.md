@@ -105,5 +105,11 @@ Unresolved assumptions (decision log):
   `docs/operations/m3-arm64-qemu-precheck.md`.)
 - Whether the external firmware repository is current and compatible with the
   pinned commit is NOT TESTED. (2026-12-25: `gitlab.redox-os.org/Ivan/redox_firmware`
-  returned HTTP 403 Forbidden for the `raspi3bp` U-Boot file; license and
-  maintenance remain unverified and ADR-012 review is still required.)
+  returned HTTP 403 Forbidden for the `raspi3bp` U-Boot file and for
+  `config.txt`; license and maintenance remain unverified and ADR-012 review
+  is still required.)
+- The board boot procedure and report templates are PROPOSED and NOT TESTED
+  on hardware: `docs/operations/m3-01-board-boot-procedure.md`,
+  `docs/operations/m3-01-boot-report-template.md`,
+  `docs/operations/m3-02-io-test-report-template.md`. UART speed 115200 8N1
+  is an ASSUMPTION to confirm from the firmware `config.txt` before the test.
