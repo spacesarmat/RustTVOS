@@ -39,6 +39,27 @@ Exit gate condition: repeatable clean build and boot in CI or documented local r
 - Automated boot test on that clean build: 3 of 3 runs PASS, logs `docs/operations/logs/redox-boot-test-1-20261225T162930Z-3c9b9cd.log`, `...-2-20261225T162949Z-...log`, `...-3-20261225T163006Z-...log`.
 - **M1 exit gate: CLOSED 2026-12-25.** Runner is the documented local Docker runner from ADR-013 (no CI job runs QEMU).
 
+## M2 exit gate
+
+M2 deliverables: initial contract crates, service lifecycle state machine, health reporting and bounded restart, host-side mock backend.
+
+Exit gate condition: contract tests and service crash/restart tests pass.
+
+Owner decision (2026-12-25) on «initial contract crates»:
+
+- `platform-contract` is enough as the initial contract crate for M2. It holds the versioned primitives (`Capability`, `CapabilityStatus`, `CapabilityEvidence`, `PlatformError`, `PLATFORM_CONTRACT_VERSION`) and the service lifecycle types (`ServiceId`, `ServiceState`, `ServiceHealth`), with contract tests on the host.
+- The other contracts from `docs/specifications/module-contracts.md` (`DeviceRegistry`, `DisplayControl`, `AudioControl`, `InputEvents`, `StorageAccess`, `NetworkControl`, `MediaSession`, `AppLifecycle`, `UpdateControl`) are NOT created in M2. They are deferred until an M3 adapter or service is the first real consumer. Reason: the specification marks them as Proposed, and project rules forbid speculative abstractions.
+- Status of deliverables: initial contract crates — done within the scope above; lifecycle state machine — `Supervisor` states and transitions; health reporting and bounded restart — `ServiceHealth`, `RestartTracker`, `tick` loop, stability window; host-side mock backend — `service_supervisor::mock`.
+- Evidence for the exit gate: 35 host tests pass (`cargo test --locked --workspace`), including contract tests (`platform-contract`: 4 unit + 7 `ipc_smoke`) and crash/restart tests (`crash_isolation`: 2, `restart_backoff`: 3, `supervisor_loop`: 5, `service-supervisor` unit: 14). CI run 51822797255: success.
+- **M2 exit gate: CLOSED 2026-12-25**, with host-only scope. Real Redox process isolation and restart stay `NOT TESTED`.
+
+What remains for M3 (not part of M2):
+
+- Redox process runner adapter implementing `ServiceRunner` in `crates/platform-redox/*` (real process start, status, stop) and a QEMU test for real process crash isolation and restart. This removes the `NOT TESTED` caveat on M2-01 and M2-02.
+- Per-service restart policies and other supervisor extensions, only when a real service needs them.
+- Additional contract crates from `module-contracts.md`, created together with the first real adapter or service.
+- M3-01 (ARM64 reference boot) and M3-02 (display/input/network basic I/O), still NOT STARTED.
+
 ## Test evidence log
 
 ### 2026-12-25 — Local workspace `cargo test` (host, not CI, not Redox)

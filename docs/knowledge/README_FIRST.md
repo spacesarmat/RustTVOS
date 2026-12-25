@@ -51,4 +51,6 @@ Create a verifiable Redox-based Smart TV reference platform, then evaluate wheth
 
 M0: architecture and feasibility. **Exit gate closed 2026-12-25**: Redox QEMU build/boot proof (M0-02, M0-03), candidate ARM64 board (M0-04), per-model Samsung TV feasibility dossier (M0-05, M0-06) and no open architecture contradiction (ADR-013).
 
-M1: minimal Redox platform. **Exit gate closed 2026-12-25**: repeatable clean build from a fresh clone, automated boot test (3 of 3 runs), serial logs and IPC smoke tests (M1-01, M1-02). Next phase: M2.
+M1: minimal Redox platform. **Exit gate closed 2026-12-25**: repeatable clean build from a fresh clone, automated boot test (3 of 3 runs), serial logs and IPC smoke tests (M1-01, M1-02).
+
+M2: contracts and service supervisor. **Exit gate closed 2026-12-25 (host scope)**: `platform-contract` accepted as the initial contract crate; other contract crates deferred to M3; lifecycle, health, bounded restart, tick loop and host mock backend pass 35 host tests. Real Redox process isolation stays NOT TESTED. Next phase: M3.
