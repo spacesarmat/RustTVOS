@@ -1,7 +1,9 @@
 # Redox Process Runner QEMU Test
 
-Status: **PASS** 2026-12-25, single QEMU run.
-Evidence log: `docs/operations/logs/redox-runner-qemu-20261225T190541Z-3c9b9cd.log`.
+Status: **PASS** 2026-12-25, 2 of 2 QEMU runs (second run on a fresh clean build).
+Evidence logs: `docs/operations/logs/redox-runner-qemu-20261225T190541Z-3c9b9cd.log`
+(existing image) and `docs/operations/logs/redox-runner-qemu-20261225T194158Z-3c9b9cd.log`
+(fresh clean build; build log `docs/operations/logs/redox-build-20261225T192802Z-3c9b9cd.log`).
 
 ## 1. Scope
 
@@ -83,16 +85,39 @@ STOP_PASS
 RUNNER_SELFTEST_PASS
 ```
 
-## 5. Recorded result (2026-12-25)
+## 5. Recorded results (2026-12-25)
+
+Run 1 — existing image `/work/redox-m1-clean`, guest binary sha256 `e06820da...`:
 
 - Guest result: `CRASH_ISOLATION_PASS crasher_pid=49 sleeper_running=true`;
   `RESTART_PASS first_pid=49 second_pid=53`; `STOP_PASS`;
   `RUNNER_SELFTEST_PASS`.
+- Log: `docs/operations/logs/redox-runner-qemu-20261225T190541Z-3c9b9cd.log`.
+
+Run 2 — fresh clean build `/work/redox-m2-clean`, guest binary rebuilt from
+current workspace HEAD (`005d8f9`), sha256 `5f167ee5...`:
+
+- Fresh build: new clone of `https://github.com/redox-os/redox.git` at
+  `3c9b9cd92e35d5f8ff71b3ae5ab0c4b97cd6687b`, `make desktop` with
+  `PODMAN_BUILD=0 SKIP_CHECK_TOOLS=1 REPO_BINARY=1 FSTOOLS_NO_MOUNT=1 COOKBOOK_VERBOSE=false`,
+  19:28:02Z to 19:40:24Z (12 min 22 s), `MAKE_EXIT:0`, 70 recipes successful,
+  1 cached (`relibc`), 0 failed. `harddrive.img` sha256 before boot:
+  `6803cb97...`. Build log:
+  `docs/operations/logs/redox-build-20261225T192802Z-3c9b9cd.log`.
+- Guest result: `CRASH_ISOLATION_PASS crasher_pid=49 sleeper_running=true`;
+  `RESTART_PASS first_pid=49 second_pid=53`; `STOP_PASS`;
+  `RUNNER_SELFTEST_PASS`. Guest file size matched: 395232 bytes.
+- Log: `docs/operations/logs/redox-runner-qemu-20261225T194158Z-3c9b9cd.log`.
+- Image sha256 after boot: `fa263e88...` (QEMU writes to the image; the image
+  is not bit-reproducible).
+
+Common to both runs:
+
 - Host tests for the runner crate: 4 unit tests in `cargo test --locked --workspace`
   (command arguments, duplicate command, start without command, exit code
   mapping).
-- Log: `docs/operations/logs/redox-runner-qemu-20261225T190541Z-3c9b9cd.log`.
 - Environment: Docker Desktop on Windows, container `redox-m0-build2`
-  (Debian 13, QEMU TCG, no KVM), image built from Redox commit `3c9b9cd`.
-- Scope limit: one QEMU run passed on the existing built image; the image was
-  not rebuilt for this change.
+  (Debian 13, QEMU 10.0.13 TCG, no KVM), Redox commit `3c9b9cd`.
+- Scope limit: the fresh build used prebuilt binary packages (`REPO_BINARY=1`)
+  and cached `relibc`; per-service restart policy is verified on the host only;
+  the guest self-test uses one policy.
