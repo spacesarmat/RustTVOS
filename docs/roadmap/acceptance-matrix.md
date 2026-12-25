@@ -11,7 +11,7 @@ Legend: `NOT STARTED`, `IN PROGRESS`, `PASS`, `FAIL`, `BLOCKED`, `NOT APPLICABLE
 | M0-05 | Three Samsung models profiled | completed hardware profiles | PASS (owner accepted 2026-12-25; 3 models in `docs/compatibility/samsung-tv-matrix.csv`, RESEARCH_ONLY; empty fields marked UNKNOWN are the limit of public Samsung data, not a claim of full coverage) |
 | M0-06 | Recovery status determined per model | vendor evidence + reviewed procedure | PASS (all 3 models `RECOVERY_UNKNOWN`; Samsung FAQ Q8/Q9/Q10 + per-model support pages checked 2026-12-25; install not allowed on any model) |
 | M1-01 | CI build succeeds | CI run URL/log | PASS (run 51794204093, 2026-12-25, https://github.com/spacesarmat/RustTVOS/actions/runs/51794204093) |
-| M1-02 | IPC smoke test succeeds | automated test output | PASS on host wire boundary (`crates/contracts/platform-contract/tests/ipc_smoke.rs`, 7 tests, 2026-12-25); real Redox Scheme IPC is NOT TESTED |
+| M1-02 | IPC smoke test succeeds | automated test output | PASS (2026-12-25): host wire test `ipc_smoke.rs` (7 tests) and real Redox IPC smoke test `scripts/redox-ipc-smoke.py` (pipe + `/scheme/file/etc/hostname` read in QEMU, log `docs/operations/logs/redox-ipc-smoke-20261225T155310Z-3c9b9cd.log`) |
 | M2-01 | Service crash isolation | integration test | NOT STARTED |
 | M2-02 | Bounded restart/backoff | deterministic test | NOT STARTED |
 | M3-01 | ARM64 reference boot | serial log + board details | NOT STARTED |
@@ -164,3 +164,18 @@ Result: M0-02 PASS, M0-03 PASS. Environment deviation from `redox-build-environm
 - Updated `docs/operations/redox-build-environment.md`: status ACCEPTED, pinned digest, section 6a container commands (Docker/Podman), section 6b native Podman path, section 8 host state, section 10 recorded run. `docs/knowledge/README_FIRST.md` updated (M0 exit gate closed, ADR-013 in reading list).
 - M0 exit gate check: Redox QEMU boot evidence (M0-03), ARM64 board choice (M0-04), model-specific risk register (M0-05, M0-06), no unresolved architecture contradiction (paths fixed in `AGENTS.md`; build procedure mismatch resolved by ADR-013). **M0 exit gate: CLOSED 2026-12-25.**
 - Next phase: M1.
+
+### 2026-12-25 — Real Redox IPC smoke test (M1-02 final)
+
+- Added `scripts/redox-ipc-smoke.py` (Python standard library only). It boots the built image in QEMU inside the build container, logs in over the serial console as `user`, runs one guest command with `ion -c` and checks exact output lines.
+- Guest command: `ion -c 'echo IPC_PIPE_OK_4121 | cat; cat /scheme/file/etc/hostname; echo; echo IPC_SMOKE_DONE'`.
+- Check 1 (pipe between two processes): line `IPC_PIPE_OK_4121` from `echo | cat`.
+- Check 2 (Scheme read): line `redox` from `/scheme/file/etc/hostname`.
+- Commands on the Docker host (`redox-m0-build2` container, image `redoxos/redox-base-x86_64@sha256:2c5df10b…`):
+  - `docker cp scripts/redox-ipc-smoke.py redox-m0-build2:/work/redox-ipc-smoke.py`
+  - `docker exec redox-m0-build2 bash -lc 'cd /work/redox && python3 /work/redox-ipc-smoke.py --redox-dir /work/redox --log /work/ipc-smoke.log'`
+  - `docker cp redox-m0-build2:/work/ipc-smoke.log docs/operations/logs/redox-ipc-smoke-20261225T155310Z-3c9b9cd.log`
+- Environment: Windows 11 host, Docker Desktop (WSL2), container Linux `x86_64` (WSL2 kernel 6.18), QEMU 10.0.13 with `make qemu gpu=no kvm=no` (TCG, no KVM), guest user `user` (uid 65535), Redox commit `3c9b9cd92e35d5f8ff71b3ae5ab0c4b97cd6687b`.
+- Result: `PASS: ok`, script exit code 0, run 2026-12-25T15:53:10Z to 15:53:29Z. Log committed at `docs/operations/logs/redox-ipc-smoke-20261225T155310Z-3c9b9cd.log`.
+- Note: the image hash changes after every boot because QEMU writes to `harddrive.img`. The log records the hash before each run. `harddrive.img` is not deterministic after boot.
+- Scope: this checks OS-level IPC (pipe Scheme via `|`, `file` Scheme read) in the Redox guest. It does not test Rust TV OS contract types inside Redox. M1-02 moves to PASS for both host wire test and real Redox IPC test.
